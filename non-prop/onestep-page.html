@@ -1,19 +1,40 @@
 <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>FundingRock 1-Step</title>
 <style>
-/* Hero G on its own: the landing page fills the frame at its real size, nothing around it. */
-:root { --bg: #03090c; color-scheme: dark; }
+/* 1-Step page preview: full size on desktop, a phone frame on demand */
+:root { --bg: #03090c; --line: rgba(255,255,255,.14); --lime: #d9ff00; color-scheme: dark; }
 html, body { height: 100%; }
-body { margin: 0; background: var(--bg); overflow: hidden; }
+body { margin: 0; background: var(--bg); overflow: hidden; font-family: "Host Grotesk", system-ui, sans-serif; }
+.stage { position: absolute; inset: 0; display: grid; place-items: center; }
 iframe { display: block; width: 100%; height: 100%; border: 0; background: var(--bg); }
+body.m .stage { background: radial-gradient(60% 60% at 50% 40%, rgba(0,216,195,.08), transparent 70%), var(--bg); }
+body.m iframe { width: 390px; height: min(844px, calc(100vh - 96px)); border-radius: 36px; border: 1px solid var(--line); box-shadow: 0 0 0 10px #0b1416, 0 0 0 11px var(--line), 0 30px 80px rgba(0,0,0,.6); }
+.sw { position: fixed; z-index: 5; right: 16px; bottom: 16px; display: flex; gap: 4px; padding: 4px; border-radius: 999px; background: rgba(10,18,20,.86); border: 1px solid var(--line); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+.sw button { appearance: none; border: 0; border-radius: 999px; padding: 9px 16px; font: 600 13px/1 inherit; font-family: inherit; color: rgba(255,255,255,.75); background: transparent; cursor: pointer; }
+.sw button[aria-pressed="true"] { background: var(--lime); color: #0a0a0a; }
+.sw button:focus-visible { outline: 2px solid var(--lime); outline-offset: 2px; }
+@media (max-width: 600px) { .sw { display: none; } }
 </style>
-<iframe id="f" title="FundingRock 1-Step Challenge landing page" src="onestep.html"></iframe>
+<div class="stage"><iframe id="f" title="FundingRock 1-Step Challenge landing page" src="onestep.html"></iframe></div>
+<div class="sw" role="group" aria-label="Preview size">
+  <button type="button" data-m="d" aria-pressed="true">Desktop</button>
+  <button type="button" data-m="m" aria-pressed="false">Mobile</button>
+</div>
 <script>
 (function () {
-  var f = document.getElementById("f");
+  var f = document.getElementById("f"), bs = document.querySelectorAll(".sw button");
   /* tell the page it is inside a frame (hides its version switcher) and pin Hero G */
   function pin() { try { f.contentWindow.postMessage({ fr: "np", t: "hero", v: "g" }, "*"); } catch (e) {} }
   addEventListener("message", function (e) { if (e.source === f.contentWindow && e.data && e.data.fr === "np" && e.data.t === "ready") pin(); });
   f.addEventListener("load", pin);
+  function set(m) {
+    document.body.classList.toggle("m", m === "m");
+    bs.forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.m === m); });
+    try { localStorage.setItem("osView", m); } catch (e) {}
+  }
+  bs.forEach(function (b) { b.addEventListener("click", function () { set(b.dataset.m); }); });
+  var saved = null; try { saved = localStorage.getItem("osView"); } catch (e) {}
+  if (saved) set(saved);
 })();
 </script>
