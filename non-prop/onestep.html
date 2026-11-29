@@ -2191,6 +2191,12 @@ body.hfv .pc1-after { display: none !important; }
   .ps2-c { padding: 20px; }
   .ps2-c p { font-size: 15px; }
 }
+/* hero split: desk video sits in an unscaled wrapper so the split clip stays on the line */
+.hc-split .hs-w { position: absolute; inset: 0; overflow: hidden; }
+/* mobile: same close crop as desktop (eyes stay put, shoulders out of frame) */
+@media (max-width: 900px) {
+  .hc-split video { transform: scale(1.7); transform-origin: 50.8% 29.6%; object-position: 50% 50%; }
+}
 /* program tabs */
 .ptabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; max-width: 1080px; margin: 0 auto 18px; }
 .pt { appearance: none; cursor: pointer; text-align: left; padding: 20px 22px; border-radius: 22px; border: 1px solid rgba(143,243,232,.22); background: linear-gradient(170deg, rgba(10,44,50,.8), rgba(4,16,20,.92)); color: #fff; font: inherit; transition: transform .3s var(--ease), border-color .3s, background .3s, box-shadow .3s; }
@@ -2650,7 +2656,7 @@ body.editing .rv.pre { opacity: 1 !important; transform: none !important; }
             <canvas class="hc-cv" id="hcCv" role="img" aria-label="An F1 driver in the cockpit. Move across him to reveal a FundingRock trader at his trading rig: the same race, simulated."></canvas>
             <div class="hc-split" id="hcSplit" role="img" aria-label="Move across the image: on one side an F1 driver in the cockpit, on the other a FundingRock trader at his trading desk. The same race, simulated.">
               <video class="hs-car hs-v" src="assets/hc/car-v1.mp4" poster="assets/hc/car-v1.jpg" muted loop playsinline autoplay preload="auto" aria-hidden="true"></video>
-              <video class="hs-desk hs-v" src="assets/hc/desk-v1b.mp4" poster="assets/hc/desk-v1b.jpg" muted loop playsinline autoplay preload="auto" aria-hidden="true"></video>
+              <div class="hs-desk hs-w"><video class="hs-v" src="assets/hc/desk-v1b.mp4" poster="assets/hc/desk-v1b.jpg" muted loop playsinline autoplay preload="auto" aria-hidden="true"></video></div>
               <div class="hs-line"><span class="hs-tag l">Simulated</span><i></i><span class="hs-tag r">Race</span></div>
             </div>
             
