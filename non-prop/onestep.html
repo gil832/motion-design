@@ -2146,6 +2146,28 @@ body.hev #drop .sh .eyebrow { display: none !important; font-size: 14px; letter-
   .osh-ft .buy { justify-content: center; }
 }
 
+/* 1-Step: phase labels */
+.kr-ph { display: flex; align-items: center; gap: 14px; margin-bottom: 22px; }
+.kr-pt { display: inline-flex; align-items: center; gap: 10px; padding: 10px 16px 10px 10px; border-radius: 999px; border: 1px solid rgba(217,255,0,.45); background: rgba(217,255,0,.06); font-size: 15px; font-weight: 600; color: #fff; white-space: nowrap; }
+.kr-pt i { font-style: normal; padding: 4px 10px; border-radius: 999px; background: var(--lime); color: #0a0a0a; font-size: 11.5px; letter-spacing: .1em; text-transform: uppercase; }
+.kr-p2 { border-color: rgba(0,216,195,.4); background: rgba(0,216,195,.06); }
+.kr-p2 i { background: rgba(0,216,195,.9); }
+.kr-pa { flex: 1; height: 1px; min-width: 24px; background: linear-gradient(90deg, rgba(217,255,0,.6), rgba(0,216,195,.6)); position: relative; }
+.kr-pa::after { content: ""; position: absolute; right: -1px; top: -4px; border: 4.5px solid transparent; border-left: 7px solid rgba(0,216,195,.8); border-right: 0; }
+.kr-lb { margin: 0 0 14px; font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: var(--lime); }
+.kr-lb2 { margin-top: 10px; padding-top: 22px; border-top: 1px solid rgba(255,255,255,.08); color: #2ee6d2; }
+.kr-g.kr-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.pc1-list .pl-g { grid-column: 1 / -1; display: flex; align-items: center; gap: 10px; padding: 22px 0 6px; border-bottom: 0; justify-content: flex-start; font-size: 17px; font-weight: 600; color: #fff; }
+.pc1-list .pl-g i { font-style: normal; padding: 4px 10px; border-radius: 999px; background: var(--lime); color: #0a0a0a; font-size: 11.5px; letter-spacing: .1em; text-transform: uppercase; }
+.pc1-list .pl-g2 i { background: rgba(0,216,195,.9); }
+.rk-ph { display: inline-block; margin-left: 8px; padding: 3px 9px; border-radius: 999px; background: var(--lime); color: #0a0a0a; font-size: 11px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; vertical-align: 3px; }
+@media (max-width: 900px) {
+  .kr-ph { gap: 8px; } .kr-pt { font-size: 13px; padding: 7px 12px 7px 7px; gap: 7px; } .kr-pt i { font-size: 10px; padding: 3px 7px; }
+  .kr-g.kr-5 { grid-template-columns: 1fr 1fr; }
+  .kr-g.kr-5 > div:nth-child(-n+2) { border-top: 0; }
+  .kr-lb { font-size: 11.5px; }
+}
+@media (max-width: 600px) { .kr-ph { flex-direction: column; align-items: flex-start; gap: 6px; } .kr-pa { flex: none; width: 1px; height: 16px; min-width: 0; margin-left: 22px; background: linear-gradient(180deg, rgba(217,255,0,.6), rgba(0,216,195,.6)); } .kr-pa::after { right: auto; left: -4px; top: auto; bottom: -1px; border: 4.5px solid transparent; border-top: 7px solid rgba(0,216,195,.8); border-bottom: 0; } }
 /* program tabs */
 .ptabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; max-width: 1080px; margin: 0 auto 18px; }
 .pt { appearance: none; cursor: pointer; text-align: left; padding: 20px 22px; border-radius: 22px; border: 1px solid rgba(143,243,232,.22); background: linear-gradient(170deg, rgba(10,44,50,.8), rgba(4,16,20,.92)); color: #fff; font: inherit; transition: transform .3s var(--ease), border-color .3s, background .3s, box-shadow .3s; }
@@ -2589,7 +2611,7 @@ body.editing .rv.pre { opacity: 1 !important; transform: none !important; }
         <div class="hc-grid">
           <div class="hc-copy">
             <p class="hc-type" aria-label="Take your gold, indices, forex or crypto trading to a bigger account"><span aria-hidden="true">Take your <b id="hcType">gold</b><i class="hc-caret"></i> trading to a bigger account.</span></p>
-            <span class="hc-badge"><i></i>FundingRock 1-Step Challenge · From $50</span>
+            <span class="hc-badge"><i></i>Phase 1: The Challenge · From $50</span>
             <h1 class="hc-h"><span class="hc-l1">$10K Simulated Trading Account.</span><span class="hc-l2 grad">For Just $120.</span></h1>
             <p class="hc-sub"><span>Trade in a simulated environment, without putting your savings on the line. Meet the program requirements and qualify for performance-based Rewards.</span></p>
             <div class="hc-cta">
@@ -2604,8 +2626,8 @@ body.editing .rv.pre { opacity: 1 !important; transform: none !important; }
           <div class="hc-vis" id="hcVis">
             <canvas class="hc-cv" id="hcCv" role="img" aria-label="An F1 driver in the cockpit. Move across him to reveal a FundingRock trader at his trading rig: the same race, simulated."></canvas>
             <div class="hc-split" id="hcSplit" role="img" aria-label="Move across the image: on one side an F1 driver in the cockpit, on the other a FundingRock trader at his trading desk. The same race, simulated.">
-              <img class="hs-car" src="assets/hc/car-real.jpg" alt="" draggable="false">
-              <img class="hs-desk" src="assets/hc/desk-real.jpg" alt="" draggable="false">
+              <img class="hs-car" src="assets/hc/car-v1.jpg" alt="" draggable="false">
+              <img class="hs-desk" src="assets/hc/desk-v1.jpg" alt="" draggable="false">
               <div class="hs-line"><span class="hs-tag l">Simulated</span><i></i><span class="hs-tag r">Race</span></div>
             </div>
             
@@ -2823,27 +2845,30 @@ body.editing .rv.pre { opacity: 1 !important; transform: none !important; }
           <div><span>Your Reward Share</span><b>80%</b><em>95% with add-on</em></div>
         </div>
         <div class="pc1-kr" id="pcKr">
-          <div class="kr-g"><div><span>Profit target</span><b class="tnum" id="kT">10%</b><em>$1,000 on $10K</em></div><div><span>Daily loss</span><b class="tnum" id="kD">3%</b><em>$300 on $10K</em></div><div><span>Maximum loss</span><b class="tnum" id="kM">6%</b><em>Trailing · $600 on $10K</em></div><div><span>News trading</span><b class="tnum">Restricted</b><em>2 min around high-impact news</em></div><div><span>Rewards</span><b class="tnum">14 days</b><em>First Reward, 5 days with add-on</em></div><div><span>Reward Share</span><b class="tnum">95%</b><em>80% standard, 95% add-on</em></div></div>
-          <div class="kr-g kr-x" id="krX" hidden><div><span>Weekend holding</span><b class="tnum">Add-on</b></div><div><span>Consistency</span><b class="tnum">None</b><em>In the challenge · 30% on Prime</em></div><div><span>Time limit</span><b class="tnum">None</b><em>Take as long as you need</em></div><div><span>Automation</span><b class="tnum">Own EAs</b><em>With source code</em></div><div><span>Min. Reward</span><b class="tnum">$100</b></div><div><span>Markets</span><b class="tnum">5</b><em>Forex to crypto</em></div></div>
+          <div class="kr-ph"><span class="kr-pt"><i>Phase 1</i>The Challenge</span><span class="kr-pa" aria-hidden="true"></span><span class="kr-pt kr-p2"><i>After you pass</i>Prime account</span></div><div class="kr-lb">Phase 1 · The Challenge</div><div class="kr-g"><div><span>Profit target</span><b class="tnum" id="kT">10%</b><em>$1,000 on $10K</em></div><div><span>Daily loss</span><b class="tnum" id="kD">3%</b><em>$300 on $10K</em></div><div><span>Maximum loss</span><b class="tnum" id="kM">6%</b><em>Trailing · $600 on $10K</em></div><div><span>Time limit</span><b class="tnum">None</b><em>Take as long as you need</em></div><div><span>News trading</span><b class="tnum">Restricted</b><em>2 min around high-impact news</em></div><div><span>Consistency</span><b class="tnum">None</b><em>No consistency rule in Phase 1</em></div></div><div class="kr-lb kr-lb2">Prime account · after you pass</div><div class="kr-g kr-5"><div><span>Prime account</span><b class="tnum">48h</b><em>Within 48h of approval</em></div><div><span>Rewards</span><b class="tnum">14 days</b><em>First Reward, 5 days with add-on</em></div><div><span>Reward Share</span><b class="tnum">95%</b><em>80% standard, 95% add-on</em></div><div><span>Consistency</span><b class="tnum">30%</b><em>On Reward requests</em></div><div><span>Min. Reward</span><b class="tnum">$100</b></div></div><div class="kr-g kr-x kr-5" id="krX" hidden><div><span>Lower target</span><b class="tnum">8%</b><em>With add-on</em></div><div><span>Weekend holding</span><b class="tnum">Add-on</b></div><div><span>Automation</span><b class="tnum">Own EAs</b><em>With source code</em></div><div><span>Platforms</span><b class="tnum">2</b><em>TradeLocker · cTrader</em></div><div><span>Markets</span><b class="tnum">5</b><em>Forex to crypto</em></div></div>
           <button type="button" class="kr-more" id="krMore" aria-expanded="false" aria-controls="krX"><span>Show more rules</span><b aria-hidden="true">+</b></button>
         </div>
         <div class="pc1-list" id="pcList">
           <div class="pl-h"><i></i>Every rule</div>
           <dl>
+            <div class="pl-g"><i>Phase 1</i>The Challenge</div>
             <div><dt>Profit target</dt><dd>10% (8% with add-on)</dd></div>
             <div><dt>Daily loss limit</dt><dd class="tnum" id="pcD2">3% · $300</dd></div>
             <div><dt>Max loss</dt><dd class="tnum" id="pcM2">6% · $600</dd></div>
-            <div><dt>Reward Share</dt><dd>Up to 95%</dd></div>
+            <div><dt>Max loss type</dt><dd>Trailing</dd></div>
+            <div><dt>Time limit</dt><dd>None</dd></div>
             <div><dt>News trading</dt><dd>Restricted ±2 min</dd></div>
-            <div><dt>Rewards</dt><dd>Every 14 days</dd></div>
-            <div class="pl-x"><dt>Max loss type</dt><dd>Trailing</dd></div>
+            <div class="pl-x"><dt>Consistency</dt><dd>None</dd></div>
             <div class="pl-x"><dt>Expert advisors</dt><dd>Allowed</dd></div>
             <div class="pl-x"><dt>Platforms</dt><dd>TradeLocker · cTrader</dd></div>
-            <div class="pl-x"><dt>Minimum Reward</dt><dd>$100</dd></div>
-            <div class="pl-x"><dt>Standard share</dt><dd>80%, or 95% with add-on</dd></div>
-            <div class="pl-x"><dt>Consistency</dt><dd>None, 30% on Prime</dd></div>
             <div class="pl-x"><dt>Weekend holding</dt><dd>Add-on</dd></div>
-            <div class="pl-x"><dt>Time limit</dt><dd>None</dd></div><div class="pl-x"><dt>Prime account</dt><dd>Within 48h of approval</dd></div>
+            <div class="pl-g pl-g2"><i>After you pass</i>Prime account</div>
+            <div><dt>Prime account</dt><dd>Within 48h of approval</dd></div>
+            <div><dt>Reward Share</dt><dd>Up to 95%</dd></div>
+            <div><dt>Rewards</dt><dd>Every 14 days</dd></div>
+            <div class="pl-x"><dt>Standard share</dt><dd>80%, or 95% with add-on</dd></div>
+            <div class="pl-x"><dt>Consistency</dt><dd>30%</dd></div>
+            <div class="pl-x"><dt>Minimum Reward</dt><dd>$100</dd></div>
           </dl>
           <button type="button" class="pl-more" id="pcMore" aria-expanded="false"><span>Show more rules</span><b aria-hidden="true">+</b></button>
         </div>
@@ -2879,7 +2904,7 @@ body.editing .rv.pre { opacity: 1 !important; transform: none !important; }
         </div>
         <ol class="osh-l">
           <li><span class="osh-n">01</span><div class="osh-t"><b>Choose Your Account</b><span>$5K to $100K, one challenge fee</span></div><div class="osh-v"><i class="pill">$10K</i><i class="pill on">$25K</i><i class="pill">$50K</i></div></li>
-          <li><span class="osh-n">02</span><div class="osh-t"><b>Hit 10%</b><span>Reach the profit target, no time limit</span></div><div class="osh-v"><svg class="spark" viewBox="0 0 110 30" aria-hidden="true"><path d="M2 24 L16 20 L28 23 L42 15 L54 17 L68 10 L80 12 L94 6 L108 3"/></svg></div></li>
+          <li><span class="osh-n">02</span><div class="osh-t"><b>Pass Phase 1</b><span>Hit the 10% target, no time limit</span></div><div class="osh-v"><svg class="spark" viewBox="0 0 110 30" aria-hidden="true"><path d="M2 24 L16 20 L28 23 L42 15 L54 17 L68 10 L80 12 L94 6 L108 3"/></svg></div></li>
           <li><span class="osh-n">03</span><div class="osh-t"><b>Complete KYC</b><span>Verify and sign your Trader Agreement</span></div><div class="osh-v"><i class="tag ok">✓ Verified</i></div></li>
           <li><span class="osh-n">04</span><div class="osh-t"><b>Keep Up To 95%</b><span>Prime account, Rewards every 14 days</span></div><div class="osh-v"><i class="tag rw">Reward</i></div></li>
         </ol>
@@ -3088,7 +3113,7 @@ body.editing .rv.pre { opacity: 1 !important; transform: none !important; }
       <div class="rgrid rv">
         <article class="rk"><span class="rk-k">Daily loss limit</span><div class="rk-v"><b class="tnum">3%</b><em class="tnum">$1,500</em></div><p>Per trading day.</p><div class="rk-b"><span>Your broker</span><i>You set it, or not</i></div></article>
         <article class="rk"><span class="rk-k">Max loss</span><div class="rk-v"><b class="tnum">6%</b><em class="tnum">$3,000</em></div><p>Trails your highest balance, then locks at your start balance after your first Reward request.</p><div class="rk-b"><span>Your broker</span><i><span class="r">Your whole balance</span></i></div></article>
-        <article class="rk"><span class="rk-k">Profit target</span><div class="rk-v"><b class="tnum">10%</b><em class="tnum">$5,000</em></div><p>Hit it once, with no time limit.</p><div class="rk-b"><span>Your broker</span><i>None</i></div></article>
+        <article class="rk"><span class="rk-k">Profit target <small class="rk-ph">Phase 1</small></span><div class="rk-v"><b class="tnum">10%</b><em class="tnum">$5,000</em></div><p>Hit it once, with no time limit.</p><div class="rk-b"><span>Your broker</span><i>None</i></div></article>
         <article class="rk"><span class="rk-k">Consistency</span><div class="rk-v"><b class="tnum">15%</b></div><p>When you request a Reward, no single day can be more than 15% of your total profit.</p><div class="rk-b"><span>Your broker</span><i>None</i></div></article>
         <article class="rk"><span class="rk-k">Weekend holding</span><div class="rk-v"><b class="tnum">+$53</b><em class="tnum">add-on</em></div><p>15% of the fee, if you want to hold over the weekend.</p><div class="rk-b"><span>Your broker</span><i>Yes</i></div></article>
         <article class="rk"><span class="rk-k">Your share</span><div class="rk-v"><b class="tnum">80%</b><em class="tnum">Reward Share</em></div><p>95% with the add-on.</p><div class="rk-b"><span>Your broker</span><i>100%, of your own money</i></div></article>
@@ -3704,8 +3729,8 @@ body.editing .rv.pre { opacity: 1 !important; transform: none !important; }
   /* Hero E: the simplified page. Swaps a few lines of copy; everything else is CSS under body.hev */
   (function () {
     var SW = [
-      [".hc-h", '<span class="hc-l1">You Don\'t Need A Fortune</span><span class="hc-l2 grad">To Start Trading.</span>'],
-      [".hc-sub", "<span>One simulated challenge, one 10% target, no time limit. Pass it and get a Prime account, with the opportunity to qualify for real performance-based Rewards.</span>"],
+      [".hc-h", '<span class="hc-l1">Are You a Trader?</span><span class="hc-l2 grad">Prove It. Get Rewarded.</span>'],
+      [".hc-sub", "<span>Trade a simulated account and hit a 10% target. Pass Phase 1 and you move to a Prime account, where you earn Rewards with a Reward Share of up to 95%.</span>"],
       [".mx-sub", "A whole new way to experience trading."],
       ["#stMx", '<span class="t">Big</span> <span class="h">opportunity.</span><br><span class="t">Small</span> <span class="h lime">price to start.</span>'],
       ["#ways .sh h2:not(.ways2)", '<span class="slot" data-r="0"><i><b>$10K</b><b>$25K</b><b>$50K</b><b>$10K</b><b>$25K</b><b>$50K</b><b>$10K</b><b>$25K</b><b>$50K</b><b>$10K</b><b>$25K</b><b>$50K</b><b>$10K</b><b>$25K</b><b>$50K</b><b>$10K</b><b>$25K</b><b>$50K</b></i></span> Simulated Trading Account.<br><span class="sl-p">For Just <span class="slot" data-r="1"><i><b>$120</b><b>$200</b><b>$350</b><b>$120</b><b>$200</b><b>$350</b><b>$120</b><b>$200</b><b>$350</b><b>$120</b><b>$200</b><b>$350</b><b>$120</b><b>$200</b><b>$350</b><b>$120</b><b>$200</b><b>$350</b></i></span>.</span>'],
@@ -3723,7 +3748,7 @@ body.editing .rv.pre { opacity: 1 !important; transform: none !important; }
       ["#rules .sh h2", 'The rules. <span class="grad">Short and simple.</span>'],
       ["#rules .rk-max .rk-v", '<b class="tnum"><small class="rk-from">From</small> $50</b><em>challenge fee, 1-Step</em>'],
       ["#rules .rk-max .rk-note", "Your fee is the most you can lose. Each account size has its own fee."],
-      ["#rules .sh p", "One target and two loss limits. Hit the target to pass. Break a limit, and the account closes."],
+      ["#rules .sh p", "Phase 1 is one target and two loss limits. Hit the 10% target to pass and move to your Prime account. Break a limit, and the account closes."],
       ["#end h2", 'Start trading. <span class="grad">Today.</span>'],
       ["#endP", "Pick a challenge, hit 10%, and get your Prime account. A real team in Nicosia is here to back you."]
     ];
