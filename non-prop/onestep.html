@@ -2168,6 +2168,29 @@ body.hev #drop .sh .eyebrow { display: none !important; font-size: 14px; letter-
   .kr-lb { font-size: 11.5px; }
 }
 @media (max-width: 600px) { .kr-ph { flex-direction: column; align-items: flex-start; gap: 6px; } .kr-pa { flex: none; width: 1px; height: 16px; min-width: 0; margin-left: 22px; background: linear-gradient(180deg, rgba(217,255,0,.6), rgba(0,216,195,.6)); } .kr-pa::after { right: auto; left: -4px; top: auto; bottom: -1px; border: 4.5px solid transparent; border-top: 7px solid rgba(0,216,195,.8); border-bottom: 0; } }
+/* 1-Step: simple two-step pricing */
+.ps2 { display: grid; grid-template-columns: 1fr 56px 1fr; align-items: stretch; }
+.ps2-c { padding: 26px 28px; border-radius: 22px; border: 1px solid rgba(217,255,0,.28); background: linear-gradient(160deg, rgba(217,255,0,.07), rgba(255,255,255,.015) 60%); display: grid; align-content: start; gap: 12px; }
+.ps2-p { border-color: rgba(0,216,195,.3); background: linear-gradient(160deg, rgba(0,216,195,.09), rgba(255,255,255,.015) 60%); }
+.ps2-t { display: inline-flex; align-items: center; gap: 10px; font-size: 16px; font-weight: 600; color: #fff; }
+.ps2-t i { font-style: normal; padding: 4px 10px; border-radius: 999px; background: var(--lime); color: #0a0a0a; font-size: 11.5px; letter-spacing: .1em; text-transform: uppercase; }
+.ps2-p .ps2-t i { background: #2ee6d2; }
+.ps2-big { font-size: clamp(36px, 3.6vw, 52px); font-weight: 600; letter-spacing: -.04em; line-height: 1; color: #fff; }
+.ps2-c p { margin: 0; font-size: 16px; line-height: 1.45; color: rgba(255,255,255,.72); }
+.ps2-c ul { list-style: none; margin: 4px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.ps2-c li { padding: 7px 12px; border-radius: 999px; border: 1px solid rgba(255,255,255,.14); font-size: 14px; color: rgba(255,255,255,.85); }
+.ps2-ar { display: grid; place-items: center; color: var(--lime); }
+.ps2-ar svg { width: 26px; height: 26px; }
+.ps2-all { display: table; margin: 22px auto 0; font-size: 15px; font-weight: 600; color: #fff; text-decoration: none; border-bottom: 1px solid rgba(217,255,0,.5); padding-bottom: 2px; }
+.ps2-all span { color: var(--lime); }
+.ps2-all:hover { border-bottom-color: var(--lime); }
+body.hfv .pc1-after { display: none !important; }
+@media (max-width: 900px) {
+  .ps2 { grid-template-columns: 1fr; }
+  .ps2-ar { height: 40px; } .ps2-ar svg { transform: rotate(90deg); }
+  .ps2-c { padding: 20px; }
+  .ps2-c p { font-size: 15px; }
+}
 /* program tabs */
 .ptabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; max-width: 1080px; margin: 0 auto 18px; }
 .pt { appearance: none; cursor: pointer; text-align: left; padding: 20px 22px; border-radius: 22px; border: 1px solid rgba(143,243,232,.22); background: linear-gradient(170deg, rgba(10,44,50,.8), rgba(4,16,20,.92)); color: #fff; font: inherit; transition: transform .3s var(--ease), border-color .3s, background .3s, box-shadow .3s; }
@@ -2845,8 +2868,12 @@ body.editing .rv.pre { opacity: 1 !important; transform: none !important; }
           <div><span>Your Reward Share</span><b>80%</b><em>95% with add-on</em></div>
         </div>
         <div class="pc1-kr" id="pcKr">
-          <div class="kr-ph"><span class="kr-pt"><i>Phase 1</i>The Challenge</span><span class="kr-pa" aria-hidden="true"></span><span class="kr-pt kr-p2"><i>After you pass</i>Prime account</span></div><div class="kr-lb">Phase 1 · The Challenge</div><div class="kr-g"><div><span>Profit target</span><b class="tnum" id="kT">10%</b><em>$1,000 on $10K</em></div><div><span>Daily loss</span><b class="tnum" id="kD">3%</b><em>$300 on $10K</em></div><div><span>Maximum loss</span><b class="tnum" id="kM">6%</b><em>Trailing · $600 on $10K</em></div><div><span>Time limit</span><b class="tnum">None</b><em>Take as long as you need</em></div><div><span>News trading</span><b class="tnum">Restricted</b><em>2 min around high-impact news</em></div><div><span>Consistency</span><b class="tnum">None</b><em>No consistency rule in Phase 1</em></div></div><div class="kr-lb kr-lb2">Prime account · after you pass</div><div class="kr-g kr-5"><div><span>Prime account</span><b class="tnum">48h</b><em>Within 48h of approval</em></div><div><span>Rewards</span><b class="tnum">14 days</b><em>First Reward, 5 days with add-on</em></div><div><span>Reward Share</span><b class="tnum">95%</b><em>80% standard, 95% add-on</em></div><div><span>Consistency</span><b class="tnum">30%</b><em>On Reward requests</em></div><div><span>Min. Reward</span><b class="tnum">$100</b></div></div><div class="kr-g kr-x kr-5" id="krX" hidden><div><span>Lower target</span><b class="tnum">8%</b><em>With add-on</em></div><div><span>Weekend holding</span><b class="tnum">Add-on</b></div><div><span>Automation</span><b class="tnum">Own EAs</b><em>With source code</em></div><div><span>Platforms</span><b class="tnum">2</b><em>TradeLocker · cTrader</em></div><div><span>Markets</span><b class="tnum">5</b><em>Forex to crypto</em></div></div>
-          <button type="button" class="kr-more" id="krMore" aria-expanded="false" aria-controls="krX"><span>Show more rules</span><b aria-hidden="true">+</b></button>
+          <div class="ps2">
+            <div class="ps2-c"><span class="ps2-t"><i>Phase 1</i>The Challenge</span><b class="ps2-big">Hit <span class="tnum" id="psT">$1,000</span></b><p>A 10% profit target on your <span id="psA">$10K</span> account. No time limit.</p><ul><li>3% daily loss limit</li><li>6% max loss</li></ul></div>
+            <div class="ps2-ar" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+            <div class="ps2-c ps2-p"><span class="ps2-t"><i>Then</i>Prime account</span><b class="ps2-big">Up to 95%</b><p>Reward Share on your Prime account, ready within 48h of approval.</p><ul><li>Rewards every 14 days</li><li>$100 minimum Reward</li></ul></div>
+          </div>
+          <a class="ps2-all" href="#rules">See every rule <span aria-hidden="true">↓</span></a>
         </div>
         <div class="pc1-list" id="pcList">
           <div class="pl-h"><i></i>Every rule</div>
@@ -4142,7 +4169,7 @@ body.editing .rv.pre { opacity: 1 !important; transform: none !important; }
       tween(sA, a, 500, function (v) { $("#pcA").textContent = fmt(v); }); sA = a;
       tween(sF, f, 500, function (v) { $("#pcF").textContent = fmt(v); }); sF = f;
       $("#pcD").textContent = "3% · " + fmt(a * .03); $("#pcM").textContent = "6% · " + fmt(a * .06);
-      if ($("#kD")) { $("#kD").nextElementSibling.textContent = fmt(a * .03) + " on " + K(a); $("#kM").nextElementSibling.textContent = "Trailing · " + fmt(a * .06) + " on " + K(a); if ($("#kT")) $("#kT").nextElementSibling.textContent = fmt(a * .10) + " on " + K(a); }
+      if ($("#psT")) { $("#psT").textContent = fmt(a * .10); $("#psA").textContent = K(a); }
       if ($("#pcD2")) { $("#pcD2").textContent = "3% · " + fmt(a * .03); $("#pcM2").textContent = "6% · " + fmt(a * .06); }
       $("#pcBuy").innerHTML = (document.body.classList.contains("hev") ? "Get the " + K(a) + " Challenge" : "Get the " + K(a) + " account") + ' <span class="ar" aria-hidden="true">→</span>';
       var c = chips[i]; if (c && c.scrollIntoView && innerWidth < 700) c.parentNode.scrollTo({ left: c.offsetLeft - c.parentNode.clientWidth / 2 + c.clientWidth / 2, behavior: "smooth" });
