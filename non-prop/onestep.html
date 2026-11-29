@@ -2193,9 +2193,10 @@ body.hfv .pc1-after { display: none !important; }
 }
 /* hero split: desk video sits in an unscaled wrapper so the split clip stays on the line */
 .hc-split .hs-w { position: absolute; inset: 0; overflow: hidden; }
-/* mobile: same close crop as desktop (eyes stay put, shoulders out of frame) */
-@media (max-width: 900px) {
-  .hc-split video { transform: scale(1.7); transform-origin: 50.8% 29.6%; object-position: 50% 50%; }
+/* desktop: taller hero visual so it shows the same wide framing as mobile (shoulders and wheel in shot) */
+@media (min-width: 901px) {
+  body.hev .hc-vis { height: clamp(520px, 52vw, 760px) !important; }
+  .hc-split img, .hc-split video { object-position: 50% 45%; }
 }
 /* program tabs */
 .ptabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; max-width: 1080px; margin: 0 auto 18px; }
