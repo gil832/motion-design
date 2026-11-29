@@ -219,7 +219,7 @@ body.hcv:not(.hdv) .hc-split { display: none; }
 body.hdv .hc-cv { display: none; }
 .hint-d { display: none; } body.hdv .hint-d { display: inline; } body.hdv .hint-c { display: none; }
 .hc-split { position: absolute; inset: 0; cursor: ew-resize; touch-action: pan-y; --x: 62%; -webkit-mask-image: radial-gradient(ellipse 50% 50% at 56% 46%, #000 38%, rgba(0,0,0,.75) 58%, rgba(0,0,0,.3) 80%, transparent 100%); mask-image: radial-gradient(ellipse 50% 50% at 56% 46%, #000 38%, rgba(0,0,0,.75) 58%, rgba(0,0,0,.3) 80%, transparent 100%); }
-.hc-split img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 100% 30%; user-select: none; }
+.hc-split img, .hc-split video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 100% 30%; user-select: none; }
 .hs-desk { clip-path: inset(0 calc(100% - var(--x)) 0 0); }
 .hs-line { position: absolute; top: 6%; bottom: 6%; left: var(--x); width: 0; }
 .hs-line::before { content: ""; position: absolute; top: 0; bottom: 0; left: -1px; width: 2px; background: linear-gradient(180deg, transparent, var(--lime) 14%, var(--lime) 86%, transparent); box-shadow: 0 0 18px 2px rgba(217,255,0,.55); }
@@ -2649,8 +2649,8 @@ body.editing .rv.pre { opacity: 1 !important; transform: none !important; }
           <div class="hc-vis" id="hcVis">
             <canvas class="hc-cv" id="hcCv" role="img" aria-label="An F1 driver in the cockpit. Move across him to reveal a FundingRock trader at his trading rig: the same race, simulated."></canvas>
             <div class="hc-split" id="hcSplit" role="img" aria-label="Move across the image: on one side an F1 driver in the cockpit, on the other a FundingRock trader at his trading desk. The same race, simulated.">
-              <img class="hs-car" src="assets/hc/car-v1.jpg" alt="" draggable="false">
-              <img class="hs-desk" src="assets/hc/desk-v1.jpg" alt="" draggable="false">
+              <video class="hs-car hs-v" src="assets/hc/car-v1.mp4" poster="assets/hc/car-v1.jpg" muted loop playsinline autoplay preload="auto" aria-hidden="true"></video>
+              <video class="hs-desk hs-v" src="assets/hc/desk-v1a.mp4" poster="assets/hc/desk-v1a.jpg" muted loop playsinline autoplay preload="auto" aria-hidden="true"></video>
               <div class="hs-line"><span class="hs-tag l">Simulated</span><i></i><span class="hs-tag r">Race</span></div>
             </div>
             
@@ -4402,6 +4402,18 @@ body.editing .rv.pre { opacity: 1 !important; transform: none !important; }
     if (d.t === "edit") setEdit(!!d.on);
   });
   parent.postMessage({ fr: "np", t: "ready" }, "*");
+})();
+</script>
+<script>
+/* hero split videos: start together, stay in sync, still frame for reduced motion */
+(function () {
+  var v = document.querySelectorAll(".hs-v"); if (v.length < 2) return;
+  var a = v[0], b = v[1];
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) { a.removeAttribute("autoplay"); b.removeAttribute("autoplay"); a.pause(); b.pause(); return; }
+  function go() { if (a.readyState < 3 || b.readyState < 3) return; b.currentTime = a.currentTime = 0; a.play().catch(function(){}); b.play().catch(function(){}); }
+  a.addEventListener("canplaythrough", go, { once: true }); b.addEventListener("canplaythrough", go, { once: true });
+  setInterval(function () { if (!a.paused && Math.abs(a.currentTime - b.currentTime) > .08) b.currentTime = a.currentTime; }, 1000);
+  document.addEventListener("visibilitychange", function () { if (document.hidden) { a.pause(); b.pause(); } else { b.currentTime = a.currentTime; a.play().catch(function(){}); b.play().catch(function(){}); } });
 })();
 </script>
 </body>
