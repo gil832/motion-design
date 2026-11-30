@@ -2244,8 +2244,12 @@ html:not(.lab) #how, html:not(.lab) #story { display: none; } /* the road tells 
 .ac3-big i { font-style: normal; font-size: 18px; color: rgba(255,255,255,.55); }
 @media (min-width: 901px) {
   .ac3 { height: 400vh; }
-  .ac3-pin { position: sticky; top: 0; height: 100vh; }
+  /* pinned just under the nav, content from the top: no empty band above the first step */
+  .ac3-pin { position: sticky; top: 72px; height: calc(100vh - 72px); align-items: start; padding-top: clamp(16px, 3vh, 36px); }
+  .ac3-vis { max-height: calc(100vh - 140px); }
 }
+#acts.road4 { padding-top: clamp(48px, 6vw, 88px); }
+#acts .sh { margin-bottom: clamp(8px, 2vh, 24px); }
 @media (max-width: 900px) {
   .ac3-pin { grid-template-columns: 1fr; }
   .ac3-vis { display: none; }
