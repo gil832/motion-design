@@ -2780,7 +2780,7 @@ body.editing .rv.pre { opacity: 1 !important; transform: none !important; }
               <h2 class="sbn-h">Big opportunity.<br><span>Small price.</span></h2>
               <p class="sbn-p">One simulated challenge from $5K to $100K. One 10% target, no time limit.</p>
               <div class="sbn-a">
-                <span class="sbn-chip"><i>Instant</i><b>From $70</b><em aria-hidden="true">✦</em></span>
+                <span class="sbn-chip"><i>1-Step</i><b>From $50</b><em aria-hidden="true">✦</em></span>
                 <a class="buy lg sbn-go" href="#ways">Choose your account <span class="ar" aria-hidden="true">→</span></a>
               </div>
             </div>
@@ -2804,7 +2804,7 @@ body.editing .rv.pre { opacity: 1 !important; transform: none !important; }
               <h2 class="sbn-h">Trade well.<br><span>Get rewarded.</span></h2>
               <p class="sbn-p">Meet the requirements and request a Reward: 80% standard, 95% with the add-on.</p>
               <div class="sbn-a">
-                <span class="sbn-chip"><i>Rewards</i><b>Instant requests</b><em aria-hidden="true">✦</em></span>
+                <span class="sbn-chip"><i>Rewards</i><b>Every 14 days</b><em aria-hidden="true">✦</em></span>
                 <a class="buy lg sbn-go" href="#ways">Choose your account <span class="ar" aria-hidden="true">→</span></a>
               </div>
             </div>
@@ -4461,6 +4461,23 @@ body.editing .rv.pre { opacity: 1 !important; transform: none !important; }
       });
     }
   });
+})();
+</script>
+<script>
+/* lab mode: ?only=story,how shows just those sections (live, same CSS and JS) for the story canvas */
+(function () {
+  var q = (location.search.match(/[?&]only=([a-z,]+)/) || [])[1]; if (!q) return;
+  var keep = q.split(",").map(function (id) { return document.getElementById(id); }).filter(Boolean); if (!keep.length) return;
+  document.documentElement.classList.add("lab");
+  keep.forEach(function (el) {
+    for (var n = el; n && n !== document.body; n = n.parentElement) {
+      [].forEach.call(n.parentElement.children, function (s) {
+        if (s === n || /^(SCRIPT|STYLE|LINK|META)$/.test(s.tagName) || keep.some(function (k) { return s.contains(k); })) return;
+        s.style.display = "none";
+      });
+    }
+  });
+  keep.forEach(function (el) { el.style.paddingTop = "clamp(48px, 6vw, 96px)"; });
 })();
 </script>
 </body>
