@@ -59,7 +59,7 @@ body.v-desk .stage { background: #000; }
     <div class="seg" data-k="page"><button type="button" data-v="onestep">1-Step</button><button type="button" data-v="instant">Instant</button></div>
     <div class="vp-l">Headline</div>
     <div class="seg" data-k="h1" id="segH1"><button type="button" data-v="pro">Pro</button><button type="button" data-v="elite">Elite</button><button type="button" data-v="prime">Prime</button><button type="button" data-v="gopro">Go Pro</button></div>
-    <div class="seg" data-k="h1i" id="segH1i"><button type="button" data-v="cap">$10K for $120</button><button type="button" data-v="skills">Skills</button><button type="button" data-v="lose">Max loss</button><button type="button" data-v="now">No waiting</button></div>
+    <div class="seg" data-k="h1i" id="segH1i"><button type="button" data-v="got">Got the skills</button><button type="button" data-v="skilled">Skilled trader?</button><button type="button" data-v="skills">Skills not savings</button><button type="button" data-v="cap">$10K for $120</button></div>
     <div class="vp-l">Hero</div>
     <div class="seg" data-k="motion"><button type="button" data-v="moving">Moving</button><button type="button" data-v="still">Still</button></div>
     <div class="vp-row-view">
@@ -73,9 +73,9 @@ body.v-desk .stage { background: #000; }
 <script>
 (function () {
   var f = document.getElementById("f"), frame = document.getElementById("frame"), vp = document.getElementById("vp"), btn = document.getElementById("vpBtn");
-  var S = { page: "onestep", h1: "pro", h1i: "cap", motion: "moving", view: "screen" };
+  var S = { page: "onestep", h1: "pro", h1i: "got", motion: "moving", view: "screen" };
   try { var saved = JSON.parse(localStorage.getItem("osVersions") || "null"); if (saved) for (var k in S) if (saved[k]) S[k] = saved[k]; } catch (e) {}
-  if (["cap","skills","lose","now"].indexOf(S.h1i) < 0) S.h1i = "cap";
+  if (["got","skilled","skills","cap"].indexOf(S.h1i) < 0) S.h1i = "got";
   var SRC = { onestep: "onestep.html", instant: "site.html?hero=g" };
 
   function post(m) { try { f.contentWindow.postMessage(m, "*"); } catch (e) {} }
