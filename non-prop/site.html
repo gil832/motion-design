@@ -219,7 +219,7 @@ body.hcv:not(.hdv) .hc-split { display: none; }
 body.hdv .hc-cv { display: none; }
 .hint-d { display: none; } body.hdv .hint-d { display: inline; } body.hdv .hint-c { display: none; }
 .hc-split { position: absolute; inset: 0; cursor: ew-resize; touch-action: pan-y; --x: 62%; -webkit-mask-image: radial-gradient(ellipse 50% 50% at 56% 46%, #000 38%, rgba(0,0,0,.75) 58%, rgba(0,0,0,.3) 80%, transparent 100%); mask-image: radial-gradient(ellipse 50% 50% at 56% 46%, #000 38%, rgba(0,0,0,.75) 58%, rgba(0,0,0,.3) 80%, transparent 100%); }
-.hc-split img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 100% 30%; user-select: none; }
+.hc-split img, .hc-split video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 100% 30%; user-select: none; }
 .hs-desk { clip-path: inset(0 calc(100% - var(--x)) 0 0); }
 .hs-line { position: absolute; top: 6%; bottom: 6%; left: var(--x); width: 0; }
 .hs-line::before { content: ""; position: absolute; top: 0; bottom: 0; left: -1px; width: 2px; background: linear-gradient(180deg, transparent, var(--lime) 14%, var(--lime) 86%, transparent); box-shadow: 0 0 18px 2px rgba(217,255,0,.55); }
@@ -2109,6 +2109,13 @@ body.hev #drop .sh .eyebrow { display: none !important; font-size: 14px; letter-
   body.hev .gm-big { font-size: clamp(56px, 6.4vw, 96px) !important; }
 }
 
+/* hero split: desk video sits in an unscaled wrapper so the split clip stays on the line */
+.hc-split .hs-w { position: absolute; inset: 0; overflow: hidden; }
+/* desktop: taller hero visual so it shows the same wide framing as mobile (shoulders and wheel in shot) */
+@media (min-width: 901px) {
+  body.hev .hc-vis { height: clamp(520px, 52vw, 760px) !important; }
+  .hc-split img, .hc-split video { object-position: 50% 45%; }
+}
 /* program tabs */
 .ptabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; max-width: 1080px; margin: 0 auto 18px; }
 .pt { appearance: none; cursor: pointer; text-align: left; padding: 20px 22px; border-radius: 22px; border: 1px solid rgba(143,243,232,.22); background: linear-gradient(170deg, rgba(10,44,50,.8), rgba(4,16,20,.92)); color: #fff; font: inherit; transition: transform .3s var(--ease), border-color .3s, background .3s, box-shadow .3s; }
@@ -2567,8 +2574,8 @@ body.editing .rv.pre { opacity: 1 !important; transform: none !important; }
           <div class="hc-vis" id="hcVis">
             <canvas class="hc-cv" id="hcCv" role="img" aria-label="An F1 driver in the cockpit. Move across him to reveal a FundingRock trader at his trading rig: the same race, simulated."></canvas>
             <div class="hc-split" id="hcSplit" role="img" aria-label="Move across the image: on one side an F1 driver in the cockpit, on the other a FundingRock trader at his trading desk. The same race, simulated.">
-              <img class="hs-car" src="assets/hc/car-real.jpg" alt="" draggable="false">
-              <img class="hs-desk" src="assets/hc/desk-real.jpg" alt="" draggable="false">
+              <video class="hs-car hs-v" src="assets/hc/car-v1.mp4" poster="assets/hc/car-v1.jpg" muted loop playsinline autoplay preload="auto" aria-hidden="true"></video>
+              <div class="hs-desk hs-w"><video class="hs-v" src="assets/hc/desk-v1b.mp4" poster="assets/hc/desk-v1b.jpg" muted loop playsinline autoplay preload="auto" aria-hidden="true"></video></div>
               <div class="hs-line"><span class="hs-tag l">Simulated</span><i></i><span class="hs-tag r">Race</span></div>
             </div>
             
@@ -3382,26 +3389,32 @@ body.editing .rv.pre { opacity: 1 !important; transform: none !important; }
   /* Hero C: a split-line reveal. A thin lime line follows the pointer; left of it is the trader at his desk, right of it the driver. */
   (function () {
     var vis = $("#hcVis"), sp = $("#hcSplit"); if (!vis || !sp) return;
-    var x = .62, tx = .62, user = false, t0 = performance.now(), on = true, intro = 0;
+    var x = .62, tx = .62, user = false, t0 = performance.now(), on = true, intro = 0, last = 0;
+    var P = 2400, A = .26; /* sway period (ms per radian) and amplitude: slow, even, no surprises */
     function set(v) { sp.style.setProperty("--x", (v * 100).toFixed(2) + "%"); }
+    /* re-anchor the sway so it continues from where the line is now, moving the way it was going */
+    function anchor(now) { t0 = now - Math.asin(Math.max(-1, Math.min(1, (x - .5) / A))) * P; }
     /* opener: start fully on the driver, sweep the line across to reveal the trader, then hand over to the idle sway */
-    window.npSplitIntro = function () { if (reduce) return; intro = performance.now(); user = false; x = tx = .03; set(x); if (!on) { on = true; requestAnimationFrame(frame); } };
+    window.npSplitIntro = function () { if (reduce) return; intro = performance.now(); user = false; x = tx = .03; set(x); if (!on) { on = true; last = 0; requestAnimationFrame(frame); } };
     function frame(now) {
+      var dt = last ? Math.min(now - last, 50) : 16; last = now;
       if (intro) {
         var k = Math.min(Math.max((now - intro - 500) / 1700, 0), 1), e = 1 - Math.pow(1 - k, 4);
         x = tx = .03 + (.62 - .03) * e; set(x);
-        if (k >= 1) { intro = 0; t0 = now - Math.asin((.62 - .5) / .26) * 1900; }
+        if (k >= 1) { intro = 0; anchor(now); }
         if (on) requestAnimationFrame(frame); return;
       }
-      if (!user && !reduce) tx = .5 + Math.sin((now - t0) / 1900) * .26;
-      x += (tx - x) * (user ? .12 : .07); set(x);
-      if (on) requestAnimationFrame(frame);
+      if (user) { x += (tx - x) * (1 - Math.exp(-dt / 90)); }      /* follow the pointer, same feel at any frame rate */
+      else if (!reduce) { x = .5 + Math.sin((now - t0) / P) * A; } /* idle: pure time-based sway, no easing lag to catch up */
+      set(x);
+      if (on) requestAnimationFrame(frame); else last = 0;
     }
     function pos(cx) { var r = sp.getBoundingClientRect(); return Math.max(.04, Math.min(.96, (cx - r.left) / r.width)); }
     sp.addEventListener("pointermove", function (e) { user = true; vis.classList.add("tried"); tx = pos(e.clientX); }, { passive: true });
-    sp.addEventListener("pointerleave", function () { user = false; t0 = performance.now() - Math.asin(Math.max(-1, Math.min(1, (x - .5) / .26))) * 1900; });
+    sp.addEventListener("pointerleave", function () { user = false; anchor(performance.now()); });
     sp.addEventListener("touchmove", function (e) { user = true; vis.classList.add("tried"); tx = pos(e.touches[0].clientX); }, { passive: true });
-    new IntersectionObserver(function (es) { var v = es[0].isIntersecting; if (v && !on) { on = true; requestAnimationFrame(frame); } on = v; }).observe(sp);
+    sp.addEventListener("touchend", function () { user = false; anchor(performance.now()); }, { passive: true });
+    new IntersectionObserver(function (es) { var v = es[0].isIntersecting; if (v && !on) { on = true; last = 0; anchor(performance.now()); requestAnimationFrame(frame); } on = v; }).observe(sp);
     set(x); if (reduce) set(.5); else requestAnimationFrame(frame);
   })();
 
@@ -4298,6 +4311,52 @@ body.editing .rv.pre { opacity: 1 !important; transform: none !important; }
     if (d.t === "edit") setEdit(!!d.on);
   });
   parent.postMessage({ fr: "np", t: "ready" }, "*");
+})();
+</script>
+<script>
+/* hero split videos: start together, stay in sync, still frame for reduced motion */
+(function () {
+  var v = document.querySelectorAll(".hs-v"); if (v.length < 2) return;
+  var a = v[0], b = v[1];
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) { a.removeAttribute("autoplay"); b.removeAttribute("autoplay"); a.pause(); b.pause(); return; }
+  function go() { if (a.readyState < 3 || b.readyState < 3) return; b.currentTime = a.currentTime = 0; a.play().catch(function(){}); b.play().catch(function(){}); }
+  a.addEventListener("canplaythrough", go, { once: true }); b.addEventListener("canplaythrough", go, { once: true });
+  setInterval(function () {
+    if (a.paused) return;
+    var d = a.currentTime - b.currentTime, L = a.duration || 5;
+    if (d > L / 2) d -= L; else if (d < -L / 2) d += L;           /* one clip just looped: compare across the seam */
+    if (Math.abs(d) > .5) { b.currentTime = a.currentTime; b.playbackRate = 1; return; } /* far out (tab was hidden): one clean jump */
+    b.playbackRate = Math.abs(d) < .02 ? 1 : 1 + Math.max(-.05, Math.min(.05, d * .5)); /* tiny, invisible speed nudge */
+  }, 500);
+  document.addEventListener("visibilitychange", function () { if (document.hidden) { a.pause(); b.pause(); } else { b.currentTime = a.currentTime; a.play().catch(function(){}); b.play().catch(function(){}); } });
+})();
+</script>
+<script>
+/* preview panel hook: the parent preview can switch the headline and the hero motion (fixed choices only) */
+(function () {
+  var H = {
+    pro: ["Trade Like a Pro.", "Get Rewarded Like One."],
+    elite: ["Not Every Trader Makes It.", "Will You?"],
+    prime: ["Prime Is Earned.", "Not Given."],
+    gopro: ["Go Pro.", "Get Rewarded."]
+  };
+  var still = false;
+  /* if the page's own autoplay or sync restarts a video while "Still" is chosen, stop it again */
+  document.querySelectorAll(".hs-v").forEach(function (v) { v.addEventListener("play", function () { if (still) { v.pause(); v.currentTime = 0; } }); });
+  addEventListener("message", function (e) {
+    var d = e.data; if (!d || d.fr !== "np") return;
+    if (d.t === "h1" && H[d.v]) {
+      var h = document.querySelector(".hc-h"); if (!h) return;
+      h.innerHTML = '<span class="hc-l1"></span><span class="hc-l2 grad"></span>';
+      h.children[0].textContent = H[d.v][0]; h.children[1].textContent = H[d.v][1];
+    }
+    if (d.t === "motion") {
+      still = d.v === "still";
+      document.querySelectorAll(".hs-v").forEach(function (v) {
+        if (still) { v.pause(); v.currentTime = 0; } else { v.play().catch(function () {}); }
+      });
+    }
+  });
 })();
 </script>
 </body>
