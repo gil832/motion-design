@@ -2198,6 +2198,51 @@ body.hfv .pc1-after { display: none !important; }
   body.hev .hc-vis { height: clamp(520px, 52vw, 760px) !important; }
   .hc-split img, .hc-split video { object-position: 50% 45%; }
 }
+/* 3-act story (lab option). Desktop: the section pins while three acts play over 300vh; mobile: acts stack. */
+#acts { display: none; }
+html.lab #acts { display: block; }
+.ac3 { position: relative; }
+.ac3-pin { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(32px, 5vw, 80px); align-items: center; max-width: 1240px; margin: 0 auto; padding: 0 clamp(20px, 4vw, 48px); }
+.ac3-rail { position: relative; display: flex; gap: 22px; list-style: none; margin: 0 0 clamp(28px, 4vh, 48px); padding: 0 0 14px; font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: rgba(255,255,255,.4); }
+.ac3-rail::before { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: rgba(255,255,255,.12); }
+.ac3-rail li { transition: color .4s; }
+.ac3-rail li.on { color: #fff; }
+.ac3-fill { position: absolute; left: 0; bottom: 0; height: 2px; width: 100%; background: var(--lime); transform-origin: 0 50%; transform: scaleX(var(--p, 0)); box-shadow: 0 0 12px rgba(217,255,0,.6); }
+.ac3-acts { display: grid; }
+.ac3-a { grid-area: 1 / 1; }
+.ac3-m { display: none; }
+.ac3-k { display: block; font-size: 13px; letter-spacing: .16em; text-transform: uppercase; color: var(--lime); }
+.ac3-a h3 { margin: 14px 0 0; font-size: clamp(40px, 4.4vw, 64px); line-height: 1; letter-spacing: -.04em; font-weight: 600; color: #fff; }
+.ac3-n { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 12px; margin: clamp(20px, 3vh, 32px) 0 0; }
+.ac3-n small { font-size: 18px; color: rgba(255,255,255,.6); }
+.ac3-n b { font-size: clamp(72px, 8vw, 120px); line-height: .9; letter-spacing: -.05em; font-weight: 600; background: linear-gradient(90deg, #a8fff4, #00d8c3 48%, #d9ff00); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.ac3-n em { flex-basis: 100%; font-style: normal; font-size: 15px; letter-spacing: .12em; text-transform: uppercase; color: rgba(255,255,255,.62); }
+.ac3-a p { margin: clamp(16px, 2.4vh, 24px) 0 0; max-width: 40ch; font-size: 18px; line-height: 1.5; color: rgba(255,255,255,.75); }
+.ac3-cta { display: flex; align-items: center; flex-wrap: wrap; gap: 14px 20px; margin-top: clamp(28px, 4vh, 44px); }
+.ac3-cta > span { font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: rgba(255,255,255,.5); }
+.ac3-vis { position: relative; aspect-ratio: 4 / 5; max-height: calc(100vh - 140px); justify-self: end; width: 100%; border-radius: 28px; overflow: hidden; border: 1px solid rgba(255,255,255,.1); background: #050b0d; box-shadow: 0 40px 100px -40px rgba(0,0,0,.9); }
+.ac3-vis img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transform: scale(1.06); transition: opacity .9s cubic-bezier(.16,1,.3,1), transform 1.6s cubic-bezier(.16,1,.3,1); }
+.ac3-vis img.on { opacity: 1; transform: scale(1); }
+.ac3-vis::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 55%, rgba(3,9,12,.75)); pointer-events: none; }
+.ac3-big { position: absolute; z-index: 2; left: 26px; bottom: 18px; display: flex; align-items: baseline; gap: 6px; color: #fff; }
+.ac3-big b { font-size: 64px; font-weight: 600; letter-spacing: -.05em; line-height: 1; }
+.ac3-big i { font-style: normal; font-size: 18px; color: rgba(255,255,255,.55); }
+@media (min-width: 901px) {
+  .ac3 { height: 300vh; }
+  .ac3-pin { position: sticky; top: 0; height: 100vh; }
+  .ac3-a { opacity: 0; transform: translateY(24px); transition: opacity .6s cubic-bezier(.16,1,.3,1), transform .8s cubic-bezier(.16,1,.3,1); pointer-events: none; }
+  .ac3-a.on { opacity: 1; transform: none; pointer-events: auto; }
+}
+@media (max-width: 900px) {
+  .ac3-pin { grid-template-columns: 1fr; }
+  .ac3-rail, .ac3-vis { display: none; }
+  .ac3-acts { gap: 48px; }
+  .ac3-a { grid-area: auto; }
+  .ac3-m { display: block; aspect-ratio: 4 / 5; border-radius: 22px; overflow: hidden; margin-bottom: 22px; border: 1px solid rgba(255,255,255,.1); }
+  .ac3-m img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .ac3-a p { font-size: 16px; }
+}
+@media (prefers-reduced-motion: reduce) { .ac3-a, .ac3-vis img { transition: none !important; } }
 /* program tabs */
 .ptabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; max-width: 1080px; margin: 0 auto 18px; }
 .pt { appearance: none; cursor: pointer; text-align: left; padding: 20px 22px; border-radius: 22px; border: 1px solid rgba(143,243,232,.22); background: linear-gradient(170deg, rgba(10,44,50,.8), rgba(4,16,20,.92)); color: #fff; font: inherit; transition: transform .3s var(--ease), border-color .3s, background .3s, box-shadow .3s; }
@@ -2922,6 +2967,50 @@ body.editing .rv.pre { opacity: 1 !important; transform: none !important; }
   </section>
 
   <!-- how it works -->
+  <!-- 3-act story (lab option): one character, entry -> Phase 1 -> Prime -->
+  <section class="sec acts" id="acts" aria-label="How it works, in three acts">
+    <div class="wrap">
+      <div class="sh rv"><span class="eyebrow">How it works</span><h2>From trader<br><span class="grad">to pro.</span></h2><p>One challenge stands between you and the pro league.</p></div>
+    </div>
+    <div class="ac3" id="ac3">
+      <div class="ac3-pin">
+        <div class="ac3-txt">
+          <ol class="ac3-rail" aria-hidden="true"><li class="on">The entry</li><li>Phase 1</li><li>Prime</li><i class="ac3-fill"></i></ol>
+          <div class="ac3-acts">
+            <article class="ac3-a on" data-i="0">
+              <div class="ac3-m"><img src="assets/hc/act1.jpg" alt="The trader at his desk at night, holding a racing helmet"></div>
+              <span class="ac3-k">Act 01 · The entry</span>
+              <h3>Pick your car.</h3>
+              <div class="ac3-n"><small>From</small><b class="tnum">$50</b><em>One-time challenge fee</em></div>
+              <p>Simulated accounts from $5K to $100K. Choose your size and you're on the grid.</p>
+            </article>
+            <article class="ac3-a" data-i="1">
+              <div class="ac3-m"><img src="assets/hc/act2.jpg" alt="The driver racing at night, track lights streaking past"></div>
+              <span class="ac3-k">Act 02 · Phase 1</span>
+              <h3>Run your race.</h3>
+              <div class="ac3-n"><b class="tnum">10%</b><em>Profit target</em></div>
+              <p>No time limit. Stay inside the 3% daily and 6% max loss limits, and take it at your own pace.</p>
+            </article>
+            <article class="ac3-a" data-i="2">
+              <div class="ac3-m"><img src="assets/hc/act3.jpg" alt="The trader in race kit, helmet under his arm, in the pit lane"></div>
+              <span class="ac3-k">Act 03 · Prime</span>
+              <h3>Join the pro league.</h3>
+              <div class="ac3-n"><small>Up to</small><b class="tnum">95%</b><em>Reward Share</em></div>
+              <p>Pass and get your Prime account. Request Rewards every 14 days.</p>
+            </article>
+          </div>
+          <div class="ac3-cta"><a class="buy lg" href="#ways">Start the Challenge <span class="ar" aria-hidden="true">→</span></a><span>All accounts are simulated</span></div>
+        </div>
+        <div class="ac3-vis" aria-hidden="true">
+          <img class="on" src="assets/hc/act1.jpg" alt="">
+          <img src="assets/hc/act2.jpg" alt="">
+          <img src="assets/hc/act3.jpg" alt="">
+          <span class="ac3-big"><b>01</b><i>/03</i></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section class="sec" id="how" style="padding-top:0">
     <div class="wrap">
       <div class="sh rv"><span class="eyebrow">How it works</span><h2 id="hwH">Pick. Trade. <span class="grad">Get rewarded.</span></h2><p>Choose your account, pay once, start trading, and become eligible for Rewards.</p></div>
@@ -4478,6 +4567,27 @@ body.editing .rv.pre { opacity: 1 !important; transform: none !important; }
     }
   });
   keep.forEach(function (el) { el.style.paddingTop = "clamp(48px, 6vw, 96px)"; });
+})();
+</script>
+<script>
+/* 3-act story: scroll position through the pinned section picks the act */
+(function () {
+  var box = document.getElementById("ac3"); if (!box) return;
+  var acts = box.querySelectorAll(".ac3-a"), imgs = box.querySelectorAll(".ac3-vis img"), rail = box.querySelectorAll(".ac3-rail li"), fill = box.querySelector(".ac3-fill"), big = box.querySelector(".ac3-big b"), cur = -1, ticking = false;
+  function set(i) {
+    if (i === cur) return; cur = i;
+    [acts, imgs, rail].forEach(function (L) { [].forEach.call(L, function (el, j) { el.classList.toggle("on", j === i); }); });
+    big.textContent = "0" + (i + 1);
+  }
+  function upd() {
+    ticking = false;
+    if (innerWidth <= 900) return;
+    var r = box.getBoundingClientRect(), span = r.height - innerHeight, p = span > 0 ? Math.min(1, Math.max(0, -r.top / span)) : 0;
+    fill.style.setProperty("--p", p.toFixed(3));
+    set(Math.min(2, Math.floor(p * 3 * .999)));
+  }
+  addEventListener("scroll", function () { if (!ticking) { ticking = true; requestAnimationFrame(upd); } }, { passive: true });
+  addEventListener("resize", upd); set(0); upd();
 })();
 </script>
 </body>
