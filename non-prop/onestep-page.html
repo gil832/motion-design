@@ -33,6 +33,7 @@ body.v-desk .stage { background: #000; }
 .seg button[aria-pressed="true"] { background: var(--lime); color: var(--lime-ink); }
 .seg button:focus-visible, .vp-btn:focus-visible { outline: 2px solid var(--lime); outline-offset: 2px; }
 .seg.off { opacity: .35; pointer-events: none; }
+.seg[hidden] { display: none; }
 .vp-btn { appearance: none; width: 64px; height: 64px; border-radius: 50%; border: 1px solid var(--line); background: var(--panel); display: grid; place-items: center; cursor: pointer; box-shadow: 0 10px 30px rgba(0,0,0,.45); }
 .vp-btn span { display: block; width: 26px; height: 2px; background: var(--lime); border-radius: 2px; position: relative; transition: background .2s; }
 .vp-btn span::before, .vp-btn span::after { content: ""; position: absolute; left: 0; width: 26px; height: 2px; background: var(--lime); border-radius: 2px; transition: transform .3s cubic-bezier(.16,1,.3,1); }
@@ -58,6 +59,7 @@ body.v-desk .stage { background: #000; }
     <div class="seg" data-k="page"><button type="button" data-v="onestep">1-Step</button><button type="button" data-v="instant">Instant</button></div>
     <div class="vp-l">Headline</div>
     <div class="seg" data-k="h1" id="segH1"><button type="button" data-v="pro">Pro</button><button type="button" data-v="elite">Elite</button><button type="button" data-v="prime">Prime</button><button type="button" data-v="gopro">Go Pro</button></div>
+    <div class="seg" data-k="h1i" id="segH1i"><button type="button" data-v="now">No waiting</button><button type="button" data-v="skip">Skip tests</button><button type="button" data-v="pro">Pro today</button><button type="button" data-v="fortune">Fortune</button></div>
     <div class="vp-l">Hero</div>
     <div class="seg" data-k="motion"><button type="button" data-v="moving">Moving</button><button type="button" data-v="still">Still</button></div>
     <div class="vp-row-view">
@@ -71,7 +73,7 @@ body.v-desk .stage { background: #000; }
 <script>
 (function () {
   var f = document.getElementById("f"), frame = document.getElementById("frame"), vp = document.getElementById("vp"), btn = document.getElementById("vpBtn");
-  var S = { page: "onestep", h1: "pro", motion: "moving", view: "screen" };
+  var S = { page: "onestep", h1: "pro", h1i: "now", motion: "moving", view: "screen" };
   try { var saved = JSON.parse(localStorage.getItem("osVersions") || "null"); if (saved) for (var k in S) if (saved[k]) S[k] = saved[k]; } catch (e) {}
   var SRC = { onestep: "onestep.html", instant: "site.html?hero=g" };
 
@@ -79,7 +81,7 @@ body.v-desk .stage { background: #000; }
   /* push the current choices into the page (it hides its own switcher once it knows it is framed) */
   function apply() {
     post({ fr: "np", t: "hero", v: "g" });
-    if (S.page === "onestep") { post({ fr: "np", t: "h1", v: S.h1 }); }
+    post({ fr: "np", t: "h1", v: S.page === "onestep" ? S.h1 : S.h1i });
     post({ fr: "np", t: "motion", v: S.motion });
   }
   f.addEventListener("load", function () { apply(); setTimeout(apply, 600); });
@@ -100,7 +102,8 @@ body.v-desk .stage { background: #000; }
     document.querySelectorAll(".seg").forEach(function (g) {
       g.querySelectorAll("button").forEach(function (b) { b.setAttribute("aria-pressed", S[g.dataset.k] === b.dataset.v); });
     });
-    document.getElementById("segH1").classList.toggle("off", S.page !== "onestep");
+    document.getElementById("segH1").hidden = S.page !== "onestep";
+    document.getElementById("segH1i").hidden = S.page === "onestep";
     try { localStorage.setItem("osVersions", JSON.stringify(S)); } catch (e) {}
   }
   document.querySelectorAll(".seg").forEach(function (g) {
