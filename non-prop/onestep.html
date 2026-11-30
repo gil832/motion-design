@@ -2200,7 +2200,7 @@ body.hfv .pc1-after { display: none !important; }
 }
 /* 4-step road (lab option). Desktop: pins over 400vh, the road fills and each step opens in turn; mobile: every step open, photo on top. */
 /* on the page the road replaces the old How it works list; the lab can still show the old one */
-html:not(.lab) #how { display: none; }
+html:not(.lab) #how, html:not(.lab) #story { display: none; } /* the road tells the story on the page; banner and old list stay in the lab */
 .ac3 { position: relative; }
 .ac3-pin { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: clamp(32px, 5vw, 80px); align-items: center; max-width: 1240px; margin: 0 auto; padding: 0 clamp(20px, 4vw, 48px); }
 .ac3-road { position: relative; list-style: none; margin: 0; padding: 0; }
@@ -2827,7 +2827,7 @@ body.editing .rv.pre { opacity: 1 !important; transform: none !important; }
           <li><span class="pn-ok" aria-hidden="true">✓</span><div><b>Trade Well, Qualify for Rewards.</b><p>Up to 95% Reward Share when you meet the requirements.</p></div></li>
         </ul>
       </div>
-      <a class="pn-next rv" href="#story"><span>FundingRock Instant changes that.</span><i aria-hidden="true">↓</i></a>
+      <a class="pn-next rv" href="#acts"><span>FundingRock Instant changes that.</span><i aria-hidden="true">↓</i></a>
     </div>
   </section>
 
