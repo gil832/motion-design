@@ -4435,5 +4435,33 @@ body.editing .rv.pre { opacity: 1 !important; transform: none !important; }
   document.addEventListener("visibilitychange", function () { if (document.hidden) { a.pause(); b.pause(); } else { b.currentTime = a.currentTime; a.play().catch(function(){}); b.play().catch(function(){}); } });
 })();
 </script>
+<script>
+/* preview panel hook: the parent preview can switch the headline and the hero motion (fixed choices only) */
+(function () {
+  var H = {
+    pro: ["Trade Like a Pro.", "Get Rewarded Like One."],
+    elite: ["Not Every Trader Makes It.", "Will You?"],
+    prime: ["Prime Is Earned.", "Not Given."],
+    gopro: ["Go Pro.", "Get Rewarded."]
+  };
+  var still = false;
+  /* if the page's own autoplay or sync restarts a video while "Still" is chosen, stop it again */
+  document.querySelectorAll(".hs-v").forEach(function (v) { v.addEventListener("play", function () { if (still) { v.pause(); v.currentTime = 0; } }); });
+  addEventListener("message", function (e) {
+    var d = e.data; if (!d || d.fr !== "np") return;
+    if (d.t === "h1" && H[d.v]) {
+      var h = document.querySelector(".hc-h"); if (!h) return;
+      h.innerHTML = '<span class="hc-l1"></span><span class="hc-l2 grad"></span>';
+      h.children[0].textContent = H[d.v][0]; h.children[1].textContent = H[d.v][1];
+    }
+    if (d.t === "motion") {
+      still = d.v === "still";
+      document.querySelectorAll(".hs-v").forEach(function (v) {
+        if (still) { v.pause(); v.currentTime = 0; } else { v.play().catch(function () {}); }
+      });
+    }
+  });
+})();
+</script>
 </body>
 </html>
