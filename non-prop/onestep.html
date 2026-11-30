@@ -2261,7 +2261,13 @@ html:not(.lab) #how, html:not(.lab) #story { display: none; } /* the road tells 
   .ac3-cta { margin-left: 52px; }
 }
 @media (prefers-reduced-motion: reduce) { .ac3 *, .ac3 *::before { transition: none !important; } }
-/* what is a simulated account (lab option) */
+/* what is a simulated account: on the page right after the hero */
+.hc-new { display: none; }
+body.hev .hc-new { display: inline-flex; align-self: center; gap: 6px; margin-top: 18px; font-size: 15px; color: rgba(255,255,255,.62); text-decoration: none; }
+body.hev .hc-new b { font-weight: 600; color: #fff; border-bottom: 1px solid rgba(217,255,0,.55); }
+body.hev .hc-new span { color: var(--lime); }
+body.hev .hc-new:hover b { border-bottom-color: var(--lime); }
+
 .sxg { max-width: 1240px; margin: clamp(64px, 8vw, 112px) auto 0; padding: 0 clamp(20px, 4vw, 48px); }
 .sxg-h { margin: 0 0 22px; font-size: clamp(24px, 2.4vw, 32px); font-weight: 600; letter-spacing: -.02em; color: #fff; }
 .sxg-g { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
@@ -2272,7 +2278,7 @@ html:not(.lab) #how, html:not(.lab) #story { display: none; } /* the road tells 
 .sxq p { margin: 8px 0 0; font-size: 15.5px; line-height: 1.55; color: rgba(255,255,255,.68); }
 @media (max-width: 900px) { .sxg-g { grid-template-columns: 1fr; } .sxq { padding: 20px; } }
 
-html:not(.lab) #sim { display: none; }
+
 .sx { max-width: 1240px; margin: 0 auto; padding: 0 clamp(20px, 4vw, 48px); display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: clamp(32px, 6vw, 96px); align-items: center; }
 .sx-k { display: inline-flex; align-items: center; gap: 10px; font-size: 13px; letter-spacing: .16em; text-transform: uppercase; color: var(--lime); }
 .sx-k i { width: 7px; height: 7px; border-radius: 50%; background: var(--lime); box-shadow: 0 0 10px rgba(217,255,0,.8); }
@@ -2767,6 +2773,7 @@ body.editing .rv.pre { opacity: 1 !important; transform: none !important; }
                 <svg class="hc-g" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg><span class="hc-r">Rated 4.9</span><span class="hc-st"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.9L22 9.6l-5.5 4.7L18.2 22 12 18.1 5.8 22l1.7-7.7L2 9.6l7.1-.7z" fill="#fff"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.9L22 9.6l-5.5 4.7L18.2 22 12 18.1 5.8 22l1.7-7.7L2 9.6l7.1-.7z" fill="#fff"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.9L22 9.6l-5.5 4.7L18.2 22 12 18.1 5.8 22l1.7-7.7L2 9.6l7.1-.7z" fill="#fff"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.9L22 9.6l-5.5 4.7L18.2 22 12 18.1 5.8 22l1.7-7.7L2 9.6l7.1-.7z" fill="#fff"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="hcHalf"><stop offset=".55" stop-color="#fff"/><stop offset=".55" stop-color="rgba(255,255,255,.28)"/></linearGradient></defs><path d="M12 2l2.9 6.9L22 9.6l-5.5 4.7L18.2 22 12 18.1 5.8 22l1.7-7.7L2 9.6l7.1-.7z" fill="url(#hcHalf)"/></svg></span>
                 <span class="hc-av"><img src="assets/traders/ben.webp" alt=""><img src="assets/traders/andrea.webp" alt=""><img src="assets/traders/noam.webp" alt=""><img src="assets/traders/brian.webp" alt=""></span>
               </div>
+            <a class="hc-new" href="#sim">New to prop trading? <b>Start here</b> <span aria-hidden="true">↓</span></a>
             </div>
           </div>
           <div class="hc-vis" id="hcVis">
@@ -2837,6 +2844,35 @@ body.editing .rv.pre { opacity: 1 !important; transform: none !important; }
       </div>
       <div class="trust">
         <a href="https://www.trustpilot.com/review/fundingrock.com" target="_blank" rel="noopener" style="display:flex;align-items:center;gap:12px"><span class="stars" id="heroStars" aria-label="Trustpilot stars"></span><span><b>3.8 / 5</b> on Trustpilot · 215 reviews</span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- what is a simulated account: first stop after the hero for people new to prop trading -->
+  <section class="sec simx" id="sim" aria-label="What is a simulated account?">
+    <div class="sx">
+      <div class="sx-l">
+        <span class="sx-k"><i></i>New to prop trading?</span>
+        <h2 class="sx-h">Virtual balance.<br><span>Real Rewards.</span></h2>
+        <p class="sx-p">You trade a demo account with a virtual balance. The market prices are real, the money in the account is not, and the Rewards you qualify for are paid to you.</p>
+        <ul class="sx-pts">
+          <li><b>01</b><div><h3>Real market prices</h3><p>Forex, metals, indices, energy and crypto, priced live, on TradeLocker or cTrader.</p></div></li>
+          <li><b>02</b><div><h3>A virtual balance</h3><p>$5K to $100K of demo funds. No deposit: you pay one challenge fee, and that fee is the most you can lose.</p></div></li>
+          <li><b>03</b><div><h3>Real Rewards</h3><p>Pass Phase 1, meet the requirements and request a Reward: up to 95% Reward Share, paid to you.</p></div></li>
+        </ul>
+      </div>
+      <div class="sx-r" aria-hidden="true">
+        <div class="sx-card">
+          <div class="sx-top"><span class="sx-brand"><img src="assets/mark.svg" alt="">Prime account</span><span class="sx-badge">Simulated</span></div>
+          <div class="sx-bal"><small>Account balance</small><b class="tnum" id="sxBal">$10,000.00</b><em>Virtual</em></div>
+          <svg class="sx-chart" viewBox="0 0 320 110" preserveAspectRatio="none"><defs><linearGradient id="sxG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9ff00" stop-opacity=".28"/><stop offset="1" stop-color="#d9ff00" stop-opacity="0"/></linearGradient></defs><path class="sx-area" d=""/><path class="sx-line" d=""/><circle class="sx-dot" r="4" cx="0" cy="0"/></svg>
+          <ul class="sx-rows">
+            <li><span>Market prices</span><b class="sx-real">Real</b></li>
+            <li><span>Account balance</span><b class="sx-virt">Virtual</b></li>
+            <li><span>Your Rewards</span><b class="sx-real">Real</b></li>
+          </ul>
+        </div>
+        <div class="sx-chip"><i>✓</i>Reward request approved<small>Example</small></div>
       </div>
     </div>
   </section>
@@ -3038,39 +3074,6 @@ body.editing .rv.pre { opacity: 1 !important; transform: none !important; }
   </section>
 
   <!-- how it works -->
-  <!-- what is a simulated account (lab option) -->
-  <section class="sec simx" id="sim" aria-label="What is a simulated account?">
-    <div class="sx">
-      <div class="sx-l">
-        <span class="sx-k"><i></i>New to prop trading?</span>
-        <h2 class="sx-h">Virtual balance.<br><span>Real Rewards.</span></h2>
-        <p class="sx-p">You trade a demo account with a virtual balance. The market prices are real, the money in the account is not, and the Rewards you qualify for are paid to you.</p>
-        <ul class="sx-pts">
-          <li><b>01</b><div><h3>Real market prices</h3><p>Forex, metals, indices, energy and crypto, priced live, on TradeLocker or cTrader.</p></div></li>
-          <li><b>02</b><div><h3>A virtual balance</h3><p>$5K to $100K of demo funds. No deposit: you pay one challenge fee, and that fee is the most you can lose.</p></div></li>
-          <li><b>03</b><div><h3>Real Rewards</h3><p>Pass Phase 1, meet the requirements and request a Reward: up to 95% Reward Share, paid to you.</p></div></li>
-        </ul>
-      </div>
-      <div class="sx-r" aria-hidden="true">
-        <div class="sx-card">
-          <div class="sx-top"><span class="sx-brand"><img src="assets/mark.svg" alt="">Prime account</span><span class="sx-badge">Simulated</span></div>
-          <div class="sx-bal"><small>Account balance</small><b class="tnum" id="sxBal">$10,000.00</b><em>Virtual</em></div>
-          <svg class="sx-chart" viewBox="0 0 320 110" preserveAspectRatio="none"><defs><linearGradient id="sxG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9ff00" stop-opacity=".28"/><stop offset="1" stop-color="#d9ff00" stop-opacity="0"/></linearGradient></defs><path class="sx-area" d=""/><path class="sx-line" d=""/><circle class="sx-dot" r="4" cx="0" cy="0"/></svg>
-          <ul class="sx-rows">
-            <li><span>Market prices</span><b class="sx-real">Real</b></li>
-            <li><span>Account balance</span><b class="sx-virt">Virtual</b></li>
-            <li><span>Your Rewards</span><b class="sx-real">Real</b></li>
-          </ul>
-        </div>
-        <div class="sx-chip"><i>✓</i>Reward request approved<small>Example</small></div>
-      </div>
-    </div>
-    <div class="sxg">
-      <h3 class="sxg-h">Prop trading in plain English</h3>
-      <div class="sxg-g"><article class="sxq"><span>01</span><h3>What is prop trading?</h3><p>A firm gives you an account to trade. You show your skill, and when you do well you share in the results as Rewards. With FundingRock, the account is simulated.</p></article><article class="sxq"><span>02</span><h3>What is a simulated account?</h3><p>A demo account with a virtual balance, trading live market prices. Nothing you trade touches your own savings.</p></article><article class="sxq"><span>03</span><h3>What is a phase?</h3><p>A test with one goal and a few limits. The 1-Step Challenge has one phase: reach a 10% profit target. No time limit.</p></article><article class="sxq"><span>04</span><h3>What are the limits?</h3><p>Two loss limits keep trading disciplined: 3% in a day and 6% overall, trailing. Stay inside both while you trade.</p></article><article class="sxq"><span>05</span><h3>What happens when I pass?</h3><p>You verify your identity and sign your Trader Agreement, then get a Prime account. From there you can request Rewards every 14 days, up to 95% Reward Share.</p></article><article class="sxq"><span>06</span><h3>What if I break a limit?</h3><p>The account closes. Your one-time fee is the most you can lose, and you can start a new challenge whenever you're ready.</p></article></div>
-    </div>
-  </section>
-
   <!-- 4-step road (lab option): one character from entry to Prime, every step on one line -->
   <section class="sec road4" id="acts" aria-label="How it works">
     <div class="wrap">
@@ -4739,6 +4742,14 @@ body.editing .rv.pre { opacity: 1 !important; transform: none !important; }
   draw(); if (reduce) return;
   var vis = false; new IntersectionObserver(function (es) { vis = es[0].isIntersecting; }).observe(svg);
   setInterval(function () { if (!vis || document.hidden) return; v = pts[N - 1] + (Math.random() - .45) * 5; v = Math.max(10, Math.min(100, v)); pts.shift(); pts.push(v); draw(); }, 900);
+})();
+</script>
+<script>
+/* keep "New to prop trading?" right after the hero, whatever order the hero version gives the other sections */
+(function () {
+  function place() { var s = document.getElementById("sim"), top = document.getElementById("top"); if (s && top && top.nextElementSibling !== s && !document.documentElement.classList.contains("lab")) top.parentNode.insertBefore(s, top.nextElementSibling); }
+  place(); addEventListener("load", place); setTimeout(place, 600);
+  addEventListener("message", function (e) { if (e.data && e.data.fr === "np" && e.data.t === "hero") setTimeout(place, 50); });
 })();
 </script>
 </body>
