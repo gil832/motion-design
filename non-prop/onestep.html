@@ -4809,9 +4809,9 @@ body.editing .rv.pre { opacity: 1 !important; transform: none !important; }
 })();
 </script>
 <script>
-/* keep "New to prop trading?" right after the hero, whatever order the hero version gives the other sections */
+/* keep "New to prop trading?" right after the reviews, whatever order the hero version gives the other sections */
 (function () {
-  function place() { var s = document.getElementById("sim"), top = document.getElementById("top"); if (s && top && top.nextElementSibling !== s && !document.documentElement.classList.contains("lab")) top.parentNode.insertBefore(s, top.nextElementSibling); }
+  function place() { var s = document.getElementById("sim"), rv = document.getElementById("reviews"); if (s && rv && rv.nextElementSibling !== s && !document.documentElement.classList.contains("lab")) rv.parentNode.insertBefore(s, rv.nextElementSibling); }
   place(); addEventListener("load", place); setTimeout(place, 600);
   addEventListener("message", function (e) { if (e.data && e.data.fr === "np" && e.data.t === "hero") setTimeout(place, 50); });
 })();
