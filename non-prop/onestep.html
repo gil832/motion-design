@@ -2261,6 +2261,59 @@ html:not(.lab) #how, html:not(.lab) #story { display: none; } /* the road tells 
   .ac3-cta { margin-left: 52px; }
 }
 @media (prefers-reduced-motion: reduce) { .ac3 *, .ac3 *::before { transition: none !important; } }
+/* what is a simulated account (lab option) */
+.sxg { max-width: 1240px; margin: clamp(64px, 8vw, 112px) auto 0; padding: 0 clamp(20px, 4vw, 48px); }
+.sxg-h { margin: 0 0 22px; font-size: clamp(24px, 2.4vw, 32px); font-weight: 600; letter-spacing: -.02em; color: #fff; }
+.sxg-g { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.sxq { padding: 24px 24px 26px; border-radius: 20px; border: 1px solid rgba(255,255,255,.09); background: linear-gradient(180deg, rgba(255,255,255,.035), rgba(255,255,255,.01)); transition: border-color .3s, background .3s; }
+.sxq:hover { border-color: rgba(217,255,0,.35); background: linear-gradient(180deg, rgba(217,255,0,.05), rgba(255,255,255,.01)); }
+.sxq span { font-size: 12px; letter-spacing: .1em; color: var(--lime); font-variant-numeric: tabular-nums; }
+.sxq h3 { margin: 10px 0 0; font-size: 20px; font-weight: 600; letter-spacing: -.01em; color: #fff; }
+.sxq p { margin: 8px 0 0; font-size: 15.5px; line-height: 1.55; color: rgba(255,255,255,.68); }
+@media (max-width: 900px) { .sxg-g { grid-template-columns: 1fr; } .sxq { padding: 20px; } }
+
+html:not(.lab) #sim { display: none; }
+.sx { max-width: 1240px; margin: 0 auto; padding: 0 clamp(20px, 4vw, 48px); display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: clamp(32px, 6vw, 96px); align-items: center; }
+.sx-k { display: inline-flex; align-items: center; gap: 10px; font-size: 13px; letter-spacing: .16em; text-transform: uppercase; color: var(--lime); }
+.sx-k i { width: 7px; height: 7px; border-radius: 50%; background: var(--lime); box-shadow: 0 0 10px rgba(217,255,0,.8); }
+.sx-h { margin: 16px 0 0; font-size: clamp(40px, 4.6vw, 68px); line-height: 1; letter-spacing: -.04em; font-weight: 600; color: #fff; }
+.sx-h span { background: linear-gradient(90deg, #a8fff4, #00d8c3 48%, #d9ff00); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.sx-p { margin: 20px 0 0; max-width: 46ch; font-size: 19px; line-height: 1.5; color: rgba(255,255,255,.78); }
+.sx-pts { list-style: none; margin: clamp(28px, 4vw, 44px) 0 0; padding: 0; display: grid; gap: 0; }
+.sx-pts li { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 16px; padding: 18px 0; border-top: 1px solid rgba(255,255,255,.09); }
+.sx-pts li:last-child { border-bottom: 1px solid rgba(255,255,255,.09); }
+.sx-pts b { font-size: 13px; letter-spacing: .08em; color: rgba(255,255,255,.45); padding-top: 4px; font-variant-numeric: tabular-nums; }
+.sx-pts li:last-child b { color: var(--lime); }
+.sx-pts h3 { margin: 0; font-size: 21px; font-weight: 600; letter-spacing: -.01em; color: #fff; }
+.sx-pts p { margin: 4px 0 0; font-size: 16px; line-height: 1.5; color: rgba(255,255,255,.65); }
+.sx-r { position: relative; }
+.sx-card { position: relative; padding: 26px; border-radius: 26px; border: 1px solid rgba(255,255,255,.12); background: radial-gradient(120% 90% at 100% 0%, rgba(0,216,195,.14), transparent 55%), linear-gradient(180deg, #0a1517, #060c0e); box-shadow: 0 40px 100px -40px rgba(0,0,0,.9), inset 0 1px 0 rgba(255,255,255,.06); }
+.sx-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.sx-brand { display: inline-flex; align-items: center; gap: 10px; font-size: 15px; font-weight: 600; color: #fff; }
+.sx-brand img { width: 22px; height: 22px; }
+.sx-badge { padding: 6px 12px; border-radius: 999px; border: 1px solid rgba(217,255,0,.5); color: var(--lime); font-size: 11.5px; letter-spacing: .16em; text-transform: uppercase; }
+.sx-bal { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 12px; margin-top: 26px; }
+.sx-bal small { flex-basis: 100%; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: rgba(255,255,255,.5); }
+.sx-bal b { font-size: clamp(36px, 3.4vw, 48px); font-weight: 600; letter-spacing: -.035em; color: #fff; }
+.sx-bal em { font-style: normal; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: rgba(255,255,255,.55); padding: 4px 10px; border-radius: 999px; background: rgba(255,255,255,.06); }
+.sx-chart { display: block; width: 100%; height: 120px; margin-top: 18px; overflow: visible; }
+.sx-line { fill: none; stroke: var(--lime); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.sx-area { fill: url(#sxG); }
+.sx-dot { fill: var(--lime); filter: drop-shadow(0 0 6px rgba(217,255,0,.9)); }
+.sx-rows { list-style: none; margin: 18px 0 0; padding: 0; }
+.sx-rows li { display: flex; justify-content: space-between; align-items: center; padding: 13px 0; border-top: 1px solid rgba(255,255,255,.08); font-size: 15px; color: rgba(255,255,255,.72); }
+.sx-rows b { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; padding: 5px 11px; border-radius: 999px; }
+.sx-real { color: #0a0a0a; background: var(--lime); }
+.sx-virt { color: rgba(255,255,255,.8); background: rgba(255,255,255,.08); border: 1px dashed rgba(255,255,255,.3); }
+.sx-chip { position: absolute; left: -28px; bottom: -22px; display: inline-flex; align-items: center; gap: 10px; padding: 12px 16px; border-radius: 16px; background: rgba(12,20,22,.92); border: 1px solid rgba(217,255,0,.35); box-shadow: 0 20px 50px -20px rgba(0,0,0,.9); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); font-size: 14px; font-weight: 600; color: #fff; }
+.sx-chip i { font-style: normal; display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--lime); color: #0a0a0a; font-size: 13px; }
+.sx-chip small { font-weight: 400; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: rgba(255,255,255,.45); }
+@media (max-width: 900px) {
+  .sx { grid-template-columns: 1fr; }
+  .sx-p { font-size: 17px; }
+  .sx-r { margin: 8px 8px 30px; }
+  .sx-chip { left: 12px; }
+}
 /* program tabs */
 .ptabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; max-width: 1080px; margin: 0 auto 18px; }
 .pt { appearance: none; cursor: pointer; text-align: left; padding: 20px 22px; border-radius: 22px; border: 1px solid rgba(143,243,232,.22); background: linear-gradient(170deg, rgba(10,44,50,.8), rgba(4,16,20,.92)); color: #fff; font: inherit; transition: transform .3s var(--ease), border-color .3s, background .3s, box-shadow .3s; }
@@ -2985,6 +3038,39 @@ body.editing .rv.pre { opacity: 1 !important; transform: none !important; }
   </section>
 
   <!-- how it works -->
+  <!-- what is a simulated account (lab option) -->
+  <section class="sec simx" id="sim" aria-label="What is a simulated account?">
+    <div class="sx">
+      <div class="sx-l">
+        <span class="sx-k"><i></i>New to prop trading?</span>
+        <h2 class="sx-h">Virtual balance.<br><span>Real Rewards.</span></h2>
+        <p class="sx-p">You trade a demo account with a virtual balance. The market prices are real, the money in the account is not, and the Rewards you qualify for are paid to you.</p>
+        <ul class="sx-pts">
+          <li><b>01</b><div><h3>Real market prices</h3><p>Forex, metals, indices, energy and crypto, priced live, on TradeLocker or cTrader.</p></div></li>
+          <li><b>02</b><div><h3>A virtual balance</h3><p>$5K to $100K of demo funds. No deposit: you pay one challenge fee, and that fee is the most you can lose.</p></div></li>
+          <li><b>03</b><div><h3>Real Rewards</h3><p>Pass Phase 1, meet the requirements and request a Reward: up to 95% Reward Share, paid to you.</p></div></li>
+        </ul>
+      </div>
+      <div class="sx-r" aria-hidden="true">
+        <div class="sx-card">
+          <div class="sx-top"><span class="sx-brand"><img src="assets/mark.svg" alt="">Prime account</span><span class="sx-badge">Simulated</span></div>
+          <div class="sx-bal"><small>Account balance</small><b class="tnum" id="sxBal">$10,000.00</b><em>Virtual</em></div>
+          <svg class="sx-chart" viewBox="0 0 320 110" preserveAspectRatio="none"><defs><linearGradient id="sxG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9ff00" stop-opacity=".28"/><stop offset="1" stop-color="#d9ff00" stop-opacity="0"/></linearGradient></defs><path class="sx-area" d=""/><path class="sx-line" d=""/><circle class="sx-dot" r="4" cx="0" cy="0"/></svg>
+          <ul class="sx-rows">
+            <li><span>Market prices</span><b class="sx-real">Real</b></li>
+            <li><span>Account balance</span><b class="sx-virt">Virtual</b></li>
+            <li><span>Your Rewards</span><b class="sx-real">Real</b></li>
+          </ul>
+        </div>
+        <div class="sx-chip"><i>✓</i>Reward request approved<small>Example</small></div>
+      </div>
+    </div>
+    <div class="sxg">
+      <h3 class="sxg-h">Prop trading in plain English</h3>
+      <div class="sxg-g"><article class="sxq"><span>01</span><h3>What is prop trading?</h3><p>A firm gives you an account to trade. You show your skill, and when you do well you share in the results as Rewards. With FundingRock, the account is simulated.</p></article><article class="sxq"><span>02</span><h3>What is a simulated account?</h3><p>A demo account with a virtual balance, trading live market prices. Nothing you trade touches your own savings.</p></article><article class="sxq"><span>03</span><h3>What is a phase?</h3><p>A test with one goal and a few limits. The 1-Step Challenge has one phase: reach a 10% profit target. No time limit.</p></article><article class="sxq"><span>04</span><h3>What are the limits?</h3><p>Two loss limits keep trading disciplined: 3% in a day and 6% overall, trailing. Stay inside both while you trade.</p></article><article class="sxq"><span>05</span><h3>What happens when I pass?</h3><p>You verify your identity and sign your Trader Agreement, then get a Prime account. From there you can request Rewards every 14 days, up to 95% Reward Share.</p></article><article class="sxq"><span>06</span><h3>What if I break a limit?</h3><p>The account closes. Your one-time fee is the most you can lose, and you can start a new challenge whenever you're ready.</p></article></div>
+    </div>
+  </section>
+
   <!-- 4-step road (lab option): one character from entry to Prime, every step on one line -->
   <section class="sec road4" id="acts" aria-label="How it works">
     <div class="wrap">
@@ -4634,6 +4720,25 @@ body.editing .rv.pre { opacity: 1 !important; transform: none !important; }
   }
   addEventListener("scroll", function () { if (!ticking) { ticking = true; requestAnimationFrame(upd); } }, { passive: true });
   addEventListener("resize", upd); set(0); upd();
+})();
+</script>
+<script>
+/* simulated account card: a slow, live-looking price line and balance (illustration only) */
+(function () {
+  var svg = document.querySelector(".sx-chart"); if (!svg) return;
+  var line = svg.querySelector(".sx-line"), area = svg.querySelector(".sx-area"), dot = svg.querySelector(".sx-dot"), bal = document.getElementById("sxBal");
+  var N = 48, pts = [], v = 50, W = 320, H = 110, reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  for (var i = 0; i < N; i++) { v += (Math.random() - .42) * 6; v = Math.max(15, Math.min(95, v)); pts.push(v); }
+  function draw() {
+    var lo = Math.min.apply(0, pts) - 6, hi = Math.max.apply(0, pts) + 6, d = "";
+    pts.forEach(function (p, i) { var x = i / (N - 1) * W, y = H - (p - lo) / (hi - lo) * H; d += (i ? " L" : "M") + x.toFixed(1) + " " + y.toFixed(1); if (i === N - 1) { dot.setAttribute("cx", x); dot.setAttribute("cy", y); } });
+    line.setAttribute("d", d); area.setAttribute("d", d + " L" + W + " " + H + " L0 " + H + " Z");
+    var amt = 10000 + (pts[N - 1] - pts[0]) * 9;
+    bal.textContent = "$" + amt.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  }
+  draw(); if (reduce) return;
+  var vis = false; new IntersectionObserver(function (es) { vis = es[0].isIntersecting; }).observe(svg);
+  setInterval(function () { if (!vis || document.hidden) return; v = pts[N - 1] + (Math.random() - .45) * 5; v = Math.max(10, Math.min(100, v)); pts.shift(); pts.push(v); draw(); }, 900);
 })();
 </script>
 </body>

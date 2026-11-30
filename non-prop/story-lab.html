@@ -33,6 +33,7 @@ body.v-desk .stage { background: #000; }
 .seg button[aria-pressed="true"] { background: var(--lime); color: var(--lime-ink); }
 .seg button:focus-visible, .vp-btn:focus-visible { outline: 2px solid var(--lime); outline-offset: 2px; }
 .seg.off { opacity: .35; pointer-events: none; }
+.seg[hidden] { display: none; }
 .vp-btn { appearance: none; width: 64px; height: 64px; border-radius: 50%; border: 1px solid var(--line); background: var(--panel); display: grid; place-items: center; cursor: pointer; box-shadow: 0 10px 30px rgba(0,0,0,.45); }
 .vp-btn span { display: block; width: 26px; height: 2px; background: var(--lime); border-radius: 2px; position: relative; transition: background .2s; }
 .vp-btn span::before, .vp-btn span::after { content: ""; position: absolute; left: 0; width: 26px; height: 2px; background: var(--lime); border-radius: 2px; transition: transform .3s cubic-bezier(.16,1,.3,1); }
@@ -54,9 +55,9 @@ body.v-desk .stage { background: #000; }
 <div class="vp" id="vp">
   <div class="vp-card" id="vpCard" role="dialog" aria-label="Versions">
     <p class="vp-t">1-Step · Story lab</p>
-    <div class="vp-l">Version</div>
-    <div class="seg" data-k="ver"><button type="button" data-v="acts">4-Step road</button><button type="button" data-v="cur">Current</button></div>
     <div class="vp-l">Section</div>
+    <div class="seg" data-k="ver"><button type="button" data-v="acts">How it works</button><button type="button" data-v="sim">Simulated?</button><button type="button" data-v="cur">Old banner</button></div>
+    <div class="vp-l" id="secL">Old parts</div>
     <div class="seg" data-k="sec" id="segSec"><button type="button" data-v="both">Both</button><button type="button" data-v="story">Story banner</button><button type="button" data-v="how">How it works</button></div>
     <div class="vp-row-view">
       <div class="vp-l">View</div>
@@ -71,8 +72,8 @@ body.v-desk .stage { background: #000; }
   var f = document.getElementById("f"), frame = document.getElementById("frame"), vp = document.getElementById("vp"), btn = document.getElementById("vpBtn");
   var S = { ver: "acts", sec: "both", view: "screen" };
   try { var saved = JSON.parse(localStorage.getItem("osLab") || "null"); if (saved) for (var k in S) if (saved[k]) S[k] = saved[k]; } catch (e) {}
-  var SRC = { both: "onestep.html?only=story,how", story: "onestep.html?only=story", how: "onestep.html?only=how", acts: "onestep.html?only=acts" };
-  function src() { return S.ver === "acts" ? SRC.acts : SRC[S.sec]; }
+  var SRC = { both: "onestep.html?only=story,how", story: "onestep.html?only=story", how: "onestep.html?only=how", acts: "onestep.html?only=acts", sim: "onestep.html?only=sim" };
+  function src() { return S.ver === "cur" ? SRC[S.sec] : SRC[S.ver]; }
   function post(m) { try { f.contentWindow.postMessage(m, "*"); } catch (e) {} }
   function apply() { post({ fr: "np", t: "hero", v: "g" }); }
   f.addEventListener("load", function () { apply(); setTimeout(apply, 600); });
@@ -93,7 +94,7 @@ body.v-desk .stage { background: #000; }
     document.querySelectorAll(".seg").forEach(function (g) {
       g.querySelectorAll("button").forEach(function (b) { b.setAttribute("aria-pressed", S[g.dataset.k] === b.dataset.v); });
     });
-    document.getElementById("segSec").classList.toggle("off", S.ver === "acts");
+    document.getElementById("segSec").hidden = document.getElementById("secL").hidden = S.ver !== "cur";
     try { localStorage.setItem("osLab", JSON.stringify(S)); } catch (e) {}
   }
   document.querySelectorAll(".seg").forEach(function (g) {
