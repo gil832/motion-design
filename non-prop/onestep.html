@@ -3492,26 +3492,32 @@ body.editing .rv.pre { opacity: 1 !important; transform: none !important; }
   /* Hero C: a split-line reveal. A thin lime line follows the pointer; left of it is the trader at his desk, right of it the driver. */
   (function () {
     var vis = $("#hcVis"), sp = $("#hcSplit"); if (!vis || !sp) return;
-    var x = .62, tx = .62, user = false, t0 = performance.now(), on = true, intro = 0;
+    var x = .62, tx = .62, user = false, t0 = performance.now(), on = true, intro = 0, last = 0;
+    var P = 2400, A = .26; /* sway period (ms per radian) and amplitude: slow, even, no surprises */
     function set(v) { sp.style.setProperty("--x", (v * 100).toFixed(2) + "%"); }
+    /* re-anchor the sway so it continues from where the line is now, moving the way it was going */
+    function anchor(now) { t0 = now - Math.asin(Math.max(-1, Math.min(1, (x - .5) / A))) * P; }
     /* opener: start fully on the driver, sweep the line across to reveal the trader, then hand over to the idle sway */
-    window.npSplitIntro = function () { if (reduce) return; intro = performance.now(); user = false; x = tx = .03; set(x); if (!on) { on = true; requestAnimationFrame(frame); } };
+    window.npSplitIntro = function () { if (reduce) return; intro = performance.now(); user = false; x = tx = .03; set(x); if (!on) { on = true; last = 0; requestAnimationFrame(frame); } };
     function frame(now) {
+      var dt = last ? Math.min(now - last, 50) : 16; last = now;
       if (intro) {
         var k = Math.min(Math.max((now - intro - 500) / 1700, 0), 1), e = 1 - Math.pow(1 - k, 4);
         x = tx = .03 + (.62 - .03) * e; set(x);
-        if (k >= 1) { intro = 0; t0 = now - Math.asin((.62 - .5) / .26) * 1900; }
+        if (k >= 1) { intro = 0; anchor(now); }
         if (on) requestAnimationFrame(frame); return;
       }
-      if (!user && !reduce) tx = .5 + Math.sin((now - t0) / 1900) * .26;
-      x += (tx - x) * (user ? .12 : .07); set(x);
-      if (on) requestAnimationFrame(frame);
+      if (user) { x += (tx - x) * (1 - Math.exp(-dt / 90)); }      /* follow the pointer, same feel at any frame rate */
+      else if (!reduce) { x = .5 + Math.sin((now - t0) / P) * A; } /* idle: pure time-based sway, no easing lag to catch up */
+      set(x);
+      if (on) requestAnimationFrame(frame); else last = 0;
     }
     function pos(cx) { var r = sp.getBoundingClientRect(); return Math.max(.04, Math.min(.96, (cx - r.left) / r.width)); }
     sp.addEventListener("pointermove", function (e) { user = true; vis.classList.add("tried"); tx = pos(e.clientX); }, { passive: true });
-    sp.addEventListener("pointerleave", function () { user = false; t0 = performance.now() - Math.asin(Math.max(-1, Math.min(1, (x - .5) / .26))) * 1900; });
+    sp.addEventListener("pointerleave", function () { user = false; anchor(performance.now()); });
     sp.addEventListener("touchmove", function (e) { user = true; vis.classList.add("tried"); tx = pos(e.touches[0].clientX); }, { passive: true });
-    new IntersectionObserver(function (es) { var v = es[0].isIntersecting; if (v && !on) { on = true; requestAnimationFrame(frame); } on = v; }).observe(sp);
+    sp.addEventListener("touchend", function () { user = false; anchor(performance.now()); }, { passive: true });
+    new IntersectionObserver(function (es) { var v = es[0].isIntersecting; if (v && !on) { on = true; last = 0; anchor(performance.now()); requestAnimationFrame(frame); } on = v; }).observe(sp);
     set(x); if (reduce) set(.5); else requestAnimationFrame(frame);
   })();
 
@@ -4419,7 +4425,13 @@ body.editing .rv.pre { opacity: 1 !important; transform: none !important; }
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) { a.removeAttribute("autoplay"); b.removeAttribute("autoplay"); a.pause(); b.pause(); return; }
   function go() { if (a.readyState < 3 || b.readyState < 3) return; b.currentTime = a.currentTime = 0; a.play().catch(function(){}); b.play().catch(function(){}); }
   a.addEventListener("canplaythrough", go, { once: true }); b.addEventListener("canplaythrough", go, { once: true });
-  setInterval(function () { if (!a.paused && Math.abs(a.currentTime - b.currentTime) > .08) b.currentTime = a.currentTime; }, 1000);
+  setInterval(function () {
+    if (a.paused) return;
+    var d = a.currentTime - b.currentTime, L = a.duration || 5;
+    if (d > L / 2) d -= L; else if (d < -L / 2) d += L;           /* one clip just looped: compare across the seam */
+    if (Math.abs(d) > .5) { b.currentTime = a.currentTime; b.playbackRate = 1; return; } /* far out (tab was hidden): one clean jump */
+    b.playbackRate = Math.abs(d) < .02 ? 1 : 1 + Math.max(-.05, Math.min(.05, d * .5)); /* tiny, invisible speed nudge */
+  }, 500);
   document.addEventListener("visibilitychange", function () { if (document.hidden) { a.pause(); b.pause(); } else { b.currentTime = a.currentTime; a.play().catch(function(){}); b.play().catch(function(){}); } });
 })();
 </script>
