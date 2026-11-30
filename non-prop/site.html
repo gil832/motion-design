@@ -2150,6 +2150,16 @@ body.hev #drop .sh .eyebrow { display: none !important; font-size: 14px; letter-
   .xm-r li { padding: 14px 16px; }
   .xm-gift { width: 210px; right: 50%; transform: translateX(50%); }
 }
+/* community + support, simplified to one band with a checkout CTA */
+.acx-one { display: grid; grid-template-columns: minmax(0, 1.1fr) auto auto; align-items: center; gap: 20px 32px; margin-top: 18px; padding: clamp(22px, 2.6vw, 32px) clamp(22px, 3vw, 40px); border-radius: 26px; border: 1px solid rgba(255,255,255,.1); background: radial-gradient(80% 140% at 0% 0%, rgba(88,101,242,.16), transparent 60%), rgba(255,255,255,.025); }
+.acx-one-t b { display: block; line-height: 1.15; font-size: clamp(22px, 2.2vw, 30px); font-weight: 600; letter-spacing: -.02em; color: #fff; }
+.acx-one-t span { display: block; margin-top: 6px; font-size: 16px; color: rgba(255,255,255,.65); }
+.acx-one-c { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.acx-one-c li { display: inline-flex; align-items: center; gap: 8px; padding: 9px 14px; border-radius: 999px; border: 1px solid rgba(255,255,255,.12); font-size: 14.5px; color: rgba(255,255,255,.85); white-space: nowrap; }
+.acx-one-c img, .acx-one-c svg { width: 18px; height: 18px; color: #2ee6d2; }
+.acx-one-go { white-space: nowrap; }
+@media (max-width: 1100px) { .acx-one { grid-template-columns: 1fr; } .acx-one-go { justify-self: start; } }
+@media (max-width: 600px) { .acx-one-go { justify-self: stretch; justify-content: center; } .acx-one-c li { font-size: 13.5px; } }
 /* program tabs */
 .ptabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; max-width: 1080px; margin: 0 auto 18px; }
 .pt { appearance: none; cursor: pointer; text-align: left; padding: 20px 22px; border-radius: 22px; border: 1px solid rgba(143,243,232,.22); background: linear-gradient(170deg, rgba(10,44,50,.8), rgba(4,16,20,.92)); color: #fff; font: inherit; transition: transform .3s var(--ease), border-color .3s, background .3s, box-shadow .3s; }
@@ -3121,27 +3131,14 @@ body.editing .rv.pre { opacity: 1 !important; transform: none !important; }
             <ul class="acx-f"><li><img src="assets/comm/img_live_1.svg" alt="" aria-hidden="true">Live sessions</li><li><img src="assets/comm/img_candlestickschartup_1.svg" alt="" aria-hidden="true">Trading walkthroughs</li><li><img src="assets/comm/img_groupjunior_1.svg" alt="" aria-hidden="true">Group Q&amp;As</li><li><img src="assets/comm/img_linechartdownwithborder_1.svg" alt="" aria-hidden="true">Trading workshops</li></ul>
           </div>
         </div>
-        <div class="acx-cs">
-          <div class="acx-dc">
-            <img class="acx-dc-ic" src="assets/comm/img_icon_discord.svg" alt="" aria-hidden="true">
-            <span class="acb-k">Community</span>
-            <h3>Trade alongside other traders.</h3>
-            <p>Join our Discord to ask questions, share ideas and learn with FundingRock traders and our team.</p>
-            <ul class="acx-tags" aria-label="Discord channels"><li># ask-the-team</li><li># trade-ideas</li><li># market-talk</li><li># rewards</li></ul>
-          </div>
-          <div class="acx-sup">
-            <span class="acb-k">Support</span>
-            <h3>Real people, here to help.</h3>
-            <ul class="acx-sl">
-              <li><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01"/></svg></i><div><b>Live chat</b><span>Talk to our team from the site or your dashboard.</span></div></li>
-              <li><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 6.5 12 13l8.5-6.5"/></svg></i><div><b>Email</b><span>support@fundingrock.com</span></div></li>
-              <li><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.3 2.4c-.5.2-.8.6-.8 1.1v.5M12 16.5h.01"/></svg></i><div><b>Help center</b><span>Clear answers on rules, Rewards and your account.</span></div></li>
-            </ul>
-          </div>
-        </div>
-        <div class="acx-soc">
-          <div class="acx-st"><span class="acb-k">Follow us</span><b>Join the community.</b></div>
-          <ul class="acx-ic"><li><span><img src="assets/comm/img_icon_discord.svg" alt="" aria-hidden="true"></span>Discord</li><li><span><img src="assets/comm/img_icon_youtube.svg" alt="" aria-hidden="true"></span>YouTube</li><li><span><img src="assets/comm/img_icon_instagram.svg" alt="" aria-hidden="true"></span>Instagram</li><li><span><img src="assets/comm/img_icon_x.svg" alt="" aria-hidden="true"></span>X</li><li><span><img src="assets/comm/img_icon_tiktok.svg" alt="" aria-hidden="true"></span>TikTok</li><li><span><img src="assets/comm/img_icon_tg.svg" alt="" aria-hidden="true"></span>Telegram</li><li><span><img src="assets/comm/img_icon_facebook.svg" alt="" aria-hidden="true"></span>Facebook</li></ul>
+        <div class="acx-one">
+          <div class="acx-one-t"><b>You're never trading alone.</b><span>A Discord full of traders, and a support team that answers.</span></div>
+          <ul class="acx-one-c">
+            <li><img src="assets/comm/img_icon_discord.svg" alt="" aria-hidden="true">Discord community</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>Live chat</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>support@fundingrock.com</li>
+          </ul>
+          <a class="buy acx-one-go" href="https://checkout.fundingrock.com/onboarding" target="_blank" rel="noopener">Get Instant <span class="ar" aria-hidden="true">→</span></a>
         </div>
       </div>
       <div class="ac-grid rv">
