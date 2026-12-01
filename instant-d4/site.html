@@ -736,8 +736,10 @@ html.anim .in .zoom,html.anim .zoom.in{--sc:1.02}
   .hero.c4 .statbar.c4s.r div{text-align:left}
 }
 @media (prefers-reduced-motion:reduce){.hero.c4 .hero-bg .layer,.hero.c4 .hero-m{animation:none}.hero.c4 .hz{display:none}}
+html.flat .fx-bg,html.flat .fx-grid{display:none}
 </style>
 
+<div class="fx-bg" aria-hidden="true"></div><div class="fx-grid" aria-hidden="true"></div>
 <header class="nav" id="nav">
   <div class="bar-in">
     <a href="#top" aria-label="FundingRock, back to top"><img class="logo" src="assets/logo.svg" alt="FundingRock" width="182" height="24"></a>
@@ -1188,6 +1190,60 @@ addEventListener('scroll',onScroll,{passive:true});onScroll();
 .vlb-in{position:relative;width:min(960px,100%);aspect-ratio:16/9;border-radius:18px;overflow:hidden;background:#000;box-shadow:0 40px 100px -30px rgba(0,0,0,.9),inset 0 0 0 1px var(--line)}
 .vlb-f,.vlb-f iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .vlb-x{position:absolute;top:10px;right:10px;z-index:2;width:40px;height:40px;border-radius:50%;border:0;background:rgba(10,10,10,.7);color:#fff;font-size:22px;cursor:pointer}
+
+/* ===== Depth layer (switch off with html.flat): the 1-Step / Non-Prop look (teal-black base, glows, grid, glass outlines, gradient accents). Layout untouched. ===== */
+:root:not(.flat){--ink:#03090c;--panel:#06161a;--panel-2:#0a2126;--line:rgba(143,243,232,.13);--line-2:rgba(143,243,232,.26);--cyan:#00d8c3;--iris:#8ff3e8;
+  --glass:linear-gradient(160deg,rgba(10,44,50,.78),rgba(5,18,22,.9) 55%);--glass-b:0 0 0 1px rgba(143,243,232,.16) inset,0 1px 0 rgba(255,255,255,.07) inset,0 40px 100px -40px rgba(0,0,0,.9)}
+
+html:not(.flat) body{background:var(--ink)}
+
+html:not(.flat) .fx-bg{position:fixed;inset:0;z-index:-3;pointer-events:none;background:radial-gradient(1100px 760px at 78% 8%,rgba(0,118,122,.5),transparent 65%),radial-gradient(800px 600px at 0% 60%,rgba(0,216,195,.14),transparent 70%),radial-gradient(700px 500px at 100% 92%,rgba(255,33,86,.06),transparent 70%),var(--ink)}
+
+html:not(.flat) .fx-grid{position:fixed;inset:0;z-index:-2;pointer-events:none;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:64px 64px;-webkit-mask-image:radial-gradient(ellipse at 70% 10%,#000 15%,transparent 65%);mask-image:radial-gradient(ellipse at 70% 10%,#000 15%,transparent 65%)}
+
+html:not(.flat) .sec,html:not(.flat) .certs,html:not(.flat) .final,html:not(.flat) .press-band{background:transparent}
+
+html:not(.flat) .card,html:not(.flat) .route{background:var(--glass)!important;box-shadow:var(--glass-b)!important;border:0!important}
+
+html:not(.flat) .route{border-radius:24px}
+
+html:not(.flat) .tile::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:5;box-shadow:inset 0 0 0 1px rgba(143,243,232,.16),inset 0 1px 0 rgba(255,255,255,.08)}
+
+html:not(.flat) .tile{box-shadow:0 40px 100px -40px rgba(0,0,0,.9)}
+
+html:not(.flat) .ug{background:#071417;box-shadow:inset 0 0 0 1px rgba(143,243,232,.18),0 30px 70px -36px rgba(0,0,0,.9)}
+
+html:not(.flat) .ug:hover{box-shadow:inset 0 0 0 1px rgba(217,255,0,.45),0 30px 70px -30px rgba(0,0,0,.95)}
+
+html:not(.flat) details,html:not(.flat) .addon{border-color:var(--line)}
+
+html:not(.flat) .cmp td,html:not(.flat) .cmp th{border-color:var(--line)!important}
+
+html:not(.flat) #faq details{border:1px solid rgba(143,243,232,.14);border-radius:18px;background:rgba(8,28,32,.5);padding-inline:20px;margin-bottom:10px;transition:border-color .3s,background .3s}
+
+html:not(.flat) #faq details[open]{border-color:rgba(143,243,232,.28);background:rgba(10,36,42,.7)}
+
+html:not(.flat) .h2 .dim{background:linear-gradient(90deg,#a8fff4,#00d8c3 48%,#d9ff00);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+html:not(.flat) .eyebrow{color:var(--iris)}
+
+html:not(.flat) .eyebrow::before{box-shadow:0 0 10px rgba(217,255,0,.8)}
+
+html:not(.flat) .btn-neon{box-shadow:0 12px 40px -12px rgba(217,255,0,.55),inset 0 1px 0 rgba(255,255,255,.5)}
+
+html:not(.flat) .btn-neon:hover{box-shadow:0 18px 50px -12px rgba(217,255,0,.7),inset 0 1px 0 rgba(255,255,255,.5)}
+
+html:not(.flat) .nav.solid{background:rgba(3,12,15,.74)!important;-webkit-backdrop-filter:blur(18px) saturate(160%);backdrop-filter:blur(18px) saturate(160%);box-shadow:0 1px 0 rgba(143,243,232,.1)}
+
+/* final band and footer sit in the same teal depth */
+html:not(.flat) .final::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(180deg,var(--ink) 0%,rgba(3,9,12,0) 22%,rgba(3,9,12,0) 70%,var(--ink) 100%),radial-gradient(60% 70% at 50% 100%,rgba(0,216,195,.16),transparent 70%)}
+
+html:not(.flat) footer{background:transparent;border-top:1px solid rgba(143,243,232,.1)}
+
+html:not(.flat) .hero-m::after{background:linear-gradient(180deg,rgba(3,9,12,.9) 0%,transparent 18%,transparent 52%,rgba(4,22,26,.7) 78%,rgb(4,26,30) 100%)!important}
+html:not(.flat) .hero.c4 .hero-m{-webkit-mask-image:linear-gradient(180deg,#000 75%,transparent);mask-image:linear-gradient(180deg,#000 75%,transparent)}
+html:not(.flat) .hero.c4 .hero-bg::after{background:linear-gradient(180deg,rgba(3,9,12,.9) 0%,transparent 12%),linear-gradient(0deg,rgba(3,12,15,.92) 0,rgba(3,12,15,.9) 30%,rgba(3,12,15,.6) 46%,rgba(3,12,15,.2) 60%,transparent 72%)!important}
+html:not(.flat) .mbar{background:linear-gradient(to top,rgba(3,9,12,.96) 60%,rgba(3,9,12,0))!important}
 </style>
 <script>
 /* trader stories play here, on the page */
@@ -1196,4 +1252,9 @@ addEventListener('scroll',onScroll,{passive:true});onScroll();
   document.addEventListener('click',e=>{const a=e.target.closest('a.ug[data-yt]');if(a){e.preventDefault();f.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+a.dataset.yt+'?autoplay=1&rel=0&modestbranding=1" title="Trader story" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>';lb.hidden=false;document.body.style.overflow='hidden'}
     else if(e.target===lb||e.target.closest('.vlb-x'))close()});
   addEventListener('keydown',e=>{if(e.key==='Escape'&&!lb.hidden)close()});})();
+</script>
+
+<script>
+/* preview hook: the versions panel can switch the depth layer off to compare with the original D4 */
+addEventListener("message",function(e){var d=e.data;if(d&&d.fr==="d4"&&d.t==="depth")document.documentElement.classList.toggle("flat",d.v==="off");});
 </script>
