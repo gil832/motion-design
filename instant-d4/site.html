@@ -1244,6 +1244,18 @@ html:not(.flat) .hero-m::after{background:linear-gradient(180deg,rgba(3,9,12,.9)
 html:not(.flat) .hero.c4 .hero-m{-webkit-mask-image:linear-gradient(180deg,#000 75%,transparent);mask-image:linear-gradient(180deg,#000 75%,transparent)}
 html:not(.flat) .hero.c4 .hero-bg::after{background:linear-gradient(180deg,rgba(3,9,12,.9) 0%,transparent 12%),linear-gradient(0deg,rgba(3,12,15,.92) 0,rgba(3,12,15,.9) 30%,rgba(3,12,15,.6) 46%,rgba(3,12,15,.2) 60%,transparent 72%)!important}
 html:not(.flat) .mbar{background:linear-gradient(to top,rgba(3,9,12,.96) 60%,rgba(3,9,12,0))!important}
+
+/* hero: the laser line becomes a live price line under the cursor (finger on phones); passes behind her head */
+.pulse-cv{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
+.pulse-tag{position:absolute;left:0;top:0;z-index:3;pointer-events:none;display:flex;align-items:center;gap:8px;padding:7px 12px 7px 10px;border-radius:999px;white-space:nowrap;
+  background:rgba(6,16,18,.72);-webkit-backdrop-filter:blur(12px) saturate(160%);backdrop-filter:blur(12px) saturate(160%);
+  box-shadow:inset 0 0 0 1px rgba(217,255,0,.35),0 10px 30px -10px rgba(0,0,0,.8);font:500 10.5px/1 var(--font);letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.62);
+  opacity:0;transform:translate(-50%,-140%);transition:opacity .35s}
+.pulse-tag i{width:6px;height:6px;border-radius:50%;background:var(--neon);box-shadow:0 0 8px var(--neon)}
+.pulse-tag b{font:600 14px/1 var(--font);letter-spacing:-.01em;text-transform:none;color:var(--neon);font-variant-numeric:tabular-nums}
+.pulse-tag.dn b{color:#ff4d79}.pulse-tag.dn i{background:#ff4d79;box-shadow:0 0 8px #ff4d79}
+.hero-m{touch-action:pan-y}
+@media (prefers-reduced-motion:reduce){.pulse-cv,.pulse-tag{display:none}}
 </style>
 <script>
 /* trader stories play here, on the page */
@@ -1257,4 +1269,90 @@ html:not(.flat) .mbar{background:linear-gradient(to top,rgba(3,9,12,.96) 60%,rgb
 <script>
 /* preview hook: the versions panel can switch the depth layer off to compare with the original D4 */
 addEventListener("message",function(e){var d=e.data;if(d&&d.fr==="d4"&&d.t==="depth")document.documentElement.classList.toggle("flat",d.v==="off");});
+</script>
+<script>
+/* "You move the market": the lime laser behind her bends into a live price line that follows the cursor (or finger),
+   ticks like a chart near the pointer, stays flat far away, and hides behind her head. Idle: a slow pulse runs along it. */
+(()=>{
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  const hero=document.querySelector('.hero');if(!hero)return;
+  const fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
+  /* where the laser sits in each video: height fraction, and the stretch her head covers (width fractions) */
+  const SPEC=[{box:document.getElementById('heroLayer'),y:.4875,g:[.366,.614]},{box:document.querySelector('.hero-m'),y:.486,g:[.19,.763]}];
+  const units=[];
+  SPEC.forEach(s=>{
+    if(!s.box)return;const vid=s.box.querySelector('video')||s.box.querySelector('img');if(!vid)return;
+    const cv=document.createElement('canvas');cv.className='pulse-cv';cv.setAttribute('aria-hidden','true');
+    const tag=document.createElement('span');tag.className='pulse-tag';tag.setAttribute('aria-hidden','true');tag.innerHTML='<i></i>Simulated<b>+0.0%</b>';
+    s.box.appendChild(cv);s.box.appendChild(tag);
+    units.push({...s,vid,cv,ctx:cv.getContext('2d'),tag,tagB:tag.querySelector('b'),W:0,H:0,base:0,gL:0,gR:0,
+      px:-1,py:0,on:false,amp:0,cx:.5,cy:0,dpr:1});
+  });
+  if(!units.length)return;
+  const pct=v=>{const m=/(-?[\d.]+)%/.exec(v||'');return m?+m[1]/100:.5};
+  function measure(u){
+    const W=u.box.clientWidth,H=u.box.clientHeight;if(!W||!H)return;
+    const iw=u.vid.videoWidth||u.vid.naturalWidth||1920,ih=u.vid.videoHeight||u.vid.naturalHeight||824;
+    const op=getComputedStyle(u.vid).objectPosition.split(' '),sc=Math.max(W/iw,H/ih);
+    const ox=(W-iw*sc)*pct(op[0]),oy=(H-ih*sc)*pct(op[1]);
+    u.W=W;u.H=H;u.base=oy+u.y*ih*sc;u.gL=ox+u.g[0]*iw*sc;u.gR=ox+u.g[1]*iw*sc;
+    u.dpr=Math.min(2,devicePixelRatio||1);u.cv.width=Math.round(W*u.dpr);u.cv.height=Math.round(H*u.dpr);
+  }
+  units.forEach(u=>{measure(u);new ResizeObserver(()=>measure(u)).observe(u.box);u.vid.addEventListener('loadedmetadata',()=>measure(u))});
+  function local(u,e){const r=u.box.getBoundingClientRect();return[(e.clientX-r.left)*u.W/r.width,(e.clientY-r.top)*u.H/r.height]}
+  if(fine){
+    hero.addEventListener('pointermove',e=>{units.forEach(u=>{const[x,y]=local(u,e);u.px=x;u.py=y;u.on=true})},{passive:true});
+    hero.addEventListener('pointerleave',()=>units.forEach(u=>u.on=false));
+  }
+  units.forEach(u=>{ /* phones: drag a finger along the photo */
+    if(u.box===SPEC[0].box&&fine)return;
+    const go=e=>{const[x,y]=local(u,e);u.px=x;u.py=y;u.on=true};
+    u.box.addEventListener('pointerdown',go,{passive:true});u.box.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse'||e.buttons)go(e)},{passive:true});
+    ['pointerup','pointercancel','pointerleave'].forEach(n=>u.box.addEventListener(n,()=>{setTimeout(()=>u.on=false,900)}));
+  });
+  const smooth=(a,b,x)=>{const t=Math.min(1,Math.max(0,(x-a)/(b-a)));return t*t*(3-2*t)};
+  function draw(u,t){
+    const{ctx,W,H,base,gL,gR,dpr}=u;if(!W)return;
+    /* target: the pointer, or an idle pulse that travels across */
+    let tx,ty;
+    if(u.on&&u.px>=0){tx=u.px;ty=u.py}
+    else{const ph=(t/9000)%1;tx=-.1*W+ph*1.2*W;ty=base-H*.16*(.6+.4*Math.sin(t/1300))}
+    u.cx+=(tx-u.cx)*(u.on?.14:.05);u.cy+=(ty-u.cy)*.08;
+    const reach=Math.min(H*.26,170),want=Math.max(-reach,Math.min(reach,u.cy-base));
+    u.amp+=(want-u.amp)*(u.on?.12:.06);
+    ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);
+    const sig=Math.max(70,W*.09),env2=sig*2.4,step=W>900?5:4,pts=[];
+    let peak={x:u.cx,y:base,d:0};
+    for(let x=0;x<=W+step;x+=step){
+      const dx=x-u.cx,g=Math.exp(-(dx*dx)/(2*sig*sig)),e=Math.exp(-(dx*dx)/(2*env2*env2));
+      const head=x<gL?smooth(0,W*.06,gL-x):x>gR?smooth(0,W*.06,x-gR):0;   /* flat next to her head, so it slips behind cleanly */
+      const tick=(Math.sin(x*.09+t*.006)*.55+Math.sin(x*.23-t*.011)*.3+Math.sin(x*.037+t*.0023)*.6)*e*Math.min(1,Math.abs(u.amp)/30+.25);
+      const d=(u.amp*g+tick*7)*head;
+      const y=base+d;pts.push([x,y,head]);
+      if(head>.5&&Math.abs(d)>Math.abs(peak.d))peak={x,y,d};
+    }
+    /* soft area between the line and the laser, like a chart fill */
+    ctx.save();ctx.beginPath();ctx.rect(0,0,gL,H);ctx.rect(gR,0,W-gR,H);ctx.clip();
+    const up=u.amp<0,grd=ctx.createLinearGradient(0,base-reach,0,base+reach);
+    grd.addColorStop(up?0:1,'rgba(217,255,0,.0)');grd.addColorStop(.5,up?'rgba(217,255,0,.16)':'rgba(255,77,121,.14)');grd.addColorStop(up?1:0,'rgba(217,255,0,.0)');
+    ctx.beginPath();ctx.moveTo(0,base);pts.forEach(p=>ctx.lineTo(p[0],p[1]));ctx.lineTo(W,base);ctx.closePath();ctx.fillStyle=grd;ctx.fill();
+    /* the line: wide glow, then a bright core */
+    const path=()=>{ctx.beginPath();pts.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]))};
+    ctx.lineJoin='round';ctx.lineCap='round';
+    path();ctx.strokeStyle='rgba(217,255,0,.35)';ctx.lineWidth=7;ctx.shadowColor='rgba(217,255,0,.9)';ctx.shadowBlur=22;ctx.stroke();
+    path();ctx.shadowBlur=6;ctx.strokeStyle='#efff8a';ctx.lineWidth=2;ctx.stroke();
+    /* the live point */
+    ctx.shadowBlur=18;ctx.fillStyle='#f4ffb0';ctx.beginPath();ctx.arc(peak.x,peak.y,Math.abs(peak.d)>8?4:0,0,7);ctx.fill();
+    ctx.restore();
+    /* tag rides the peak */
+    const show=Math.abs(peak.d)>24;
+    u.tag.style.opacity=show?1:0;
+    if(show){const v=-peak.d/H*14;u.tag.classList.toggle('dn',v<0);u.tagB.textContent=(v<0?'−':'+')+Math.abs(v).toFixed(1)+'%';
+      const hw=u.tag.offsetWidth/2+10;u.tag.style.left=Math.max(hw,Math.min(W-hw,peak.x))+'px';u.tag.style.top=(peak.d<0?peak.y-8:peak.y+60)+'px'}
+  }
+  let vis=true;new IntersectionObserver(es=>{vis=es[0].isIntersecting;if(vis)requestAnimationFrame(loop)}).observe(hero);
+  function loop(t){if(!vis||document.hidden){if(!document.hidden)return;setTimeout(()=>requestAnimationFrame(loop),500);return}
+    units.forEach(u=>{if(u.box.offsetParent!==null||getComputedStyle(u.box).display!=='none')draw(u,t)});requestAnimationFrame(loop)}
+  requestAnimationFrame(loop);
+})();
 </script>
