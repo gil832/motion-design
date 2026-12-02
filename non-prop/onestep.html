@@ -2368,6 +2368,54 @@ body.hev .hc-new:hover b { border-bottom-color: var(--lime); }
 .acx-one-go { white-space: nowrap; }
 @media (max-width: 1100px) { .acx-one { grid-template-columns: 1fr; } .acx-one-go { justify-self: start; } }
 @media (max-width: 600px) { .acx-one-go { justify-self: stretch; justify-content: center; } .acx-one-c li { font-size: 13.5px; } }
+/* Christmas pricing table (1-Step), depth style */
+#ways #pc1, #ways .pc1-after, #ways .irules, #ways .icards { display: none !important; }
+.xp { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 8fr); gap: clamp(28px, 3.5vw, 48px); max-width: 1180px; margin: 0 auto; padding: clamp(26px, 3vw, 40px);
+  border-radius: 30px; background: linear-gradient(160deg, rgba(10,44,50,.82), rgba(5,18,22,.94) 55%); box-shadow: inset 0 0 0 1px rgba(143,243,232,.18), inset 0 1px 0 rgba(255,255,255,.07), 0 40px 100px -40px rgba(0,0,0,.9); }
+.xp-k { display: block; font-size: 12px; letter-spacing: .16em; text-transform: uppercase; color: rgba(255,255,255,.55); }
+.xp-sz { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; margin-top: 12px; }
+.xp-s { appearance: none; height: 48px; border-radius: 14px; border: 1px solid rgba(255,255,255,.12); background: rgba(255,255,255,.03); color: #fff; font: 600 15px/1 var(--font); cursor: pointer; transition: border-color .25s, background .25s, color .25s; }
+.xp-s:hover { border-color: rgba(217,255,0,.45); }
+.xp-s.on { border-color: var(--lime); background: rgba(217,255,0,.1); color: var(--lime); box-shadow: 0 0 0 3px rgba(217,255,0,.08); }
+.xp-s:focus-visible { outline: 2px solid var(--lime); outline-offset: 2px; }
+.xp-price { display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px 14px; margin-top: clamp(22px, 3vw, 32px); }
+.xp-price b { font-size: clamp(56px, 5.6vw, 80px); line-height: .9; font-weight: 600; letter-spacing: -.05em; color: var(--lime); text-shadow: 0 0 40px rgba(217,255,0,.25); }
+.xp-price s { font-size: 22px; color: rgba(255,255,255,.45); text-decoration-thickness: 2px; }
+.xp-sale { align-self: center; padding: 6px 11px; border-radius: 999px; background: rgba(217,255,0,.12); border: 1px solid rgba(217,255,0,.35); color: var(--lime); font-size: 12px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; }
+.xp-plus { margin: 12px 0 0; font-size: 15px; color: rgba(255,255,255,.82); }
+.xp-plus b { color: var(--lime); }
+.xp-go { width: 100%; margin-top: 22px; justify-content: center; }
+.xp-note { margin: 12px 0 0; text-align: center; font-size: 13px; color: rgba(255,255,255,.5); }
+.xp-path { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; font-size: 13px; }
+.xp-path span.a, .xp-path span.b { display: inline-flex; align-items: center; gap: 8px; color: rgba(255,255,255,.8); white-space: nowrap; }
+.xp-path span.b { color: var(--lime); }
+.xp-path i { width: 8px; height: 8px; border-radius: 50%; border: 1.5px solid #2ee6d2; }
+.xp-path span.b i { border: 0; background: var(--lime); box-shadow: 0 0 10px rgba(217,255,0,.8); }
+.xp-path .ln { flex: 1; height: 1px; background: linear-gradient(90deg, rgba(46,230,210,.6), rgba(217,255,0,.8)); }
+.xp-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.xp-c { padding: 20px 22px 8px; border-radius: 20px; background: rgba(3,12,15,.55); box-shadow: inset 0 0 0 1px rgba(143,243,232,.14); }
+.xp-pr { box-shadow: inset 0 0 0 1px rgba(217,255,0,.55), 0 0 40px -12px rgba(217,255,0,.25); background: linear-gradient(180deg, rgba(217,255,0,.05), rgba(3,12,15,.55) 40%); }
+.xp-ch { display: grid; grid-template-columns: auto 1fr; column-gap: 9px; align-items: center; padding-bottom: 14px; margin-bottom: 4px; border-bottom: 1px solid rgba(255,255,255,.08); }
+.xp-ch b { font-size: 17px; font-weight: 600; color: #fff; }
+.xp-ch small { grid-column: 2; font-size: 13px; color: rgba(255,255,255,.55); }
+.xp-dot { width: 8px; height: 8px; border-radius: 50%; background: #2ee6d2; }
+.xp-pr .xp-dot { background: var(--lime); box-shadow: 0 0 10px rgba(217,255,0,.8); }
+.xp-r { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 12px 0; border-bottom: 1px solid rgba(255,255,255,.06); }
+.xp-c > .xp-r:last-of-type, .xp-more .xp-r:last-child { border-bottom: 0; }
+.xp-r span { font-size: 13.5px; color: rgba(255,255,255,.6); }
+.xp-r b { font-size: 17px; font-weight: 600; color: #fff; text-align: right; font-variant-numeric: tabular-nums; }
+.xp-r b small { margin-left: 6px; font-size: 13px; font-weight: 500; color: rgba(255,255,255,.55); }
+.xp-r b em { display: block; font-style: normal; font-size: 12px; font-weight: 500; color: var(--lime); }
+.xp-more { border-top: 1px dashed rgba(255,255,255,.1); }
+.xp-all { display: flex; align-items: center; gap: 8px; margin: 16px auto 0; padding: 12px 22px; border-radius: 999px; border: 1px solid rgba(255,255,255,.16); background: rgba(255,255,255,.03); color: #fff; font: 600 14px/1 var(--font); cursor: pointer; }
+.xp-all:hover { border-color: var(--lime); }
+.xp-all[aria-expanded="true"] span { transform: rotate(180deg); }
+.xp-all span { transition: transform .3s; }
+@media (max-width: 960px) {
+  .xp { grid-template-columns: 1fr; border-radius: 24px; padding: 22px 18px; }
+  .xp-cards { grid-template-columns: 1fr; }
+  .xp-sz { gap: 6px; } .xp-s { height: 44px; font-size: 14px; border-radius: 12px; }
+}
 /* program tabs */
 .ptabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; max-width: 1080px; margin: 0 auto 18px; }
 .pt { appearance: none; cursor: pointer; text-align: left; padding: 20px 22px; border-radius: 22px; border: 1px solid rgba(143,243,232,.22); background: linear-gradient(170deg, rgba(10,44,50,.8), rgba(4,16,20,.92)); color: #fff; font: inherit; transition: transform .3s var(--ease), border-color .3s, background .3s, box-shadow .3s; }
@@ -3060,8 +3108,25 @@ body.editing .rv.pre { opacity: 1 !important; transform: none !important; }
   <!-- pick your way in -->
   <section class="sec" id="ways">
     <div class="wrap">
-      <div class="sh rv"><span class="eyebrow">FundingRock Instant</span><h2>$10K Simulated Trading Account. <span class="grad">For Just $120.</span></h2><h2 class="ways2">Pick your challenge.<br><span class="lime">From just $50.</span></h2><p class="ways2p">Simulated accounts from $5K to $100K. One phase, one 10% target, no time limit.</p><p>Or pick any size from $5K to $200K and pay once. No challenge to pass first: you start trading right away.</p></div>
+      <div class="sh rv"><span class="eyebrow">FundingRock Instant</span><h2>$10K Simulated Trading Account. <span class="grad">For Just $120.</span></h2><h2 class="ways2">The price of Prime<br><span class="lime">just dropped.</span></h2><p class="ways2p">Every size is 30% lower for the Christmas sale. The rules don't change.</p><p>Or pick any size from $5K to $200K and pay once. No challenge to pass first: you start trading right away.</p></div>
       <div class="icards rv" id="icards"></div>
+
+      <!-- Christmas pricing table (as on fundingrock.com/xmas, 1-Step) -->
+      <div class="xp rv" id="xp">
+        <div class="xp-l">
+          <span class="xp-k">Account size</span>
+          <div class="xp-sz" role="group" aria-label="Account size"><button type="button" class="xp-s" data-s="5" aria-pressed="false">$5K</button><button type="button" class="xp-s" data-s="10" aria-pressed="false">$10K</button><button type="button" class="xp-s on" data-s="25" aria-pressed="true">$25K</button><button type="button" class="xp-s" data-s="50" aria-pressed="false">$50K</button><button type="button" class="xp-s" data-s="100" aria-pressed="false">$100K</button></div>
+          <div class="xp-price"><b class="tnum" id="xpNow">$108</b><s class="tnum" id="xpWas">$155</s><span class="xp-sale">30% off</span></div>
+          <p class="xp-plus"><b>+</b> Free Pay After You Pass</p>
+          <a class="buy lg xp-go" id="xpGo" href="https://checkout.fundingrock.com/onboarding" target="_blank" rel="noopener">Start 1-Step · <span id="xpGoS">$25K</span> <span class="ar" aria-hidden="true">→</span></a>
+          <p class="xp-note">One-time fee. All accounts are simulated.</p>
+        </div>
+        <div class="xp-r-col">
+          <div class="xp-path" aria-hidden="true"><span class="a"><i></i>Phase 1</span><span class="ln"></span><span class="b"><i></i>Prime Account</span></div>
+          <div class="xp-cards"><article class="xp-c xp-p1"><div class="xp-ch"><span class="xp-dot"></span><b>Phase 1</b><small>Evaluation</small></div><div class="xp-r"><span>Profit target</span><b data-k="pt-p1">—</b></div><div class="xp-r"><span>Max daily loss</span><b data-k="dl-p1">—</b></div><div class="xp-r"><span>Max loss (trailing)</span><b data-k="ml-p1">—</b></div><div class="xp-r"><span>Reward Share</span><b data-k="rs-p1">—</b></div><div class="xp-r"><span>Reward Eligibility</span><b data-k="re-p1">—</b></div><div class="xp-more" hidden><div class="xp-r"><span>Consistency rule</span><b>None</b></div><div class="xp-r"><span>Time limit</span><b>Unlimited</b></div><div class="xp-r"><span>Leverage</span><b>Up to 1:30</b></div><div class="xp-r"><span>Minimum trading days</span><b>None</b></div><div class="xp-r"><span>Inactivity limit</span><b>30 days</b></div><div class="xp-r"><span>Overnight holding</span><b>Allowed</b></div><div class="xp-r"><span>Weekend holding</span><b>Add-on</b></div><div class="xp-r"><span>News trading</span><b>Not allowed</b></div><div class="xp-r"><span>Minimum Reward request</span><b>—</b></div><div class="xp-r"><span>Reward Lock</span><b>—</b></div></div></article><article class="xp-c xp-pr"><div class="xp-ch"><span class="xp-dot"></span><b>Prime Account</b><small>After you pass</small></div><div class="xp-r"><span>Profit target</span><b data-k="pt-pr">—</b></div><div class="xp-r"><span>Max daily loss</span><b data-k="dl-pr">—</b></div><div class="xp-r"><span>Max loss (trailing)</span><b data-k="ml-pr">—</b></div><div class="xp-r"><span>Reward Share</span><b data-k="rs-pr">—</b></div><div class="xp-r"><span>Reward Eligibility</span><b data-k="re-pr">—</b></div><div class="xp-more" hidden><div class="xp-r"><span>Consistency rule</span><b>30%</b></div><div class="xp-r"><span>Time limit</span><b>Unlimited</b></div><div class="xp-r"><span>Leverage</span><b>Up to 1:30</b></div><div class="xp-r"><span>Minimum trading days</span><b>None</b></div><div class="xp-r"><span>Inactivity limit</span><b>30 days</b></div><div class="xp-r"><span>Overnight holding</span><b>Allowed</b></div><div class="xp-r"><span>Weekend holding</span><b>Add-on</b></div><div class="xp-r"><span>News trading</span><b>Not allowed</b></div><div class="xp-r"><span>Minimum Reward request</span><b>$100</b></div><div class="xp-r"><span>Reward Lock</span><b>No</b></div></div></article></div>
+          <button type="button" class="xp-all" id="xpAll" aria-expanded="false">Show all rules <span aria-hidden="true">⌄</span></button>
+        </div>
+      </div>
       <div class="pc1 glass rv" id="pc1">
         <div class="pc1-top">
           <div class="pc1-v"><span class="pc1-k">Simulated account</span><b class="tnum" id="pcA">$10,000</b></div>
@@ -4811,6 +4876,32 @@ body.editing .rv.pre { opacity: 1 !important; transform: none !important; }
   function place() { var s = document.getElementById("sim"), rv = document.getElementById("reviews"); if (s && rv && rv.nextElementSibling !== s && !document.documentElement.classList.contains("lab")) rv.parentNode.insertBefore(s, rv.nextElementSibling); }
   place(); addEventListener("load", place); setTimeout(place, 600);
   addEventListener("message", function (e) { if (e.data && e.data.fr === "np" && e.data.t === "hero") setTimeout(place, 50); });
+})();
+</script>
+<script>
+/* Christmas pricing table: sale prices from fundingrock.com/xmas (1-Step), rules from the same table */
+(function () {
+  var box = document.getElementById("xp"); if (!box) return;
+  var P = { 5: [35, 50], 10: [56, 80], 25: [108, 155], 50: [189, 270], 100: [315, 450] };
+  var $ = function (s) { return box.querySelector(s); }, money = function (v) { return "$" + v.toLocaleString("en-US"); };
+  function set(k) {
+    var bal = k * 1000;
+    box.querySelectorAll(".xp-s").forEach(function (b) { var on = +b.dataset.s === k; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on); });
+    $("#xpNow").textContent = money(P[k][0]); $("#xpWas").textContent = money(P[k][1]); $("#xpGoS").textContent = "$" + k + "K";
+    var d = money(bal * .03), m = money(bal * .06), tg = money(bal * .10);
+    var V = {
+      "pt-p1": '10%<small>' + tg + '</small>', "dl-p1": '3%<small>' + d + '</small>', "ml-p1": '6%<small>' + m + '</small>', "rs-p1": "—", "re-p1": "—",
+      "pt-pr": "0%", "dl-pr": '3%<small>' + d + '</small>', "ml-pr": '6%<small>' + m + '</small>', "rs-pr": '80%<em>95% with add-on</em>', "re-pr": "Day 14"
+    };
+    Object.keys(V).forEach(function (key) { var el = box.querySelector('[data-k="' + key + '"]'); if (el) el.innerHTML = V[key]; });
+  }
+  box.querySelectorAll(".xp-s").forEach(function (b) { b.addEventListener("click", function () { set(+b.dataset.s); }); });
+  $("#xpAll").addEventListener("click", function () {
+    var open = this.getAttribute("aria-expanded") !== "true"; this.setAttribute("aria-expanded", open);
+    this.firstChild.textContent = open ? "Hide rules " : "Show all rules ";
+    box.querySelectorAll(".xp-more").forEach(function (m) { m.hidden = !open; });
+  });
+  set(25);
 })();
 </script>
 </body>
