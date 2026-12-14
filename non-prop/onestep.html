@@ -2242,26 +2242,28 @@ html:not(.lab) #how, html:not(.lab) #story { display: none; } /* the road tells 
 .ac3-big { position: absolute; z-index: 2; left: 26px; bottom: 18px; display: flex; align-items: baseline; gap: 6px; color: #fff; }
 .ac3-big b { font-size: 64px; font-weight: 600; letter-spacing: -.05em; line-height: 1; }
 .ac3-big i { font-style: normal; font-size: 18px; color: rgba(255,255,255,.55); }
-@media (min-width: 901px) {
-  .ac3 { height: 400vh; }
-  /* pinned just under the nav, content from the top: no empty band above the first step */
-  .ac3-pin { position: sticky; top: 72px; height: calc(100vh - 72px); align-items: start; padding-top: clamp(16px, 3vh, 36px); }
-  .ac3-vis { max-height: calc(100vh - 140px); }
-}
+/* no scroll pinning: hover (or tap) a step to open it; while untouched it plays through on its own */
+.ac3-s { cursor: pointer; }
+.ac3-s:hover:not(.on) .ac3-b { opacity: .8; }
+.ac3-pin { align-items: start; padding-top: clamp(8px, 2vh, 24px); }
+.ac3-vis { max-height: 640px; }
+.ac3-tm { position: absolute; z-index: 3; left: 0; right: 0; bottom: 0; height: 2px; background: rgba(255,255,255,.08); }
+.ac3-tm i { display: block; height: 100%; width: 100%; background: linear-gradient(90deg, #00d8c3, var(--lime)); transform-origin: 0 50%; transform: scaleX(0); }
+.ac3-tm i.run { animation: ac3t var(--dur, 3.6s) linear forwards; }
+@keyframes ac3t { to { transform: scaleX(1); } }
 #acts.road4 { padding-top: clamp(48px, 6vw, 88px); }
 #acts .sh { margin-bottom: clamp(8px, 2vh, 24px); }
 @media (max-width: 900px) {
   .ac3-pin { grid-template-columns: 1fr; }
-  .ac3-vis { display: none; }
+  /* phones: the photo sits on top and the steps play through */
+  .ac3-pin { display: flex; flex-direction: column-reverse; gap: 22px; }
+  .ac3-vis { display: block; aspect-ratio: 16 / 11; max-height: none; border-radius: 20px; }
+  .ac3-vis img { object-position: 50% 30%; }
+  .ac3-big b { font-size: 44px; }
   .ac3-s { gap: 16px; padding: 18px 0; grid-template-columns: 36px minmax(0, 1fr); }
   .ac3-dot { width: 36px; height: 36px; font-size: 12px; }
   .ac3-road::before, .ac3-fill { left: 17px; }
-  .ac3-s .ac3-b, .ac3-s:not(.on) .ac3-b { opacity: 1; }
-  .ac3-s .ac3-k { color: var(--lime); }
-  .ac3-s .ac3-b h3 { font-size: 28px; }
-  .ac3-x { grid-template-rows: 1fr; }
-  .ac3-m { display: block; aspect-ratio: 16 / 11; border-radius: 18px; overflow: hidden; margin-bottom: 16px; border: 1px solid rgba(255,255,255,.1); }
-  .ac3-m img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; display: block; }
+  .ac3-s.on .ac3-b h3 { font-size: 28px; }
   .ac3-cta { margin-left: 52px; }
 }
 @media (prefers-reduced-motion: reduce) { .ac3 *, .ac3 *::before { transition: none !important; } }
@@ -4822,33 +4824,29 @@ body.editing .rv.pre { opacity: 1 !important; transform: none !important; }
 })();
 </script>
 <script>
-/* 4-step road: scroll position through the pinned section picks the step and fills the road;
-   on mobile the road fills as the list scrolls past */
+/* 4-step road: hover or tap a step to open it; while untouched (and in view) it plays through on its own.
+   No scroll pinning. */
 (function () {
   var box = document.getElementById("ac3"); if (!box) return;
-  var steps = box.querySelectorAll(".ac3-s"), imgs = box.querySelectorAll(".ac3-vis img"), fill = box.querySelector(".ac3-fill"), road = box.querySelector(".ac3-road"), big = box.querySelector(".ac3-big b"), N = steps.length, cur = -1, ticking = false;
+  var steps = box.querySelectorAll(".ac3-s"), imgs = box.querySelectorAll(".ac3-vis img"), fill = box.querySelector(".ac3-fill"), big = box.querySelector(".ac3-big b"), vis = box.querySelector(".ac3-vis"), N = steps.length, cur = -1;
+  var RM = matchMedia("(prefers-reduced-motion: reduce)").matches, DUR = 3600, timer = null, inView = false, hold = false;
+  var tm = document.createElement("span"); tm.className = "ac3-tm"; tm.innerHTML = "<i></i>"; vis.appendChild(tm); var bar = tm.firstChild;
   function set(i) {
-    if (i === cur) return; cur = i;
+    cur = i;
     [].forEach.call(steps, function (s, j) { s.classList.toggle("on", j === i); s.classList.toggle("done", j < i); });
     [].forEach.call(imgs, function (m, j) { m.classList.toggle("on", j === i); });
-    big.textContent = "0" + (i + 1);
+    big.textContent = "0" + (i + 1); fill.style.setProperty("--p", (i / (N - 1)).toFixed(3));
   }
-  function upd() {
-    ticking = false;
-    var p;
-    if (innerWidth > 900) {
-      var r = box.getBoundingClientRect(), span = r.height - innerHeight;
-      p = span > 0 ? Math.min(1, Math.max(0, -r.top / span)) : 0;
-      set(Math.min(N - 1, Math.floor(p * N * .999)));
-      p = cur / (N - 1);   /* the line runs dot to dot */
-    } else {
-      var rr = road.getBoundingClientRect();
-      p = Math.min(1, Math.max(0, (innerHeight * .6 - rr.top) / rr.height));
-    }
-    fill.style.setProperty("--p", p.toFixed(3));
-  }
-  addEventListener("scroll", function () { if (!ticking) { ticking = true; requestAnimationFrame(upd); } }, { passive: true });
-  addEventListener("resize", upd); set(0); upd();
+  function tick() { bar.classList.remove("run"); void bar.offsetWidth; if (!hold && inView && !RM) { bar.style.setProperty("--dur", DUR + "ms"); bar.classList.add("run"); } }
+  function play() { clearInterval(timer); tick(); if (RM) return; timer = setInterval(function () { if (hold || !inView || document.hidden) return; set((cur + 1) % N); tick(); }, DUR); }
+  [].forEach.call(steps, function (s, j) {
+    /* only real pointer movement picks a step, so steps shifting under a still cursor don't take over */
+    s.addEventListener("pointermove", function (e) { if (e.pointerType !== "mouse" || (!e.movementX && !e.movementY)) return; hold = true; if (cur !== j) { set(j); tick(); } });
+    s.addEventListener("click", function () { set(j); play(); });
+  });
+  box.querySelector(".ac3-road").addEventListener("mouseleave", function () { hold = false; play(); });
+  new IntersectionObserver(function (es) { inView = es[0].isIntersecting; if (inView) play(); else clearInterval(timer); }, { threshold: .35 }).observe(box);
+  set(0);
 })();
 </script>
 <script>
