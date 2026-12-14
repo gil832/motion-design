@@ -4871,7 +4871,14 @@ body.editing .rv.pre { opacity: 1 !important; transform: none !important; }
 <script>
 /* keep "New to prop trading?" right after the reviews, whatever order the hero version gives the other sections */
 (function () {
-  function place() { var s = document.getElementById("sim"), rv = document.getElementById("reviews"); if (s && rv && rv.nextElementSibling !== s && !document.documentElement.classList.contains("lab")) rv.parentNode.insertBefore(s, rv.nextElementSibling); }
+  function place() { var s = document.getElementById("sim"), rv = document.getElementById("reviews"); if (s && rv && rv.nextElementSibling !== s && !document.documentElement.classList.contains("lab")) rv.parentNode.insertBefore(s, rv.nextElementSibling); 
+    /* How it works and the Reward certificates swap places: how it works right after the comparison, certificates after pricing */
+    var ac = document.getElementById("acts"), rw = document.getElementById("rewards"), dr = document.getElementById("drop"), wy = document.getElementById("ways");
+    if (ac && rw && dr && wy && !document.documentElement.classList.contains("lab")) {
+      if (dr.nextElementSibling !== ac) dr.parentNode.insertBefore(ac, dr.nextElementSibling);
+      if (wy.nextElementSibling !== rw) wy.parentNode.insertBefore(rw, wy.nextElementSibling);
+    }
+  }
   place(); addEventListener("load", place); setTimeout(place, 600);
   addEventListener("message", function (e) { if (e.data && e.data.fr === "np" && e.data.t === "hero") setTimeout(place, 50); });
 })();
