@@ -2247,6 +2247,11 @@ html:not(.lab) #how, html:not(.lab) #story { display: none; } /* the road tells 
 .ac3-s:hover:not(.on) .ac3-b { opacity: .8; }
 .ac3-pin { align-items: start; padding-top: clamp(8px, 2vh, 24px); }
 .ac3-vis { max-height: 640px; }
+.ac3-sz .pill { appearance: none; background: none; font: inherit; font-size: 14px; cursor: pointer; transition: border-color .25s, background .25s, color .25s; }
+.ac3-sz .pill:hover { border-color: rgba(217,255,0,.5); }
+.ac3-sz .pill.on { background: var(--lime); border-color: var(--lime); color: #0a0a0a; }
+.ac3-sz .pill:focus-visible { outline: 2px solid var(--lime); outline-offset: 2px; }
+.ac3-n s { font-size: clamp(20px, 2vw, 28px); color: rgba(255,255,255,.4); letter-spacing: -.02em; }
 .ac3-tm { position: absolute; z-index: 3; left: 0; right: 0; bottom: 0; height: 2px; background: rgba(255,255,255,.08); }
 .ac3-tm i { display: block; height: 100%; width: 100%; background: linear-gradient(90deg, #00d8c3, var(--lime)); transform-origin: 0 50%; transform: scaleX(0); }
 .ac3-tm i.run { animation: ac3t var(--dur, 3.6s) linear forwards; }
@@ -3210,7 +3215,7 @@ body.editing .rv.pre { opacity: 1 !important; transform: none !important; }
                 <span class="ac3-k">The entry</span>
                 <h3>Choose your account</h3>
                 <p class="ac3-sub">$5K to $100K, one challenge fee</p>
-                <div class="ac3-x"><div><div class="ac3-n"><small>From</small><b class="tnum">$50</b><em>One-time challenge fee</em></div><div class="ac3-v"><i class="pill">$10K</i><i class="pill on">$25K</i><i class="pill">$50K</i></div></div></div>
+                <div class="ac3-x"><div><div class="ac3-n"><b class="tnum" id="acNow">$108</b><s class="tnum" id="acWas">$155</s><em>One-time fee · <span id="acSz">$25K</span> account</em></div><div class="ac3-v ac3-sz" role="group" aria-label="Account size"><button type="button" class="pill" data-s="5">$5K</button><button type="button" class="pill" data-s="10">$10K</button><button type="button" class="pill on" data-s="25">$25K</button><button type="button" class="pill" data-s="50">$50K</button><button type="button" class="pill" data-s="100">$100K</button></div></div></div>
               </div>
             </li>
             <li class="ac3-s" data-i="1">
@@ -4839,11 +4844,15 @@ body.editing .rv.pre { opacity: 1 !important; transform: none !important; }
   }
   function tick() { bar.classList.remove("run"); void bar.offsetWidth; if (!hold && inView && !RM) { bar.style.setProperty("--dur", DUR + "ms"); bar.classList.add("run"); } }
   function play() { clearInterval(timer); tick(); if (RM) return; timer = setInterval(function () { if (hold || !inView || document.hidden) return; set((cur + 1) % N); tick(); }, DUR); }
+  var lx = -1, ly = -1;
   [].forEach.call(steps, function (s, j) {
     /* only real pointer movement picks a step, so steps shifting under a still cursor don't take over */
-    s.addEventListener("pointermove", function (e) { if (e.pointerType !== "mouse" || (!e.movementX && !e.movementY)) return; hold = true; if (cur !== j) { set(j); tick(); } });
+    s.addEventListener("pointermove", function (e) { if (e.pointerType === "touch") return; var moved = Math.abs(e.clientX - lx) + Math.abs(e.clientY - ly) > 1; lx = e.clientX; ly = e.clientY; if (!moved) return; hold = true; if (cur !== j) { set(j); tick(); } });
+    s.addEventListener("mouseenter", function (e) { if (Math.abs(e.clientX - lx) + Math.abs(e.clientY - ly) > 1) { lx = e.clientX; ly = e.clientY; hold = true; if (cur !== j) { set(j); tick(); } } });
     s.addEventListener("click", function () { set(j); play(); });
   });
+  /* picking a size pauses the play-through for a while so the price can be read */
+  var pause = null; box.querySelectorAll(".ac3-sz .pill").forEach(function (b) { b.addEventListener("click", function (e) { e.stopPropagation(); if (cur !== 0) set(0); hold = true; tick(); clearTimeout(pause); pause = setTimeout(function () { if (!box.querySelector(".ac3-road:hover")) { hold = false; play(); } }, 9000); }); });
   box.querySelector(".ac3-road").addEventListener("mouseleave", function () { hold = false; play(); });
   new IntersectionObserver(function (es) { inView = es[0].isIntersecting; if (inView) play(); else clearInterval(timer); }, { threshold: .35 }).observe(box);
   set(0);
@@ -4892,6 +4901,8 @@ body.editing .rv.pre { opacity: 1 !important; transform: none !important; }
   function set(k) {
     var bal = k * 1000;
     box.querySelectorAll(".xp-s").forEach(function (b) { var on = +b.dataset.s === k; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on); });
+    document.querySelectorAll(".ac3-sz .pill").forEach(function (b) { var on = +b.dataset.s === k; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on); });
+    var an = document.getElementById("acNow"); if (an) { an.textContent = money(P[k][0]); document.getElementById("acWas").textContent = money(P[k][1]); document.getElementById("acSz").textContent = "$" + k + "K"; }
     $("#xpNow").textContent = money(P[k][0]); $("#xpWas").textContent = money(P[k][1]); $("#xpGoS").textContent = "$" + k + "K";
     var d = money(bal * .03), m = money(bal * .06), tg = money(bal * .10);
     var V = {
@@ -4901,6 +4912,8 @@ body.editing .rv.pre { opacity: 1 !important; transform: none !important; }
     Object.keys(V).forEach(function (key) { var el = box.querySelector('[data-k="' + key + '"]'); if (el) el.innerHTML = V[key]; });
   }
   box.querySelectorAll(".xp-s").forEach(function (b) { b.addEventListener("click", function () { set(+b.dataset.s); }); });
+  /* the size pills in How it works step 1 pick the same account as the pricing table */
+  document.querySelectorAll(".ac3-sz .pill").forEach(function (b) { b.addEventListener("click", function () { set(+b.dataset.s); }); });
   $("#xpAll").addEventListener("click", function () {
     var open = this.getAttribute("aria-expanded") !== "true"; this.setAttribute("aria-expanded", open);
     this.firstChild.textContent = open ? "Hide rules " : "Show all rules ";
