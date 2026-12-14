@@ -41,7 +41,7 @@ img { display: block; max-width: 100%; }
 /* headline layers */
 .h-type { position: absolute; left: clamp(20px, 6vw, 96px); top: var(--top); z-index: 1; pointer-events: none; margin: 0; font-size: inherit; }
 .h-type .ln { display: block; font-weight: 700; text-transform: uppercase; letter-spacing: -.035em; line-height: .86; font-size: var(--fs); white-space: nowrap; }
-.h-back .ln { color: transparent; -webkit-text-stroke: 1.5px rgba(255,255,255,.55); }
+.h-back .ln { color: var(--bg); -webkit-text-stroke: 3px rgba(255,255,255,.55); paint-order: stroke fill; }
 .h-fill { z-index: 2; }
 .h-fill .ln { color: var(--cy); -webkit-text-stroke: 0; text-shadow: 0 0 40px rgba(46,230,210,.35);
   -webkit-mask-image: radial-gradient(230px 230px at var(--fx, -999px) var(--fy, -999px), #000 0%, rgba(0,0,0,.6) 45%, transparent 72%); mask-image: radial-gradient(230px 230px at var(--fx, -999px) var(--fy, -999px), #000 0%, rgba(0,0,0,.6) 45%, transparent 72%); }
@@ -111,12 +111,187 @@ img { display: block; max-width: 100%; }
   .h-vert { display: none; }
   .h-chip { display: none; }
 }
+
+/* ---------- shared sections ---------- */
+.wrap { max-width: 1200px; margin: 0 auto; padding: 0 clamp(20px, 4vw, 40px); }
+.sec { position: relative; padding: clamp(80px, 10vw, 140px) 0; }
+.sh { text-align: center; max-width: 720px; margin: 0 auto clamp(40px, 5vw, 64px); }
+.sh.left { text-align: left; margin: 0; }
+.tag { display: inline-flex; align-items: center; gap: 9px; padding: 7px 14px 7px 11px; border-radius: 999px; border: 1px solid var(--line); background: rgba(255,255,255,.03); font-size: 11px; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; color: var(--fg2); }
+.tag i { width: 6px; height: 6px; border-radius: 50%; background: var(--cy); box-shadow: 0 0 10px var(--cy); }
+.sh h2 { margin: 20px 0 0; font-size: clamp(36px, 4.4vw, 58px); font-weight: 500; letter-spacing: -.035em; line-height: 1.04; text-wrap: balance; }
+.sh h2 .mute { color: rgba(255,255,255,.4); }
+.sh p { margin: 16px auto 0; max-width: 54ch; font-size: 17px; line-height: 1.55; color: var(--fg2); }
+.sh.left p { margin-left: 0; }
+.tnum { font-variant-numeric: tabular-nums; }
+.pill.big { height: 54px; padding: 0 28px; font-size: 15px; }
+
+/* card: soft gradient glass, hairline border, light that follows the cursor */
+.cd { position: relative; overflow: hidden; border-radius: 22px; padding: 26px; background: linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.012)); box-shadow: inset 0 0 0 1px rgba(255,255,255,.08), inset 0 1px 0 rgba(255,255,255,.08); transition: box-shadow .4s, transform .5s var(--ease); }
+.cd::before { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .4s; background: radial-gradient(360px circle at var(--x, 50%) var(--y, 50%), rgba(46,230,210,.12), transparent 60%); }
+.cd:hover { box-shadow: inset 0 0 0 1px rgba(46,230,210,.28), inset 0 1px 0 rgba(255,255,255,.1); }
+.cd:hover::before { opacity: 1; }
+.cd h3 { margin: 0; font-size: 18px; font-weight: 600; letter-spacing: -.01em; }
+.cd p { margin: 6px 0 0; font-size: 15px; line-height: 1.5; color: var(--fg2); }
+.g3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.g4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+
+/* reveal */
+.rv { opacity: 0; transform: translateY(24px); filter: blur(6px); transition: opacity 1s var(--ease), transform 1s var(--ease), filter 1s var(--ease); transition-delay: var(--d, 0s); }
+.rv.in { opacity: 1; transform: none; filter: none; }
+
+/* press */
+.press { padding: 36px 0 10px; text-align: center; }
+.press .k { font-size: 11px; letter-spacing: .2em; text-transform: uppercase; color: var(--fg3); }
+.press-mq { margin-top: 22px; overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 15%, #000 85%, transparent); mask-image: linear-gradient(90deg, transparent, #000 15%, #000 85%, transparent); }
+.press-tr { display: flex; width: max-content; gap: 72px; animation: mq 40s linear infinite; }
+.press-tr img { height: 22px; width: auto; opacity: .55; filter: grayscale(1) brightness(1.6); }
+@keyframes mq { to { transform: translateX(-50%); } }
+
+/* intro cards */
+#intro .cd { display: flex; gap: 16px; align-items: flex-start; }
+.ic { flex: none; display: grid; place-items: center; width: 46px; height: 46px; border-radius: 13px; color: var(--cy); background: linear-gradient(180deg, rgba(46,230,210,.14), rgba(46,230,210,.03)); box-shadow: inset 0 0 0 1px rgba(46,230,210,.25); }
+.ic svg { width: 22px; height: 22px; }
+
+/* pain */
+.pain .big { display: block; margin-bottom: 18px; font-size: clamp(40px, 4vw, 56px); font-weight: 300; letter-spacing: -.04em; line-height: 1; background: linear-gradient(180deg, #fff, rgba(255,255,255,.35)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.turn { margin: clamp(40px, 5vw, 64px) 0 0; text-align: center; font-size: clamp(22px, 2.4vw, 30px); font-weight: 500; letter-spacing: -.02em; }
+.turn span { display: block; margin-top: 6px; font-size: 16px; font-weight: 400; letter-spacing: 0; color: var(--cy); }
+
+/* compare */
+.vs { max-width: 920px; margin: 0 auto; border-radius: 26px; padding: 10px 26px 16px; background: linear-gradient(180deg, rgba(255,255,255,.045), rgba(255,255,255,.01)); box-shadow: inset 0 0 0 1px rgba(255,255,255,.08); }
+.vs-h, .vs-r { display: grid; grid-template-columns: 1fr 1.1fr 1.1fr; align-items: center; gap: 18px; padding: 18px 0; }
+.vs-r { border-top: 1px solid rgba(255,255,255,.07); font-size: 15px; }
+.vs-r > span { color: var(--fg3); font-size: 14px; }
+.vs-c.a { color: var(--fg2); }
+.vs-c.b { color: #fff; }
+.vs-c.b b { color: var(--cy); font-weight: 600; }
+.vs-h small { display: block; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--fg3); }
+.vs-h b { display: block; margin-top: 4px; font-size: 17px; font-weight: 600; }
+.vs-h .vs-c.b { position: relative; padding: 14px 16px; margin: -8px 0; border-radius: 14px; background: linear-gradient(180deg, rgba(46,230,210,.12), rgba(46,230,210,.02)); box-shadow: inset 0 0 0 1px rgba(46,230,210,.3); }
+.vs-h .vs-c.b small { color: var(--cy); }
+.vs-h .vs-c.a { padding: 0 16px; }
+.vs-r .vs-c { padding: 0 16px; }
+
+/* how */
+.st { display: flex; flex-direction: column; min-height: 400px; padding: 24px 22px 0; }
+.st .n { font-size: 12px; letter-spacing: .1em; color: var(--cy); }
+.st h3 { margin-top: 12px; }
+.st .vis { position: relative; flex: 1; margin: 22px -22px 0; display: grid; place-items: center; overflow: hidden; border-top: 1px solid rgba(255,255,255,.06); background: radial-gradient(70% 70% at 50% 100%, rgba(46,230,210,.08), transparent 70%); }
+.szs { display: flex; gap: 8px; }
+.szs i { font-style: normal; padding: 8px 13px; border-radius: 999px; border: 1px solid rgba(255,255,255,.14); font-size: 13px; color: var(--fg2); }
+.szs i.on { background: #fff; color: #050505; border-color: #fff; }
+.feecard { position: absolute; bottom: 22px; left: 50%; transform: translateX(-50%); padding: 12px 18px; border-radius: 14px; text-align: center; background: rgba(255,255,255,.04); box-shadow: inset 0 0 0 1px rgba(255,255,255,.1); }
+.feecard small { display: block; font-size: 10.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--fg3); }
+.feecard b { font-size: 26px; font-weight: 500; letter-spacing: -.03em; }
+.st .vis:has(.szs) { align-content: start; padding-top: 34px; }
+.chart { width: 86%; height: 62%; overflow: visible; }
+.chart .tg { stroke: rgba(46,230,210,.55); stroke-dasharray: 4 5; stroke-width: 1; vector-effect: non-scaling-stroke; }
+.chart text { fill: var(--cy); font: 500 11px var(--font); letter-spacing: .06em; }
+.chart .ln2 { fill: none; stroke: #fff; stroke-width: 2; vector-effect: non-scaling-stroke; stroke-linejoin: round; stroke-dasharray: 400; stroke-dashoffset: 400; filter: drop-shadow(0 0 6px rgba(46,230,210,.7)); }
+.st.in .chart .ln2 { animation: draw 2.4s var(--ease) .4s forwards; }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+.doc { position: relative; width: 62%; padding: 18px 16px 44px; border-radius: 14px; background: rgba(255,255,255,.04); box-shadow: inset 0 0 0 1px rgba(255,255,255,.1); }
+.doc i { display: block; height: 7px; border-radius: 4px; background: rgba(255,255,255,.14); margin-bottom: 9px; }
+.doc i:nth-child(2) { width: 72%; } .doc i.s { width: 40%; background: rgba(46,230,210,.35); }
+.doc .ok { position: absolute; left: 50%; bottom: -14px; transform: translateX(-50%); white-space: nowrap; padding: 8px 14px; border-radius: 999px; font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: #04110f; background: var(--cy); box-shadow: 0 10px 30px -8px rgba(46,230,210,.7); }
+.st.pro .vis { place-items: end center; }
+.st.pro img { height: 112%; width: auto; margin-bottom: -2px; -webkit-mask-image: linear-gradient(180deg, #000 60%, transparent); mask-image: linear-gradient(180deg, #000 60%, transparent); transition: transform 1s var(--ease); }
+.st.pro:hover img { transform: scale(1.04); }
+.share { position: absolute; left: 16px; top: 16px; padding: 10px 14px; border-radius: 14px; background: rgba(8,14,16,.6); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); box-shadow: inset 0 0 0 1px rgba(255,255,255,.12); }
+.share small, .share span { display: block; font-size: 10.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--fg3); }
+.share b { font-size: 30px; font-weight: 500; letter-spacing: -.04em; color: var(--cy); line-height: 1.1; }
+
+/* pricing */
+.px { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(28px, 4vw, 56px); padding: clamp(24px, 3vw, 40px); border-radius: 28px; background: linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.012)); box-shadow: inset 0 0 0 1px rgba(255,255,255,.09), inset 0 1px 0 rgba(255,255,255,.08), 0 40px 100px -50px rgba(46,230,210,.25); }
+.px .k { font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: var(--fg3); }
+.px-sz { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-top: 12px; padding: 5px; border-radius: 16px; background: rgba(0,0,0,.35); box-shadow: inset 0 0 0 1px rgba(255,255,255,.07); }
+.px-sz button { appearance: none; height: 42px; border: 0; border-radius: 11px; background: transparent; color: var(--fg2); font: 600 14px/1 var(--font); cursor: pointer; transition: background .3s, color .3s; }
+.px-sz button:hover { color: #fff; }
+.px-sz button.on { background: #fff; color: #050505; }
+.px-sz button:focus-visible { outline: 2px solid var(--cy); outline-offset: 2px; }
+.px-price { display: flex; align-items: baseline; gap: 14px; margin-top: 28px; }
+.px-price b { font-size: clamp(56px, 5.6vw, 80px); font-weight: 400; letter-spacing: -.05em; line-height: .9; }
+.px-price s { font-size: 22px; color: var(--fg3); }
+.px-plus { display: flex; align-items: center; gap: 8px; margin: 14px 0 0; font-size: 14px; color: var(--fg2); }
+.px-plus i { width: 6px; height: 6px; border-radius: 50%; background: var(--cy); box-shadow: 0 0 8px var(--cy); }
+.px .pill.big { width: 100%; justify-content: center; margin-top: 24px; }
+.px-note { margin: 12px 0 0; text-align: center; font-size: 12.5px; color: var(--fg3); }
+.px-path { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; font-size: 12.5px; color: var(--fg2); }
+.px-path span { display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; }
+.px-path i { width: 7px; height: 7px; border-radius: 50%; border: 1.5px solid rgba(255,255,255,.6); }
+.px-path .b { color: var(--cy); } .px-path .b i { border: 0; background: var(--cy); box-shadow: 0 0 8px var(--cy); }
+.px-path em { flex: 1; height: 1px; background: linear-gradient(90deg, rgba(255,255,255,.3), var(--cy)); }
+.px-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.px-c { padding: 18px 20px 6px; border-radius: 18px; background: rgba(0,0,0,.28); box-shadow: inset 0 0 0 1px rgba(255,255,255,.08); }
+.px-c.pr { box-shadow: inset 0 0 0 1px rgba(46,230,210,.45), 0 0 40px -14px rgba(46,230,210,.35); background: linear-gradient(180deg, rgba(46,230,210,.07), rgba(0,0,0,.28) 45%); }
+.px-ch { padding-bottom: 12px; border-bottom: 1px solid rgba(255,255,255,.07); }
+.px-ch b { display: block; font-size: 16px; font-weight: 600; }
+.px-ch small { font-size: 12.5px; color: var(--fg3); }
+.px-row { display: flex; justify-content: space-between; gap: 12px; padding: 12px 0; border-bottom: 1px solid rgba(255,255,255,.05); font-size: 14px; }
+.px-row:last-child { border-bottom: 0; }
+.px-row span { color: var(--fg2); } .px-row b { font-weight: 600; text-align: right; }
+.px-row b small { margin-left: 6px; font-weight: 400; color: var(--fg3); font-size: 12px; }
+.px-more { border-top: 1px dashed rgba(255,255,255,.08); }
+.px-all { display: flex; align-items: center; gap: 8px; margin: 16px auto 0; padding: 11px 20px; border-radius: 999px; border: 1px solid var(--line); background: rgba(255,255,255,.03); color: #fff; font: 500 13.5px/1 var(--font); cursor: pointer; }
+.px-all:hover { border-color: rgba(46,230,210,.5); }
+.px-all span { transition: transform .3s; } .px-all[aria-expanded="true"] span { transform: rotate(180deg); }
+
+/* reviews */
+.rv-mq { overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); }
+.rv-tr { display: flex; width: max-content; gap: 14px; animation: mq 70s linear infinite; }
+.rv-mq:hover .rv-tr { animation-play-state: paused; }
+.rvc { flex: none; width: 340px; padding: 24px; border-radius: 20px; background: linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.012)); box-shadow: inset 0 0 0 1px rgba(255,255,255,.08); }
+.rvc .stars { display: flex; gap: 3px; color: var(--cy); }
+.rvc .stars svg { width: 14px; height: 14px; }
+.rvc h3 { margin: 14px 0 6px; font-size: 16px; font-weight: 600; }
+.rvc p { margin: 0; font-size: 14.5px; line-height: 1.5; color: var(--fg2); }
+.rvc footer { margin-top: 16px; font-size: 12.5px; color: var(--fg3); } .rvc footer b { color: #fff; font-weight: 500; }
+
+/* faq */
+.faq-w { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(32px, 6vw, 96px); align-items: start; }
+.faq details { border-bottom: 1px solid rgba(255,255,255,.08); }
+.faq summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 22px 0; font-size: 17px; font-weight: 500; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; flex: none; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; border: 1px solid rgba(255,255,255,.16); font-weight: 300; color: var(--fg2); transition: transform .35s var(--ease), border-color .3s, color .3s; }
+.faq details[open] summary::after { transform: rotate(45deg); border-color: var(--cy); color: var(--cy); }
+.faq details p { margin: -6px 0 22px; max-width: 60ch; font-size: 15px; line-height: 1.6; color: var(--fg2); }
+
+/* final */
+.final { position: relative; overflow: hidden; padding-top: clamp(60px, 8vw, 110px); background: radial-gradient(800px 500px at 70% 100%, rgba(0,216,195,.16), transparent 70%); }
+.fx-grid { position: absolute; inset: 0; z-index: 0; background-image: linear-gradient(rgba(255,255,255,.04) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.04) 1px, transparent 1px); background-size: 64px 64px; -webkit-mask-image: radial-gradient(ellipse 60% 70% at 70% 70%, #000 10%, transparent 70%); mask-image: radial-gradient(ellipse 60% 70% at 70% 70%, #000 10%, transparent 70%); pointer-events: none; }
+.final-w { position: relative; z-index: 1; display: grid; grid-template-columns: 1.2fr 1fr; align-items: end; gap: 24px; }
+.final-t { padding-bottom: clamp(60px, 8vw, 110px); }
+.final h2 { margin: 0; font-size: clamp(52px, 7vw, 108px); font-weight: 700; text-transform: uppercase; letter-spacing: -.04em; line-height: .88; }
+.final h2 span { display: block; }
+.final h2 .o { color: var(--bg); -webkit-text-stroke: 3px rgba(255,255,255,.55); paint-order: stroke fill; }
+.final p { margin: 22px 0 28px; font-size: 17px; color: var(--fg2); }
+.final-man { height: clamp(420px, 44vw, 620px); width: auto; justify-self: center; -webkit-mask-image: linear-gradient(180deg, #000 75%, transparent); mask-image: linear-gradient(180deg, #000 75%, transparent); }
+.foot { position: relative; z-index: 1; display: flex; gap: 32px; align-items: flex-start; padding-top: 28px; padding-bottom: 40px; border-top: 1px solid rgba(255,255,255,.08); }
+.foot img { height: 18px; width: auto; flex: none; }
+.foot p { margin: 0; font-size: 12px; line-height: 1.6; color: var(--fg3); max-width: 80ch; }
+
+@media (max-width: 960px) {
+  .g3, .g4 { grid-template-columns: 1fr; }
+  .st { min-height: 360px; }
+  .px, .faq-w, .final-w { grid-template-columns: 1fr; }
+  .px-cards { grid-template-columns: 1fr; }
+  .vs { padding: 6px 16px 10px; }
+  .vs-h, .vs-r { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .vs-h > span, .vs-r > span { grid-column: 1 / -1; margin-bottom: -6px; }
+  .vs-h > span { display: none; }
+  .vs-r .vs-c, .vs-h .vs-c.a { padding: 0 4px; }
+  .final-t { padding-bottom: 0; }
+  .final-man { height: 420px; }
+  .foot { flex-direction: column; gap: 14px; }
+}
+@media (prefers-reduced-motion: reduce) { .rv { opacity: 1; transform: none; filter: none; } }
 </style>
 </head>
 <body>
 <header class="nav">
   <a class="nav-l" href="#top" aria-label="FundingRock"><img src="assets/logo.svg" alt="FundingRock"></a>
-  <nav class="nav-m" aria-label="Sections"><a href="#top">How it works</a><a href="#top">Pricing</a><a href="#top">Rules</a><a href="#top">FAQ</a></nav>
+  <nav class="nav-m" aria-label="Sections"><a href="#intro">What is it</a><a href="#how">How it works</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a></nav>
   <a class="pill" href="https://checkout.fundingrock.com/onboarding" target="_blank" rel="noopener">Start the Challenge <span class="ar" aria-hidden="true">→</span></a>
 </header>
 
@@ -140,7 +315,7 @@ img { display: block; max-width: 100%; }
   <div class="h-copy">
     <span class="h-tagline"><i></i>Get rewarded like one</span>
     <p class="h-sub">Trade a demo account from <b>$5K to $100K</b>, from just $50. Pass one challenge and join the pro traders.</p>
-    <div class="h-cta"><a class="pill" href="https://checkout.fundingrock.com/onboarding" target="_blank" rel="noopener">Start the Challenge <span class="ar" aria-hidden="true">→</span></a><a class="h-link" href="#top">How it works</a></div>
+    <div class="h-cta"><a class="pill" href="https://checkout.fundingrock.com/onboarding" target="_blank" rel="noopener">Start the Challenge <span class="ar" aria-hidden="true">→</span></a><a class="h-link" href="#how">How it works</a></div>
   </div>
 
   <div class="h-rail">
@@ -149,6 +324,130 @@ img { display: block; max-width: 100%; }
     <div class="h-price"><small>Challenge fee from</small><b class="tnum">$50</b></div>
   </div>
   <span class="h-vert" aria-hidden="true">All accounts are simulated</span>
+</section>
+
+<!-- press -->
+<section class="press" aria-label="As featured in">
+  <span class="k">As featured in</span>
+  <div class="press-mq"><div class="press-tr" id="pressTr"></div></div>
+</section>
+
+<!-- 02 what is a simulated account -->
+<section class="sec" id="intro">
+  <div class="wrap">
+    <div class="sh rv"><span class="tag"><i></i>New to prop trading?</span><h2>Virtual balance. <span class="mute">Real Rewards.</span></h2><p>You trade a demo account with a virtual balance. The market prices are real, the money in the account is not, and the Rewards you qualify for are paid to you.</p></div>
+    <div class="g3">
+      <article class="cd rv"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l5-5 4 4 8-8"/><path d="M14 8h6v6"/></svg></span><div><h3>Real market prices</h3><p>Forex, metals, indices, energy and crypto, priced live on TradeLocker or cTrader.</p></div></article>
+      <article class="cd rv"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="2.5"/><path d="M3 10h18"/><path d="M7 15h4"/></svg></span><div><h3>A virtual balance</h3><p>$5K to $100K of demo funds. No deposit: one challenge fee, and that fee is the most you can lose.</p></div></article>
+      <article class="cd rv"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5v9M9.5 9.8c0-1.2 1.1-1.8 2.5-1.8s2.5.6 2.5 1.8-1.1 1.6-2.5 1.9-2.5.8-2.5 2 1.1 1.8 2.5 1.8 2.5-.6 2.5-1.8"/></svg></span><div><h3>Real Rewards</h3><p>Pass the challenge, meet the requirements and request a Reward: up to 95% Reward Share, paid to you.</p></div></article>
+    </div>
+  </div>
+</section>
+
+<!-- 03 pain points -->
+<section class="sec" id="pain">
+  <div class="wrap">
+    <div class="sh rv"><span class="tag"><i></i>The problem</span><h2>Trading your own savings <span class="mute">is a tough game.</span></h2><p>Most traders start small, risk money they can't afford to lose, and stop before their skills ever show.</p></div>
+    <div class="g3">
+      <article class="cd pain rv"><b class="big tnum">$10,000</b><h3>Of your own money</h3><p>To trade a $10K account at a broker, you deposit $10K first.</p></article>
+      <article class="cd pain rv"><b class="big tnum">100%</b><h3>Every loss is yours</h3><p>A bad week comes straight out of your savings. There's no cap.</p></article>
+      <article class="cd pain rv"><b class="big tnum">$500</b><h3>Small account, small upside</h3><p>Start with what you can spare and even a great month moves very little.</p></article>
+    </div>
+    <p class="turn rv">FundingRock 1-Step changes that. <span>One fee. One challenge. A bigger account.</span></p>
+  </div>
+</section>
+
+<!-- 04 broker vs FundingRock -->
+<section class="sec" id="compare">
+  <div class="wrap">
+    <div class="sh rv"><span class="tag"><i></i>Broker vs. FundingRock</span><h2>Same $10K account. <span class="mute">Very different risk.</span></h2></div>
+    <div class="vs rv">
+      <div class="vs-h"><span></span><div class="vs-c a"><small>Your broker</small><b>Your own money</b></div><div class="vs-c b"><small>FundingRock 1-Step</small><b>A $10K demo account</b></div></div>
+      <div class="vs-r"><span>To start</span><div class="vs-c a">Deposit $10,000</div><div class="vs-c b"><b>$80</b> one-time fee</div></div>
+      <div class="vs-r"><span>Most you can lose</span><div class="vs-c a">Your whole deposit</div><div class="vs-c b">Your fee, nothing more</div></div>
+      <div class="vs-r"><span>If you trade well</span><div class="vs-c a">You keep gains on your own money</div><div class="vs-c b">Up to 95% Reward Share</div></div>
+      <div class="vs-r"><span>Time limit</span><div class="vs-c a">None</div><div class="vs-c b">None</div></div>
+      <div class="vs-r"><span>Market prices</span><div class="vs-c a">Real</div><div class="vs-c b">Real, on a simulated account</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 05 how it works -->
+<section class="sec" id="how">
+  <div class="wrap">
+    <div class="sh rv"><span class="tag"><i></i>Choose · Pass · Verify · Prime</span><h2>From your desk <span class="mute">to the pro league.</span></h2><p>Four steps from checkout to your Prime account. One phase, no time limit.</p></div>
+    <div class="g4">
+      <article class="cd st rv"><span class="n">01</span><h3>Choose your account</h3><p>$5K to $100K, one challenge fee.</p><div class="vis"><div class="szs"><i>$10K</i><i class="on">$25K</i><i>$50K</i></div><div class="feecard"><small>One-time fee</small><b class="tnum">$155</b></div></div></article>
+      <article class="cd st rv"><span class="n">02</span><h3>Pass Phase 1</h3><p>Hit the 10% target. No time limit.</p><div class="vis"><svg class="chart" viewBox="0 0 220 120" preserveAspectRatio="none" aria-hidden="true"><line class="tg" x1="0" y1="26" x2="220" y2="26"/><text x="216" y="20" text-anchor="end">10% target</text><path class="ln2" d="M0 104 L18 98 L34 101 L52 88 L70 92 L88 76 L104 80 L122 62 L140 66 L158 48 L176 52 L196 32 L220 22"/></svg></div></article>
+      <article class="cd st rv"><span class="n">03</span><h3>Complete KYC</h3><p>Verify and sign your Trader Agreement.</p><div class="vis"><div class="doc"><i></i><i></i><i class="s"></i><span class="ok">✓ Verified</span></div></div></article>
+      <article class="cd st pro rv"><span class="n">04</span><h3>Join the pro league</h3><p>Prime account. Rewards every 14 days.</p><div class="vis"><img src="assets/man2.webp" alt="" loading="lazy"><div class="share"><small>Up to</small><b class="tnum">95%</b><span>Reward Share</span></div></div></article>
+    </div>
+  </div>
+</section>
+
+<!-- 06 pricing -->
+<section class="sec" id="pricing">
+  <div class="wrap">
+    <div class="sh rv"><span class="tag"><i></i>Christmas sale · 30% off</span><h2>The price of Prime <span class="mute">just dropped.</span></h2><p>Every account size is 30% lower. The rules don't change.</p></div>
+    <div class="px rv" id="px">
+      <div class="px-l">
+        <span class="k">Account size</span>
+        <div class="px-sz" role="group" aria-label="Account size"><button type="button" data-s="5">$5K</button><button type="button" data-s="10">$10K</button><button type="button" data-s="25" class="on">$25K</button><button type="button" data-s="50">$50K</button><button type="button" data-s="100">$100K</button></div>
+        <div class="px-price"><b class="tnum" id="pxNow">$108</b><s class="tnum" id="pxWas">$155</s></div>
+        <p class="px-plus"><i></i>+ Free Pay After You Pass</p>
+        <a class="pill big" id="pxGo" href="https://checkout.fundingrock.com/onboarding" target="_blank" rel="noopener">Start 1-Step · <span id="pxGoS">$25K</span> <span class="ar" aria-hidden="true">→</span></a>
+        <p class="px-note">One-time fee. All accounts are simulated.</p>
+      </div>
+      <div class="px-r">
+        <div class="px-path" aria-hidden="true"><span><i></i>Phase 1</span><em></em><span class="b"><i></i>Prime account</span></div>
+        <div class="px-cards">
+          <div class="px-c"><div class="px-ch"><b>Phase 1</b><small>Evaluation</small></div>
+            <div class="px-row"><span>Profit target</span><b data-k="pt">10%</b></div><div class="px-row"><span>Max daily loss</span><b data-k="dl">3%</b></div><div class="px-row"><span>Max loss (trailing)</span><b data-k="ml">6%</b></div><div class="px-row"><span>Time limit</span><b>Unlimited</b></div>
+            <div class="px-more" hidden><div class="px-row"><span>Consistency rule</span><b>None</b></div><div class="px-row"><span>Leverage</span><b>Up to 1:30</b></div><div class="px-row"><span>Minimum trading days</span><b>None</b></div><div class="px-row"><span>Weekend holding</span><b>Add-on</b></div><div class="px-row"><span>News trading</span><b>Restricted</b></div></div>
+          </div>
+          <div class="px-c pr"><div class="px-ch"><b>Prime account</b><small>After you pass</small></div>
+            <div class="px-row"><span>Profit target</span><b>None</b></div><div class="px-row"><span>Max daily loss</span><b data-k="dl2">3%</b></div><div class="px-row"><span>Reward Share</span><b>Up to 95%</b></div><div class="px-row"><span>Rewards</span><b>From day 14</b></div>
+            <div class="px-more" hidden><div class="px-row"><span>Consistency rule</span><b>30%</b></div><div class="px-row"><span>Max loss (trailing)</span><b data-k="ml2">6%</b></div><div class="px-row"><span>Minimum Reward</span><b>$100</b></div><div class="px-row"><span>Weekend holding</span><b>Add-on</b></div><div class="px-row"><span>News trading</span><b>Restricted</b></div></div>
+          </div>
+        </div>
+        <button type="button" class="px-all" id="pxAll" aria-expanded="false">Show all rules <span aria-hidden="true">⌄</span></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 07 reviews -->
+<section class="sec" id="reviews">
+  <div class="wrap"><div class="sh rv"><span class="tag"><i></i>Reviews</span><h2>Traders like you. <span class="mute">In their words.</span></h2><p>3.8 out of 5 from 215 reviews on Trustpilot.</p></div></div>
+  <div class="rv-mq rv"><div class="rv-tr" id="rvTr"></div></div>
+</section>
+
+<!-- 08 faq -->
+<section class="sec" id="faq">
+  <div class="wrap faq-w">
+    <div class="sh left rv"><span class="tag"><i></i>FAQ</span><h2>Questions, <span class="mute">answered.</span></h2><p>Still unsure? Our support team answers on live chat and at support@fundingrock.com.</p></div>
+    <div class="faq rv">
+      <details><summary>Why pay a fee to trade a simulated account?</summary><p>The fee is your entry to the 1-Step Challenge: one simulated phase with a 10% target and no time limit. Pass it and you get a Prime account, where you can request Rewards. The fee is the most you can lose.</p></details>
+      <details><summary>Where do Rewards come from?</summary><p>FundingRock pays them from its own funds, based on your simulated results. You never deposit money, and your trades never go to a real market.</p></details>
+      <details><summary>Is FundingRock legit?</summary><p>FundingRock is a trade name of Mindwave Training Limited, registered in Cyprus (HE 471803). You trade on TradeLocker or cTrader, and Rewards are paid via Riseworks or crypto. On Trustpilot we have 3.8 out of 5 from 215 reviews.</p></details>
+      <details><summary>What if I lose?</summary><p>If you break a rule, the account ends and the fee is gone. You owe nothing more. If you haven't placed a trade, you can get a full refund within 14 days.</p></details>
+      <details><summary>I've never traded. Can I still start?</summary><p>Yes. Start with a $5K challenge, take as long as you need and learn how the rules work. The fee is the most you can lose.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- 09 final -->
+<section class="final" id="final">
+  <div class="fx-grid" aria-hidden="true"></div>
+  <div class="wrap final-w">
+    <div class="final-t">
+      <h2><span class="o">Step into</span><span>the pro league.</span></h2>
+      <p>One challenge between you and your Prime account.</p>
+      <a class="pill big" href="https://checkout.fundingrock.com/onboarding" target="_blank" rel="noopener">Start the Challenge <span class="ar" aria-hidden="true">→</span></a>
+    </div>
+    <img class="final-man" src="assets/man2.webp" alt="A confident trader in a black pinstripe suit" loading="lazy">
+  </div>
+  <footer class="foot wrap"><img src="assets/logo.svg" alt="FundingRock"><p>All accounts are simulated. No real funds are traded and we take no deposits. Rewards are paid from simulated profits, subject to program rules, eligibility requirements and KYC. Other traders' results do not guarantee future Rewards.</p></footer>
 </section>
 </main>
 
@@ -204,6 +503,56 @@ img { display: block; max-width: 100%; }
     if (hr.bottom > 0) requestAnimationFrame(frame); else setTimeout(function () { requestAnimationFrame(frame); }, 300);
   }
   drawWaves(0); requestAnimationFrame(frame);
+})();
+</script>
+
+<script>
+(function () {
+  /* press logos */
+  var PR = [["benzinga","Benzinga"],["forbes","Forbes"],["investing","Investing.com"],["bloomberg","Bloomberg"],["marketsinsiders","Markets Insider"],["yahoofinance","Yahoo Finance"]];
+  var one = PR.map(function (p) { return '<img src="assets/press/t-' + p[0] + '.png" alt="' + p[1] + '">'; }).join("");
+  var hid = PR.map(function (p) { return '<img src="assets/press/t-' + p[0] + '.png" alt="" aria-hidden="true">'; }).join("");
+  document.getElementById("pressTr").innerHTML = one + hid + hid + hid;
+
+  /* reviews (Trustpilot) */
+  var RV = [["Abel Bedassa","Jan 14, 2026","Reliable and trader friendly","Fundingrock has been very reliable. Their support team is responsive and professional. Rewards have been smooth and on time."],
+    ["Jaša Kereži","Jan 25, 2026","Amazing experience","The spreads are tight and the payout process is smooth and hassle-free, which makes trading with them a great experience."],
+    ["G Mishra","Jan 21, 2026","Best part: no complex rules","The best part of this firm is no rules except daily and overall loss limit. It gives a trader freehand to prove skills."],
+    ["Tewodros Hailye","June 2025","3 Rewards received","I have received 3 payouts from Funding Rock, all in under 24 hours. It's a genuine firm with minimum rules."],
+    ["Simon","Sep 14, 2026","Fast and helpful customer care","He was always quick to reply and followed up. Great service and the Dashboard is very good."],
+    ["Kabeer khadav","Aug 12, 2026","Best for beginners","Right now the best Prop firm for beginner's. The best pricing, offer, rules and support team."]];
+  var star = '<svg viewBox="0 0 12 12"><path fill="currentColor" d="M6 .6l1.6 3.4 3.7.4-2.8 2.5.8 3.7L6 8.7 2.7 10.6l.8-3.7L.7 4.4l3.7-.4z"/></svg>';
+  var card = function (r, h) { return '<article class="rvc"' + (h ? ' aria-hidden="true"' : '') + '><span class="stars">' + star + star + star + star + star + '</span><h3>' + r[2] + '</h3><p>' + r[3] + '</p><footer><b>' + r[0] + '</b> · ' + r[1] + '</footer></article>'; };
+  document.getElementById("rvTr").innerHTML = RV.map(function (r) { return card(r); }).join("") + RV.map(function (r) { return card(r, 1); }).join("");
+
+  /* pricing: Christmas sale prices (fundingrock.com/xmas, 1-Step) */
+  var P = { 5: [35, 50], 10: [56, 80], 25: [108, 155], 50: [189, 270], 100: [315, 450] }, box = document.getElementById("px");
+  var m = function (v) { return "$" + v.toLocaleString("en-US"); };
+  function set(k) {
+    var bal = k * 1000;
+    box.querySelectorAll(".px-sz button").forEach(function (b) { var on = +b.dataset.s === k; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on); });
+    document.getElementById("pxNow").textContent = m(P[k][0]); document.getElementById("pxWas").textContent = m(P[k][1]); document.getElementById("pxGoS").textContent = "$" + k + "K";
+    var V = { pt: '10%<small>' + m(bal * .1) + '</small>', dl: '3%<small>' + m(bal * .03) + '</small>', ml: '6%<small>' + m(bal * .06) + '</small>', dl2: '3%<small>' + m(bal * .03) + '</small>', ml2: '6%<small>' + m(bal * .06) + '</small>' };
+    Object.keys(V).forEach(function (key) { var el = box.querySelector('[data-k="' + key + '"]'); if (el) el.innerHTML = V[key]; });
+  }
+  box.querySelectorAll(".px-sz button").forEach(function (b) { b.addEventListener("click", function () { set(+b.dataset.s); }); });
+  document.getElementById("pxAll").addEventListener("click", function () {
+    var open = this.getAttribute("aria-expanded") !== "true"; this.setAttribute("aria-expanded", open);
+    this.firstChild.textContent = open ? "Hide rules " : "Show all rules ";
+    box.querySelectorAll(".px-more").forEach(function (x) { x.hidden = !open; });
+  });
+  set(25);
+
+  /* card light follows the cursor */
+  document.querySelectorAll(".cd").forEach(function (c) {
+    c.addEventListener("pointermove", function (e) { var r = c.getBoundingClientRect(); c.style.setProperty("--x", (e.clientX - r.left) + "px"); c.style.setProperty("--y", (e.clientY - r.top) + "px"); }, { passive: true });
+  });
+
+  /* reveal: groups cascade */
+  document.querySelectorAll(".g3, .g4, .faq").forEach(function (g) { [].forEach.call(g.querySelectorAll(".rv, details"), function (el, i) { el.style.setProperty("--d", (i * 0.08).toFixed(2) + "s"); }); });
+  if (!("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion: reduce)").matches) { document.querySelectorAll(".rv").forEach(function (el) { el.classList.add("in"); }); return; }
+  var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }); }, { rootMargin: "0px 0px -8% 0px", threshold: .08 });
+  document.querySelectorAll(".rv").forEach(function (el) { io.observe(el); });
 })();
 </script>
 </body>
