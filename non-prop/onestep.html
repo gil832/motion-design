@@ -3860,9 +3860,12 @@ body.editing .rv.pre { opacity: 1 !important; transform: none !important; }
       set(x);
       if (on) requestAnimationFrame(frame); else last = 0;
     }
-    function pos(cx) { var r = sp.getBoundingClientRect(); return Math.max(.04, Math.min(.96, (cx - r.left) / r.width)); }
-    sp.addEventListener("pointermove", function (e) { user = true; vis.classList.add("tried"); tx = pos(e.clientX); }, { passive: true });
-    sp.addEventListener("pointerleave", function () { user = false; anchor(performance.now()); });
+    /* the image fades out at its edges, so the line reaches each end a little before the fade */
+    function pos(cx) { var r = sp.getBoundingClientRect(), v = ((cx - r.left) / r.width - .14) / .72; return Math.max(.02, Math.min(.98, v)); }
+    /* the whole hero drives the line, not just the image: the headline column sits on top of the image's left part */
+    var zone = vis.closest("section") || vis.parentNode;
+    zone.addEventListener("pointermove", function (e) { if (e.pointerType === "touch") return; var r = zone.getBoundingClientRect(); if (e.clientY < r.top || e.clientY > r.bottom) return; user = true; vis.classList.add("tried"); tx = pos(e.clientX); }, { passive: true });
+    zone.addEventListener("pointerleave", function (e) { if (e.pointerType === "touch") return; user = false; anchor(performance.now()); });
     sp.addEventListener("touchmove", function (e) { user = true; vis.classList.add("tried"); tx = pos(e.touches[0].clientX); }, { passive: true });
     sp.addEventListener("touchend", function () { user = false; anchor(performance.now()); }, { passive: true });
     new IntersectionObserver(function (es) { var v = es[0].isIntersecting; if (v && !on) { on = true; last = 0; anchor(performance.now()); requestAnimationFrame(frame); } on = v; }).observe(sp);
