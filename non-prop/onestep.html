@@ -2423,6 +2423,34 @@ body.hev .hc-new:hover b { border-bottom-color: var(--lime); }
   .xp-cards { grid-template-columns: 1fr; }
   .xp-sz { gap: 6px; } .xp-s { height: 44px; font-size: 14px; border-radius: 12px; }
 }
+/* two ways to trade: the same $10,000 account, two starts (second section, right after the hero) */
+.tw1 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; max-width: 1080px; margin: 0 auto; }
+.tw1-c { position: relative; overflow: hidden; border-radius: 28px; padding: clamp(22px, 2.6vw, 32px); background: linear-gradient(180deg, rgba(255,255,255,.045), rgba(255,255,255,.012)); box-shadow: inset 0 0 0 1px rgba(255,255,255,.09); }
+.tw1-c.fr { background: radial-gradient(120% 90% at 100% 0%, rgba(217,255,0,.1), transparent 55%), linear-gradient(180deg, rgba(0,216,195,.12), rgba(0,216,195,.02) 70%); box-shadow: inset 0 0 0 1px rgba(0,216,195,.35), 0 40px 100px -50px rgba(0,216,195,.5); }
+.tw1-c > small { font-size: 12px; font-weight: 500; letter-spacing: .18em; text-transform: uppercase; color: var(--dim); }
+.tw1-c.fr > small { color: var(--lime); }
+.tw1-c h3 { margin: 8px 0 0; font-size: clamp(24px, 2.2vw, 30px); font-weight: 600; letter-spacing: -.03em; }
+.tw1-n { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 26px; }
+.tw1-n small { display: block; font-size: 13px; color: var(--dim); }
+.tw1-n b { display: block; margin-top: 4px; font-size: clamp(36px, 3.8vw, 54px); font-weight: 600; letter-spacing: -.05em; line-height: 1; }
+.tw1-n span { display: block; margin-top: 6px; font-size: 14px; color: var(--mute); }
+.tw1-c.fr .tw1-n > div:first-child b { background: linear-gradient(90deg, #a8fff4, #00d8c3 48%, #d9ff00); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.tw1-bar { position: relative; height: 10px; margin-top: 28px; border-radius: 999px; background: rgba(255,255,255,.07); overflow: hidden; }
+.tw1-bar i { position: absolute; left: 0; top: 0; bottom: 0; width: 0; border-radius: 999px; transition: width 1.6s var(--ease) .3s; }
+.tw1-c.tr .tw1-bar i { background: linear-gradient(90deg, rgba(255,255,255,.3), rgba(255,255,255,.7)); }
+.tw1-c.fr .tw1-bar i { background: var(--lime); box-shadow: 0 0 14px var(--lime); }
+.tw1.in .tw1-c.tr .tw1-bar i { width: 100%; }
+.tw1.in .tw1-c.fr .tw1-bar i { width: 2.5%; min-width: 8px; }
+.tw1-bl { display: flex; justify-content: space-between; margin-top: 8px; font-size: 12px; color: var(--dim); }
+.tw1-c ul { list-style: none; margin: 22px 0 0; padding: 0; }
+.tw1-c li { position: relative; padding: 11px 0 11px 30px; font-size: 16px; line-height: 1.45; color: var(--mute); border-top: 1px solid rgba(255,255,255,.08); }
+.tw1-c li::before { position: absolute; left: 0; top: 11px; width: 20px; text-align: center; font-weight: 600; }
+.tw1-c li.ok::before { content: "✓"; color: var(--lime); }
+.tw1-c li.no::before { content: "–"; color: var(--red); }
+.tw1-c li b { color: #fff; font-weight: 600; }
+.tw1-cta { margin-top: 32px; text-align: center; }
+@media (max-width: 860px) { .tw1 { grid-template-columns: 1fr; } }
+
 /* program tabs */
 .ptabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; max-width: 1080px; margin: 0 auto 18px; }
 .pt { appearance: none; cursor: pointer; text-align: left; padding: 20px 22px; border-radius: 22px; border: 1px solid rgba(143,243,232,.22); background: linear-gradient(170deg, rgba(10,44,50,.8), rgba(4,16,20,.92)); color: #fff; font: inherit; transition: transform .3s var(--ease), border-color .3s, background .3s, box-shadow .3s; }
@@ -2957,6 +2985,31 @@ body.editing .rv.pre { opacity: 1 !important; transform: none !important; }
   </section>
 
   <!-- what is a simulated account: first stop after the hero for people new to prop trading -->
+  <!-- two ways to trade: shown right after the hero -->
+  <section class="sec" id="twoways">
+    <div class="wrap">
+      <div class="sh rv">
+        <span class="eyebrow">Two ways to trade</span>
+        <h2>A $10,000 account. <span class="grad">Two different approaches.</span></h2>
+      </div>
+      <div class="tw1" id="tw1">
+        <article class="tw1-c tr rv">
+          <small>Traditional trading</small><h3>Your own money</h3>
+          <div class="tw1-n"><div><small>You put in</small><b class="tnum">$10,000</b><span>Your savings</span></div><div><small>You trade with</small><b class="tnum">$10,000</b><span>Your own money</span></div></div>
+          <div class="tw1-bar" aria-hidden="true"><i></i></div><div class="tw1-bl" aria-hidden="true"><span>What you put in</span><span class="tnum">$10,000</span></div>
+          <ul><li class="ok">Keep your trading profits.</li><li class="no">Losses come out of your own funds.</li></ul>
+        </article>
+        <article class="tw1-c fr rv">
+          <small>Prop trading with FundingRock</small><h3>Virtual money</h3>
+          <div class="tw1-n"><div><small>You pay</small><b class="tnum">$80</b><span>1-Step fee example</span></div><div><small>You trade with</small><b class="tnum">$10,000</b><span>Virtual money</span></div></div>
+          <div class="tw1-bar" aria-hidden="true"><i></i></div><div class="tw1-bl" aria-hidden="true"><span>What you put in</span><span class="tnum">$80</span></div>
+          <ul><li class="ok">Trade with virtual money instead of your savings.</li><li class="ok">Get <b>real Rewards</b>, up to 95% Reward Share.</li></ul>
+        </article>
+      </div>
+      <div class="tw1-cta rv"><a class="buy lg" href="#ways">Explore challenges <span class="ar" aria-hidden="true">→</span></a></div>
+    </div>
+  </section>
+
   <section class="sec simx" id="sim" aria-label="What is a simulated account?">
     <div class="sx">
       <div class="sx-l">
@@ -4886,6 +4939,9 @@ body.editing .rv.pre { opacity: 1 !important; transform: none !important; }
   function place() { var s = document.getElementById("sim"), rv = document.getElementById("reviews"); if (s && rv && rv.nextElementSibling !== s && !document.documentElement.classList.contains("lab")) rv.parentNode.insertBefore(s, rv.nextElementSibling); 
     /* How it works and the Reward certificates swap places: how it works right after the comparison, certificates after pricing */
     var ac = document.getElementById("acts"), rw = document.getElementById("rewards"), dr = document.getElementById("drop"), wy = document.getElementById("ways");
+    /* two ways to trade is the second section, right after the hero */
+    var tp = document.getElementById("top"), tw = document.getElementById("twoways");
+    if (tp && tw && tp.nextElementSibling !== tw && !document.documentElement.classList.contains("lab")) tp.parentNode.insertBefore(tw, tp.nextElementSibling);
     if (ac && rw && dr && wy && !document.documentElement.classList.contains("lab")) {
       if (dr.nextElementSibling !== ac) dr.parentNode.insertBefore(ac, dr.nextElementSibling);
       if (wy.nextElementSibling !== rw) wy.parentNode.insertBefore(rw, wy.nextElementSibling);
@@ -4924,6 +4980,10 @@ body.editing .rv.pre { opacity: 1 !important; transform: none !important; }
   });
   set(25);
 })();
+</script>
+<script>
+/* two ways to trade: grow the "what you put in" bars once in view */
+(function () { var t = document.getElementById("tw1"); if (t) new IntersectionObserver(function (es, o) { if (es[0].isIntersecting) { t.classList.add("in"); o.disconnect(); } }, { threshold: .3 }).observe(t); })();
 </script>
 </body>
 </html>

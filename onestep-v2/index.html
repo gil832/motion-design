@@ -1,4 +1,3 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <!doctype html>
 <html lang="en">
 <head>
@@ -345,6 +344,146 @@ img { display: block; max-width: 100%; }
   .stt { position: static; width: auto; text-align: left !important; }
   .stack { right: -30%; opacity: .6; }
 }
+
+/* ---------- how FundingRock works: one $10,000 example. Steps on the right, a live account screen on the left that follows the active step ---------- */
+.jr { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 5vw, 80px); align-items: start; }
+.jr-ex { text-align: center; margin: 0 auto clamp(40px, 5vw, 64px); }
+.jr-ex small { display: block; font-size: 11px; letter-spacing: .2em; text-transform: uppercase; color: var(--fg3); }
+.jr-ex b { display: block; margin-top: 10px; font-size: clamp(56px, 8vw, 104px); font-weight: 300; letter-spacing: -.05em; line-height: 1; background: linear-gradient(180deg, #fff 20%, var(--cy) 120%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.jr-ex span { display: block; margin-top: 8px; font-size: 16px; color: var(--fg2); }
+
+/* the account screen */
+.jr-side { position: sticky; top: 96px; }
+.jr-scr { position: relative; overflow: hidden; border-radius: 26px; padding: 24px; min-height: 470px; background: linear-gradient(180deg, rgba(255,255,255,.055), rgba(255,255,255,.012)); box-shadow: inset 0 0 0 1px rgba(255,255,255,.09), inset 0 1px 0 rgba(255,255,255,.08), 0 40px 100px -50px rgba(46,230,210,.35); }
+.jr-scr::before { content: ""; position: absolute; inset: 0; pointer-events: none; background-image: linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px); background-size: 32px 32px; -webkit-mask-image: radial-gradient(80% 70% at 50% 40%, #000, transparent); mask-image: radial-gradient(80% 70% at 50% 40%, #000, transparent); }
+.jr-top { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--fg3); }
+.jr-stt { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 999px; background: rgba(255,255,255,.05); box-shadow: inset 0 0 0 1px rgba(255,255,255,.1); color: var(--fg2); letter-spacing: .1em; transition: color .4s, box-shadow .4s, background .4s; }
+.jr-stt i { width: 6px; height: 6px; border-radius: 50%; background: var(--fg3); transition: background .4s, box-shadow .4s; }
+.jr-scr.s2 .jr-stt, .jr-scr.s3 .jr-stt { color: var(--cy); background: rgba(46,230,210,.08); box-shadow: inset 0 0 0 1px rgba(46,230,210,.3); }
+.jr-scr.s2 .jr-stt i, .jr-scr.s3 .jr-stt i, .jr-scr.s1 .jr-stt i { background: var(--cy); box-shadow: 0 0 10px var(--cy); }
+.jr-bal { position: relative; margin-top: 26px; }
+.jr-bal small { display: block; font-size: 13px; color: var(--fg3); }
+.jr-bal b { display: block; margin-top: 4px; font-size: clamp(44px, 4.6vw, 64px); font-weight: 400; letter-spacing: -.045em; line-height: 1; }
+.jr-top > span:first-child { white-space: nowrap; }
+.jr-scn { position: absolute; left: 24px; right: 24px; bottom: 24px; top: 190px; opacity: 0; transform: translateY(14px); filter: blur(4px); pointer-events: none; transition: opacity .6s var(--ease), transform .7s var(--ease), filter .6s var(--ease); }
+.jr-scr.s0 .jr-scn.k0, .jr-scr.s1 .jr-scn.k1, .jr-scr.s2 .jr-scn.k2, .jr-scr.s3 .jr-scn.k3 { opacity: 1; transform: none; filter: none; pointer-events: auto; transition-delay: .12s; }
+
+/* rows inside a scene */
+.jr-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 13px 0; border-top: 1px solid rgba(255,255,255,.07); font-size: 15px; color: var(--fg2); }
+.jr-row b { color: #fff; font-weight: 600; }
+.jr-row b.c { color: var(--cy); }
+.jr-row em { font-style: normal; font-size: 12px; color: var(--fg3); margin-left: 6px; }
+
+/* scene 1: fee becomes a balance */
+.jr-flow { display: flex; align-items: center; gap: 12px; margin-bottom: 18px; }
+.jr-flow > div { flex: 1; padding: 14px 16px; border-radius: 16px; background: rgba(255,255,255,.04); box-shadow: inset 0 0 0 1px rgba(255,255,255,.09); }
+.jr-flow > div.c { background: linear-gradient(180deg, rgba(46,230,210,.12), rgba(46,230,210,.03)); box-shadow: inset 0 0 0 1px rgba(46,230,210,.3); }
+.jr-flow small { display: block; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--fg3); }
+.jr-flow b { display: block; margin-top: 4px; font-size: 26px; font-weight: 500; letter-spacing: -.03em; }
+.jr-flow .ar { flex: none; color: var(--cy); font-size: 20px; }
+.jr-plat { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
+.jr-plat span { padding: 8px 14px; border-radius: 999px; font-size: 13px; color: #fff; background: rgba(255,255,255,.05); box-shadow: inset 0 0 0 1px rgba(255,255,255,.12); }
+
+/* scene 2: the chart between the floor and the target */
+.jr-ch { width: 100%; height: 120px; margin-bottom: 6px; overflow: visible; }
+.jr-ch .tg { stroke: var(--cy); stroke-width: 1; stroke-dasharray: 4 5; }
+.jr-ch .fl { stroke: rgba(255,120,120,.55); stroke-width: 1; stroke-dasharray: 4 5; }
+.jr-ch text { font: 500 10.5px var(--font); letter-spacing: .06em; fill: var(--fg3); }
+.jr-ch .tt { fill: var(--cy); }
+.jr-ch .pl { fill: none; stroke: #fff; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 420; stroke-dashoffset: 420; }
+.jr-scr.s1 .jr-ch .pl { animation: draw 2s var(--ease) .25s forwards; }
+.jr-ch .ar2 { fill: url(#jrG); opacity: 0; transition: opacity 1s .9s; }
+.jr-scr.s1 .jr-ch .ar2 { opacity: 1; }
+
+/* scene 3: the Prime account card */
+.jr-prime { position: relative; overflow: hidden; padding: 18px 18px 16px; border-radius: 18px; background: linear-gradient(135deg, rgba(46,230,210,.18), rgba(46,230,210,.02) 60%); box-shadow: inset 0 0 0 1px rgba(46,230,210,.32); }
+.jr-prime::after { content: ""; position: absolute; inset: -40% auto -40% -30%; width: 40%; background: linear-gradient(90deg, transparent, rgba(255,255,255,.14), transparent); transform: skewX(-18deg) translateX(-120%); }
+.jr-scr.s2 .jr-prime::after { animation: shine 1.6s var(--ease) .5s; }
+@keyframes shine { to { transform: skewX(-18deg) translateX(420%); } }
+.jr-prime small { font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--cy); }
+.jr-prime b { display: block; margin-top: 6px; font-size: 22px; font-weight: 500; letter-spacing: -.02em; }
+.jr-chk { list-style: none; margin: 14px 0 0; padding: 0; }
+.jr-chk li { display: flex; gap: 10px; align-items: center; padding: 9px 0; font-size: 14.5px; color: var(--fg2); border-top: 1px solid rgba(255,255,255,.07); }
+.jr-chk li::before { content: "✓"; flex: none; display: grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; font-size: 11px; color: #04110f; background: var(--cy); }
+
+/* scene 4: the Reward maths */
+.jr-rw { margin-top: 4px; padding-top: 14px; display: flex; align-items: baseline; justify-content: space-between; gap: 10px; border-top: 1px solid rgba(46,230,210,.3); }
+.jr-rw span { font-size: 15px; color: #fff; }
+.jr-rw b { font-size: 34px; font-weight: 500; letter-spacing: -.035em; color: var(--cy); text-shadow: 0 0 30px rgba(46,230,210,.5); }
+.jr-note { margin: 10px 0 0; font-size: 12.5px; line-height: 1.5; color: var(--fg3); }
+
+/* the steps */
+.jr-steps { position: relative; list-style: none; margin: 0; padding: 0 0 0 46px; }
+.jr-rail, .jr-fill { position: absolute; left: 13px; top: 14px; bottom: 14px; width: 2px; border-radius: 2px; background: rgba(255,255,255,.08); }
+.jr-fill { bottom: auto; height: var(--h, 0px); background: linear-gradient(180deg, var(--cy2), var(--cy)); box-shadow: 0 0 14px rgba(46,230,210,.6); transition: height .7s var(--ease); }
+.jr-st { position: relative; padding: 0 0 clamp(48px, 9vh, 96px); cursor: pointer; }
+.jr-st:last-child { padding-bottom: 0; }
+.jr-dot { position: absolute; left: -46px; top: 0; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; font-size: 11px; font-weight: 600; color: var(--fg3); background: var(--bg); box-shadow: inset 0 0 0 1px rgba(255,255,255,.16); transition: color .4s, background .4s, box-shadow .4s; }
+.jr-st.done .jr-dot { color: var(--cy); box-shadow: inset 0 0 0 1px rgba(46,230,210,.5); }
+.jr-st.on .jr-dot { color: #04110f; background: var(--cy); box-shadow: 0 0 0 6px rgba(46,230,210,.12), 0 0 22px rgba(46,230,210,.6); }
+.jr-st .k { display: block; font-size: 12px; letter-spacing: .16em; text-transform: uppercase; color: var(--fg3); transition: color .4s; }
+.jr-st.on .k { color: var(--cy); }
+.jr-st h3 { margin: 6px 0 0; font-size: clamp(26px, 2.6vw, 36px); font-weight: 500; letter-spacing: -.03em; line-height: 1.1; color: rgba(255,255,255,.45); transition: color .4s; }
+.jr-st.on h3, .jr-st:hover h3 { color: #fff; }
+.jr-st ul { list-style: none; margin: 16px 0 0; padding: 0; transition: opacity .4s; }
+.jr-st:not(.on) ul { opacity: .55; }
+.jr-st li { position: relative; padding: 6px 0 6px 20px; font-size: 16px; line-height: 1.5; color: var(--fg2); }
+.jr-st li::before { content: ""; position: absolute; left: 2px; top: 15px; width: 6px; height: 6px; border-radius: 50%; background: var(--cy); opacity: .7; }
+.jr-st li b { color: #fff; font-weight: 600; }
+.jr-inl { display: none; }
+
+/* lose + CTA */
+.jr-lose { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 20px 28px; align-items: center; margin-top: clamp(56px, 7vw, 96px); padding: 26px 28px; border-radius: 22px; background: linear-gradient(180deg, rgba(255,255,255,.045), rgba(255,255,255,.01)); box-shadow: inset 0 0 0 1px rgba(255,255,255,.08); }
+.jr-lose .ic { color: #ff9b9b; background: linear-gradient(180deg, rgba(255,120,120,.14), rgba(255,120,120,.03)); box-shadow: inset 0 0 0 1px rgba(255,120,120,.25); }
+.jr-lose h3 { margin: 0; font-size: 19px; font-weight: 600; }
+.jr-lose p { margin: 6px 0 0; font-size: 15px; line-height: 1.55; color: var(--fg2); }
+
+@media (max-width: 860px) {
+  .jr { grid-template-columns: 1fr; }
+  .jr-side { display: none; }
+  .jr-steps { padding-left: 40px; }
+  .jr-dot { left: -40px; }
+  .jr-rail, .jr-fill { left: 13px; }
+  .jr-st ul { opacity: 1 !important; }
+  .jr-st h3 { color: #fff; }
+  .jr-inl { display: block; margin-top: 18px; }
+  .jr-inl .jr-scr { min-height: 0; padding: 18px; }
+  .jr-inl .jr-scn { position: relative; inset: auto; margin-top: 16px; }
+  .jr-inl .jr-bal { margin-top: 16px; }
+  .jr-inl .jr-bal b { font-size: 40px; }
+  .jr-inl .jr-top { font-size: 10.5px; letter-spacing: .08em; }
+  .jr-inl .jr-stt { padding: 5px 10px; white-space: nowrap; }
+  .jr-lose { grid-template-columns: 1fr; padding: 22px; }
+}
+@media (prefers-reduced-motion: reduce) { .jr-scn, .jr-fill { transition: none; } .jr-ch .pl { stroke-dashoffset: 0; animation: none !important; } }
+
+/* ---------- two ways to trade: the same $10,000 account, two starts ---------- */
+.tw { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; max-width: 1040px; margin: 0 auto; }
+.tw-c { position: relative; overflow: hidden; border-radius: 26px; padding: 28px; background: linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.01)); box-shadow: inset 0 0 0 1px rgba(255,255,255,.08); }
+.tw-c.fr { background: linear-gradient(180deg, rgba(46,230,210,.1), rgba(46,230,210,.015) 70%); box-shadow: inset 0 0 0 1px rgba(46,230,210,.3), 0 40px 100px -50px rgba(46,230,210,.45); }
+.tw-c > small { font-size: 12px; letter-spacing: .16em; text-transform: uppercase; color: var(--fg3); }
+.tw-c.fr > small { color: var(--cy); }
+.tw-c h3 { margin: 8px 0 0; font-size: 24px; font-weight: 500; letter-spacing: -.02em; }
+.tw-n { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 24px; }
+.tw-n > div small { display: block; font-size: 13px; color: var(--fg3); }
+.tw-n > div b { display: block; margin-top: 4px; font-size: clamp(34px, 3.4vw, 46px); font-weight: 400; letter-spacing: -.045em; line-height: 1; }
+.tw-n > div span { display: block; margin-top: 6px; font-size: 13px; color: var(--fg2); }
+.tw-c.fr .tw-n > div:first-child b { color: var(--cy); }
+.tw-bar { position: relative; height: 10px; margin-top: 26px; border-radius: 999px; background: rgba(255,255,255,.06); overflow: hidden; }
+.tw-bar i { position: absolute; left: 0; top: 0; bottom: 0; width: 0; border-radius: 999px; transition: width 1.6s var(--ease) .3s; }
+.tw-c.tr .tw-bar i { background: linear-gradient(90deg, rgba(255,255,255,.35), rgba(255,255,255,.7)); }
+.tw-c.fr .tw-bar i { background: var(--cy); box-shadow: 0 0 14px var(--cy); }
+.tw.in .tw-c.tr .tw-bar i { width: 100%; }
+.tw.in .tw-c.fr .tw-bar i { width: 2.5%; min-width: 8px; }
+.tw-bl { display: flex; justify-content: space-between; margin-top: 8px; font-size: 12px; color: var(--fg3); }
+.tw-c ul { list-style: none; margin: 22px 0 0; padding: 0; }
+.tw-c li { position: relative; padding: 10px 0 10px 30px; font-size: 15px; line-height: 1.45; color: var(--fg2); border-top: 1px solid rgba(255,255,255,.07); }
+.tw-c li::before { position: absolute; left: 0; top: 10px; width: 20px; text-align: center; }
+.tw-c li.ok::before { content: "✓"; color: var(--cy); }
+.tw-c li.no::before { content: "–"; color: #ff9b9b; }
+.tw-c li b { color: #fff; font-weight: 600; }
+.tw-cta { margin-top: 30px; text-align: center; }
+@media (max-width: 860px) { .tw { grid-template-columns: 1fr; } .tw-c { padding: 22px; } }
 </style>
 </head>
 <body>
@@ -392,7 +531,29 @@ img { display: block; max-width: 100%; }
   <div class="press-mq"><div class="press-tr" id="pressTr"></div></div>
 </section>
 
-<!-- 02 what is a simulated account -->
+<!-- 02 two ways to trade: the same $10,000 account, two different starts -->
+<section class="sec" id="twoways">
+  <div class="wrap">
+    <div class="sh rv"><span class="tag"><i></i>Two ways to trade</span><h2 class="kt">A $10,000 account. <span class="mute">Two different approaches.</span></h2></div>
+    <div class="tw" id="tw">
+      <article class="tw-c tr rv">
+        <small>Traditional trading</small><h3>Your own money</h3>
+        <div class="tw-n"><div><small>You put in</small><b class="tnum">$10,000</b><span>Your savings</span></div><div><small>You trade with</small><b class="tnum">$10,000</b><span>Your own money</span></div></div>
+        <div class="tw-bar" aria-hidden="true"><i></i></div><div class="tw-bl" aria-hidden="true"><span>What you put in</span><span class="tnum">$10,000</span></div>
+        <ul><li class="ok">Keep your trading profits.</li><li class="no">Losses come out of your own funds.</li></ul>
+      </article>
+      <article class="tw-c fr rv" style="--d:.12s">
+        <small>Prop trading with FundingRock</small><h3>Virtual money</h3>
+        <div class="tw-n"><div><small>You pay</small><b class="tnum">$80</b><span>1-Step fee example</span></div><div><small>You trade with</small><b class="tnum">$10,000</b><span>Virtual money</span></div></div>
+        <div class="tw-bar" aria-hidden="true"><i></i></div><div class="tw-bl" aria-hidden="true"><span>What you put in</span><span class="tnum">$80</span></div>
+        <ul><li class="ok">Trade with virtual money instead of your savings.</li><li class="ok">Get <b>real Rewards</b>, up to 95% Reward Share.</li></ul>
+      </article>
+    </div>
+    <div class="tw-cta rv"><a class="pill" href="#pricing">Explore challenges <span class="ar" aria-hidden="true">→</span></a></div>
+  </div>
+</section>
+
+<!-- 03 what is a simulated account -->
 <section class="sec" id="intro">
   <div class="wrap">
     <div class="sh rv"><span class="tag"><i></i>New to prop trading?</span><h2 class="kt">Virtual balance. <span class="mute">Real Rewards.</span></h2><p>You trade a demo account with a virtual balance. The market prices are real, the money in the account is not, and the Rewards you qualify for are paid to you.</p></div>
@@ -454,15 +615,68 @@ img { display: block; max-width: 100%; }
   <div class="band-row o" data-dir="1"><span>Trade like a pro · Get rewarded like one · Trade like a pro · Get rewarded like one ·</span></div>
 </section>
 
-<!-- 05 how it works -->
+<!-- 05 how FundingRock works: one $10,000 1-Step example -->
 <section class="sec" id="how">
   <div class="wrap">
-    <div class="sh rv"><span class="tag"><i></i>Choose · Pass · Verify · Prime</span><h2 class="kt">From your desk <span class="mute">to the pro league.</span></h2><p>Four steps from checkout to your Prime account. One phase, no time limit.</p></div>
-    <div class="g4">
-      <article class="cd st rv"><span class="n">01</span><h3>Choose your account</h3><p>$5K to $100K, one challenge fee.</p><div class="vis"><div class="szs"><i>$10K</i><i class="on">$25K</i><i>$50K</i></div><div class="feecard"><small>One-time fee</small><b class="tnum">$155</b></div></div></article>
-      <article class="cd st rv"><span class="n">02</span><h3>Pass Phase 1</h3><p>Hit the 10% target. No time limit.</p><div class="vis"><svg class="chart" viewBox="0 0 220 120" preserveAspectRatio="none" aria-hidden="true"><line class="tg" x1="0" y1="26" x2="220" y2="26"/><text x="216" y="20" text-anchor="end">10% target</text><path class="ln2" d="M0 104 L18 98 L34 101 L52 88 L70 92 L88 76 L104 80 L122 62 L140 66 L158 48 L176 52 L196 32 L220 22"/></svg></div></article>
-      <article class="cd st rv"><span class="n">03</span><h3>Complete KYC</h3><p>Verify and sign your Trader Agreement.</p><div class="vis"><div class="doc"><i></i><i></i><i class="s"></i><span class="ok">✓ Verified</span></div></div></article>
-      <article class="cd st pro rv"><span class="n">04</span><h3>Join the pro league</h3><p>Prime account. Rewards every 14 days.</p><div class="vis"><img class="ph" src="assets/desk.webp" alt="" loading="lazy"><div class="share"><small>Up to</small><b class="tnum">95%</b><span>Reward Share</span></div></div></article>
+    <div class="sh rv"><span class="tag"><i></i>How FundingRock works</span><h2 class="kt">One challenge. <span class="mute">Four steps to real Rewards.</span></h2><p>Most of our plans start with a trading challenge: a test of your skills. Trade with virtual money, reach a profit target and follow the rules to get your Prime account.</p></div>
+    <div class="jr-ex rv"><small>Let's follow one example</small><b class="tnum">$10,000</b><span>1-Step challenge</span></div>
+
+    <div class="jr" id="jr">
+      <div class="jr-side" aria-hidden="true">
+        <div class="jr-scr s0" id="jrScr">
+          <div class="jr-top"><span>1-Step · $10,000</span><span class="jr-stt"><i></i><span class="jr-sl">Challenge</span></span></div>
+          <div class="jr-bal"><small class="jr-bk">Virtual balance</small><b class="tnum jr-bv">$10,000</b></div>
+
+          <div class="jr-scn k0">
+            <div class="jr-flow"><div><small>You pay</small><b class="tnum">$80</b></div><span class="ar">→</span><div class="c"><small>You trade with</small><b class="tnum">$10,000</b></div></div>
+            <div class="jr-row"><span>Challenge fee</span><b>$80, one time</b></div>
+            <div class="jr-row"><span>Account</span><b>Virtual money</b></div>
+            <div class="jr-plat"><span>TradeLocker</span><span>cTrader</span></div>
+          </div>
+
+          <div class="jr-scn k1">
+            <svg class="jr-ch" viewBox="0 0 320 120" preserveAspectRatio="none">
+              <defs><linearGradient id="jrG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2ee6d2" stop-opacity=".22"/><stop offset="1" stop-color="#2ee6d2" stop-opacity="0"/></linearGradient></defs>
+              <line class="tg" x1="0" y1="16" x2="320" y2="16"/><text class="tt" x="0" y="10">Target $11,000</text>
+              <line class="fl" x1="0" y1="112" x2="320" y2="112"/><text x="0" y="106">Loss limit from $9,400</text>
+              <path class="ar2" d="M0 88 L30 84 L56 90 L84 74 L110 78 L140 62 L166 66 L196 48 L222 52 L252 34 L280 30 L320 14 L320 120 L0 120 Z"/>
+              <path class="pl" d="M0 88 L30 84 L56 90 L84 74 L110 78 L140 62 L166 66 L196 48 L222 52 L252 34 L280 30 L320 14"/>
+            </svg>
+            <div class="jr-row"><span>Profit target</span><b class="c">+$1,000<em>10%</em></b></div>
+            <div class="jr-row"><span>Daily loss limit</span><b>$300<em>3%</em></b></div>
+            <div class="jr-row"><span>Overall loss limit</span><b>$9,400<em>6%, trails up</em></b></div>
+          </div>
+
+          <div class="jr-scn k2">
+            <div class="jr-prime"><small>Prime account · Active</small><b class="tnum">$10,000 virtual balance</b></div>
+            <ul class="jr-chk"><li>Challenge passed</li><li>Prime account requested</li><li>Account setup complete</li></ul>
+          </div>
+
+          <div class="jr-scn k3">
+            <div class="jr-row"><span>Profit requested</span><b class="tnum">$500</b></div>
+            <div class="jr-row"><span>Your share</span><b class="tnum">80%</b></div>
+            <div class="jr-rw"><span>Potential Reward</span><b class="tnum">$400</b></div>
+            <p class="jr-note">Real money, paid to you upon approval. $500 stays in your simulated account as a buffer.</p>
+          </div>
+        </div>
+      </div>
+
+      <ol class="jr-steps" id="jrSteps"><i class="jr-rail" aria-hidden="true"></i><i class="jr-fill" aria-hidden="true"></i>
+        <li class="jr-st on" data-i="0"><span class="jr-dot">01</span><span class="k">Step 1</span><h3>Get your challenge</h3>
+          <ul><li>Pay an <b>$80 challenge fee</b>.</li><li>Get a <b>$10,000 challenge account</b> with virtual money.</li><li>Choose your trading platform: <b>TradeLocker or cTrader</b>.</li></ul></li>
+        <li class="jr-st" data-i="1"><span class="jr-dot">02</span><span class="k">Step 2</span><h3>Pass the challenge</h3>
+          <ul><li>Make <b>$1,000 in profit (10%)</b> to reach $11,000.</li><li>Keep daily losses below <b>$300 (3%)</b>.</li><li>Keep your account above its overall loss limit. It starts at <b>$9,400</b> and moves up as your balance reaches new highs.</li></ul></li>
+        <li class="jr-st" data-i="2"><span class="jr-dot">03</span><span class="k">Step 3</span><h3>Get your Prime account</h3>
+          <ul><li>Pass the challenge and get your <b>$10,000 Prime account</b>.</li><li>Request your Prime account and complete the account setup.</li><li>Continue trading with virtual money under the Prime account rules.</li></ul></li>
+        <li class="jr-st" data-i="3"><span class="jr-dot">04</span><span class="k">Step 4</span><h3>Earn real Rewards</h3>
+          <ul><li>Make eligible profits on your Prime account.</li><li>Meet the Reward requirements, including consistency.</li><li>Get your share as <b>real Rewards</b>, upon approval. Say you make $1,000 and request $500: with an 80% share, your Reward would be <b>$400</b>.</li></ul></li>
+      </ol>
+    </div>
+
+    <div class="jr-lose rv">
+      <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 8v5M12 16.2v.1"/></svg></span>
+      <div><h3>What happens if I lose?</h3><p>If you break a loss rule, your account closes. You lose the fee you paid, but you don't owe any virtual trading losses. You can always start again with a new challenge.</p></div>
+      <a class="pill" href="#pricing">Explore challenges <span class="ar" aria-hidden="true">→</span></a>
     </div>
   </div>
 </section>
@@ -692,7 +906,62 @@ img { display: block; max-width: 100%; }
   addEventListener("resize", upd); upd();
 })();
 </script>
+<script>
+/* how it works: the active step drives the account screen. Scroll picks the step in the middle of the screen;
+   hovering or clicking a step picks it too. On phones each step carries its own copy of the screen. */
+(function () {
+  var jr = document.getElementById("jr"); if (!jr) return;
+  var scr = document.getElementById("jrScr"), list = document.getElementById("jrSteps"), steps = [].slice.call(list.querySelectorAll(".jr-st")), fill = list.querySelector(".jr-fill");
+  var bv = scr.querySelector(".jr-bv"), bk = scr.querySelector(".jr-bk"), sl = scr.querySelector(".jr-sl"), RM = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var S = [
+    { v: 10000, pre: "$", k: "Virtual balance", s: "Challenge" },
+    { v: 11000, pre: "$", k: "Target balance", s: "Phase 1 · Trading" },
+    { v: 10000, pre: "$", k: "Prime account balance", s: "Prime · Active" },
+    { v: 1000, pre: "$", k: "Eligible simulated profit", s: "Reward requested" }
+  ];
+  var cur = -1, shown = 10000, raf = 0, lx = -1, ly = -1, hoverHold = 0;
+  function fmt(v) { return "$" + Math.round(v).toLocaleString("en-US"); }
+  function count(to) {
+    cancelAnimationFrame(raf); var from = shown, t0 = performance.now(), D = RM ? 1 : 900;
+    (function f(now) { var k = Math.min((now - t0) / D, 1), e = 1 - Math.pow(1 - k, 3); shown = from + (to - from) * e; bv.textContent = fmt(shown); if (k < 1) raf = requestAnimationFrame(f); })(t0);
+  }
+  function set(i) {
+    if (i === cur) return; cur = i;
+    scr.className = "jr-scr s" + i; bk.textContent = S[i].k; sl.textContent = S[i].s; count(S[i].v);
+    steps.forEach(function (s, j) { s.classList.toggle("on", j === i); s.classList.toggle("done", j < i); });
+    var d = steps[i].querySelector(".jr-dot"), lr = list.getBoundingClientRect(), dr = d.getBoundingClientRect();
+    fill.style.setProperty("--h", Math.max(0, dr.top + dr.height / 2 - lr.top - 14) + "px");
+  }
+  /* phones: give each step its own screen, frozen on that step */
+  var mq = matchMedia("(max-width: 860px)");
+  steps.forEach(function (s, i) {
+    var c = scr.cloneNode(true); c.removeAttribute("id"); c.className = "jr-scr s" + i;
+    c.querySelector(".jr-bv").textContent = fmt(S[i].v); c.querySelector(".jr-bk").textContent = S[i].k; c.querySelector(".jr-sl").textContent = S[i].s;
+    [].forEach.call(c.querySelectorAll(".jr-scn"), function (n, j) { if (j !== i) n.remove(); });
+    [].forEach.call(c.querySelectorAll("[id]"), function (n) { n.removeAttribute("id"); });
+    var g = c.querySelector("linearGradient"); if (g) { g.id = "jrG" + i; c.querySelector(".ar2").setAttribute("fill", "url(#jrG" + i + ")"); }
+    var w = document.createElement("div"); w.className = "jr-inl"; w.setAttribute("aria-hidden", "true"); w.appendChild(c); s.appendChild(w);
+  });
+  /* scroll: the step nearest the middle of the viewport is active, unless the pointer is resting on one */
+  var tk = false;
+  function onScroll() {
+    tk = false; if (performance.now() < hoverHold) return;
+    var mid = innerHeight * .45, best = 0, bd = 1e9;
+    steps.forEach(function (s, i) { var r = s.getBoundingClientRect(), d = Math.abs(r.top + 30 - mid); if (r.top - 30 < mid && d < bd) { bd = d; best = i; } });
+    set(best);
+  }
+  addEventListener("scroll", function () { if (!tk) { tk = true; requestAnimationFrame(onScroll); } }, { passive: true });
+  addEventListener("resize", function () { var c = cur; cur = -1; set(c < 0 ? 0 : c); });
+  steps.forEach(function (s, i) {
+    s.addEventListener("pointermove", function (e) { if (e.pointerType === "touch" || mq.matches) return; var m = Math.abs(e.clientX - lx) + Math.abs(e.clientY - ly) > 1; lx = e.clientX; ly = e.clientY; if (!m) return; hoverHold = performance.now() + 1200; set(i); });
+    s.addEventListener("click", function () { hoverHold = performance.now() + 1500; set(i); });
+  });
+  set(0); onScroll();
+
+  /* two ways: grow the "what you put in" bars once in view */
+  var tw = document.getElementById("tw");
+  if (tw) new IntersectionObserver(function (es, o) { if (es[0].isIntersecting) { tw.classList.add("in"); o.disconnect(); } }, { threshold: .3 }).observe(tw);
+})();
+</script>
 </body>
 </html>
-
-</body></html>
